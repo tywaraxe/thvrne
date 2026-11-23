@@ -2,19 +2,35 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <script src="https://CDN.JSDELIVR.NET/npm/@supabase/supabase-js@2"></script>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self' https://yxzvruzxeynfgpctfrue.supabase.co https://api.twitch.tv; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>THVRNE DA WEB</title>
-  <link rel="preconnect" href="https://FONTS.GOOGLEAPIS.COM">
-  <link rel="preconnect" href="https://FONTS.GSTATIC.COM" crossorigin>
-  <link href="https://FONTS.GOOGLEAPIS.COM/css2?family=Cinzel:wght@400;600;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet">
   <script>
     function HANDLEIMAGEERROR(img, label) {
       const CONTAINER = img.parentElement;
       if (!CONTAINER) return;
       const FALLBACK = document.createElement('div');
       FALLBACK.className = 'image-fallback';
-      FALLBACK.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>UNABLE TO RENDER "${label}". ASSET CURRENTLY LOADING OR MISSING.</span>`;
+      const SVGNS = 'http://www.w3.org/2000/svg';
+      const ICON = document.createElementNS(SVGNS, 'svg');
+      ICON.setAttribute('viewBox', '0 0 24 24');
+      ICON.setAttribute('fill', 'none');
+      ICON.setAttribute('stroke', 'currentColor');
+      [['rect', {x: 3, y: 3, width: 18, height: 18, rx: 2, ry: 2}],
+       ['circle', {cx: 8.5, cy: 8.5, r: 1.5}],
+       ['polyline', {points: '21 15 16 10 5 21'}]].forEach(([tag, attrs]) => {
+        const el = document.createElementNS(SVGNS, tag);
+        Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+        ICON.appendChild(el);
+      });
+      const MSG = document.createElement('span');
+      MSG.textContent = 'UNABLE TO RENDER "' + label + '". ASSET CURRENTLY LOADING OR MISSING.';
+      FALLBACK.append(ICON, MSG);
       img.style.display = 'none';
       CONTAINER.appendChild(FALLBACK);
     }
@@ -788,44 +804,6 @@
       margin-top: auto;
     }
 
-    .admin-delete-btn {
-      position: absolute;
-      top: 6px;
-      right: 6px;
-      background: rgba(220, 38, 38, 0.8);
-      color: #fff;
-      border: none;
-      padding: 2px 6px;
-      font-size: 0.65rem;
-      cursor: pointer;
-      font-family: var(--FONT-SANS);
-      display: none;
-    }
-
-    .admin-delete-btn:hover {
-      background: rgb(220, 38, 38);
-    }
-
-    body.admin-mode .admin-delete-btn {
-      display: block;
-    }
-
-    .admin-indicator {
-      display: none;
-      background: #dc2626;
-      color: #fff;
-      font-size: 0.65rem;
-      letter-spacing: 1px;
-      padding: 2px 8px;
-      font-family: var(--FONT-HEADING);
-      text-transform: uppercase;
-      margin-top: var(--SPACE-2);
-    }
-
-    body.admin-mode .admin-indicator {
-      display: inline-block;
-    }
-
     .footer-links {
       display: flex;
       justify-content: center;
@@ -1495,7 +1473,7 @@
           <div class="split-left">
             <div class="brand-header-area mobile-brand-area">
               <h1 class="brand-title" id="TOGGLENAMETITLE_MOBILE" title="CLICK TO TOGGLE OR CLICK 10 TIMES FOR EASTER EGG" onclick="TRIGGERNAMECHANGE()">THVRNE</h1>
-              <a href="https://twitch.tv/thvrne" target="_blank" rel="noopener" class="status-badge">
+              <a href="https://twitch.tv/thvrne" target="_blank" rel="noopener noreferrer" class="status-badge">
                 <span class="status-dot LIVEDOT_REF"></span>
                 <span class="LIVESTATUSTEXT_REF">TWITCH.TV/THVRNE</span>
               </a>
@@ -1509,7 +1487,7 @@
           <div class="split-right">
             <div class="brand-header-area">
               <h1 class="brand-title" id="TOGGLENAMETITLE" title="CLICK TO TOGGLE OR CLICK 10 TIMES FOR EASTER EGG">THVRNE</h1>
-              <a href="https://twitch.tv/thvrne" target="_blank" rel="noopener" class="status-badge" id="TWITCHSTATUSBADGE">
+              <a href="https://twitch.tv/thvrne" target="_blank" rel="noopener noreferrer" class="status-badge" id="TWITCHSTATUSBADGE">
                 <span class="status-dot" id="LIVEDOT"></span>
                 <span id="LIVESTATUSTEXT">TWITCH.TV/THVRNE</span>
               </a>
@@ -1939,7 +1917,7 @@
             <div class="section-subtitle">Archives & stream highlights</div>
           </div>
           <div class="vod-grid">
-            <a href="https://www.twitch.tv/videos/2907074504" target="_blank" class="vod-card">
+            <a href="https://www.twitch.tv/videos/2907074504" target="_blank" rel="noopener noreferrer" class="vod-card">
               <div class="vod-thumb">
                 <img src="vod1.png" alt="STREAM THUMBNAIL" onerror="HANDLEIMAGEERROR(this, 'STREAM VOD')">
                 <div class="vod-play-btn">
@@ -1951,7 +1929,7 @@
                 <h3 class="vod-title">[PEAK] STRAIGHT UP PEAKIN IT</h3>
               </div>
             </a>
-            <a href="https://x.com/BritishFilian/status/2116528371215524075" target="_blank" class="vod-card">
+            <a href="https://x.com/BritishFilian/status/2116528371215524075" target="_blank" rel="noopener noreferrer" class="vod-card">
               <div class="vod-thumb">
                 <img src="vod2.png" alt="STREAM THUMBNAIL" onerror="HANDLEIMAGEERROR(this, 'KARAOKE VOD')">
                 <div class="vod-play-btn">
@@ -1972,7 +1950,6 @@
         <div class="section-header">
           <h2 class="section-title">MESSAGE & CANVAS BOARD</h2>
           <div class="section-subtitle">Leave a message or sketch</div>
-          <div class="admin-indicator" id="ADMININDICATOR">ADMIN MODE ACTIVE</div>
         </div>
 
         <div class="board-container">
@@ -1994,8 +1971,8 @@
             <div class="tool-row">
               <button class="btn" onclick="CLEARCANVAS()" style="width:100%;">CLEAR CANVAS</button>
             </div>
-            <input type="text" id="POSTAUTHOR" class="input-field" placeholder="YOUR NAME / HANDLE (OPTIONAL)">
-            <textarea id="POSTTEXT" class="input-field" placeholder="WRITE A NOTE..."></textarea>
+            <input type="text" id="POSTAUTHOR" class="input-field" maxlength="40" placeholder="YOUR NAME / HANDLE (OPTIONAL)">
+            <textarea id="POSTTEXT" class="input-field" maxlength="500" placeholder="WRITE A NOTE..."></textarea>
             <button class="btn btn-primary" onclick="SUBMITPOST()">POST ENTRY</button>
           </div>
 
@@ -2016,7 +1993,6 @@
   <div class="copy-toast" id="COPY-TOAST">COPIED HEX CODE!</div>
 
   <script>
-    const ADMIN_PASSWORD = "thorneadminpass";
     let toastTimeout;
 
     const TWITCH_USERNAME = "thvrne";
@@ -2315,66 +2291,103 @@
     const SUPABASE_KEY = "sb_publishable_7Jj7AE89seaxQLiyw08uCQ_id8C6FqZ";
     const DB = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    let boardPosts = [];
+    const LIMITS = { AUTHOR: 40, TEXT: 500, IMAGE: 400000, COOLDOWN_MS: 30000 };
+    const SAFE_IMAGE = /^data:image\/(png|jpeg);base64,[A-Za-z0-9+/]+={0,2}$/;
+    let lastPostTime = 0;
+
+    function ISSAFEIMAGE(value) {
+      return typeof value === 'string' && value.length <= LIMITS.IMAGE && SAFE_IMAGE.test(value);
+    }
+
+    function BUILDPOSTCARD(post) {
+      const CARD = document.createElement('div');
+      const IMAGE_OK = ISSAFEIMAGE(post.image);
+      CARD.className = 'feed-card' + (IMAGE_OK ? '' : ' text-only');
+
+      if (IMAGE_OK) {
+        const IMG = document.createElement('img');
+        IMG.className = 'feed-card-img zoomable';
+        IMG.alt = 'Drawing by ' + String(post.author || 'anonymous').slice(0, LIMITS.AUTHOR);
+        IMG.src = post.image;
+        CARD.appendChild(IMG);
+      }
+
+      if (post.text) {
+        const TEXT = document.createElement('div');
+        TEXT.className = 'feed-text';
+        TEXT.textContent = String(post.text).slice(0, LIMITS.TEXT).toUpperCase();
+        CARD.appendChild(TEXT);
+      }
+
+      const AUTHOR = document.createElement('div');
+      AUTHOR.className = 'feed-author';
+      AUTHOR.textContent = String(post.author || 'ANONYMOUS').slice(0, LIMITS.AUTHOR).toUpperCase();
+      CARD.appendChild(AUTHOR);
+
+      const TIME = document.createElement('div');
+      TIME.className = 'feed-time';
+      TIME.textContent = String(post.timestamp || '').slice(0, 40);
+      CARD.appendChild(TIME);
+
+      return CARD;
+    }
 
     async function RENDERPOSTS() {
+      const FEED = document.getElementById('MESSAGEFEED');
+      if (!FEED) return;
+
       const { data: posts, error } = await DB
         .from('board_posts')
-        .select('*')
-        .order('id', { ascending: false });
+        .select('author, text, image, timestamp')
+        .order('id', { ascending: false })
+        .limit(100);
 
       if (error) {
         console.error("ERROR FETCHING POSTS:", error);
         return;
       }
-      boardPosts = posts || [];
 
-      const FEED = document.getElementById('MESSAGEFEED');
-      if (!FEED) return;
-      FEED.innerHTML = '';
+      FEED.replaceChildren();
 
-      if (boardPosts.length === 0) {
-        FEED.innerHTML = `<div class="feed-text" style="grid-column: 1/-1; text-align: center; opacity: 0.5;">NO MESSAGES YET. BE THE FIRST TO LEAVE ONE!</div>`;
+      if (!posts || posts.length === 0) {
+        const EMPTY = document.createElement('div');
+        EMPTY.className = 'feed-text';
+        EMPTY.style.cssText = 'grid-column: 1/-1; text-align: center; opacity: 0.5;';
+        EMPTY.textContent = 'NO MESSAGES YET. BE THE FIRST TO LEAVE ONE!';
+        FEED.appendChild(EMPTY);
         return;
       }
 
-      boardPosts.forEach(post => {
-        const CARD = document.createElement('div');
-        CARD.className = `feed-card ${!post.image ? 'text-only' : ''}`;
-
-        let html = `<button class="admin-delete-btn" onclick="DELETEPOST(${post.id})">DELETE</button>`;
-        
-        if (post.image) {
-          html += `<img src="${post.image}" class="feed-card-img zoomable" alt="DRAWING BY ${post.author}">`;
-        }
-
-        if (post.text) {
-          html += `<div class="feed-text">${ESCAPEHTML(post.text)}</div>`;
-        }
-
-        html += `
-          <div class="feed-author">${ESCAPEHTML(post.author)}</div>
-          <div class="feed-time">${post.timestamp || ''}</div>
-        `;
-
-        CARD.innerHTML = html;
-        FEED.appendChild(CARD);
-      });
+      posts.forEach(post => FEED.appendChild(BUILDPOSTCARD(post)));
     }
 
     window.SUBMITPOST = async function() {
-      const AUTHOR = document.getElementById('POSTAUTHOR').value.trim() || 'ANONYMOUS';
-      const TEXT = document.getElementById('POSTTEXT').value.trim();
+      const AUTHOR = document.getElementById('POSTAUTHOR').value.trim().slice(0, LIMITS.AUTHOR) || 'ANONYMOUS';
+      const TEXT = document.getElementById('POSTTEXT').value.trim().slice(0, LIMITS.TEXT);
       let imageData = null;
 
       if (hasDrawn) {
-        imageData = CANVAS.toDataURL();
+        imageData = CANVAS.toDataURL('image/png');
+        if (imageData.length > LIMITS.IMAGE) {
+          imageData = CANVAS.toDataURL('image/jpeg', 0.7);
+        }
+        if (!ISSAFEIMAGE(imageData)) {
+          SHOWTOAST("DRAWING IS TOO LARGE. TRY SOMETHING SIMPLER.");
+          return;
+        }
       }
 
       if (!TEXT && !imageData) {
         SHOWTOAST("PLEASE WRITE A MESSAGE OR DRAW SOMETHING!");
         return;
       }
+
+      const NOW = Date.now();
+      if (NOW - lastPostTime < LIMITS.COOLDOWN_MS) {
+        SHOWTOAST("PLEASE WAIT A MOMENT BEFORE POSTING AGAIN.");
+        return;
+      }
+      lastPostTime = NOW;
 
       const TIMESTAMP = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }).toUpperCase();
 
@@ -2384,6 +2397,7 @@
 
       if (error) {
         console.error("ERROR INSERTING POST:", error);
+        lastPostTime = 0;
         SHOWTOAST("FAILED TO POST ENTRY.");
         return;
       }
@@ -2393,50 +2407,6 @@
       CLEARCANVAS();
       SHOWTOAST("POST ADDED!");
       RENDERPOSTS();
-    };
-
-    window.DELETEPOST = async function(id) {
-      const { error } = await DB
-        .from('board_posts')
-        .delete()
-        .eq('id', id);
-
-      if (error) {
-        console.error("ERROR DELETING POST:", error);
-        SHOWTOAST("FAILED TO DELETE ENTRY.");
-        return;
-      }
-
-      RENDERPOSTS();
-      SHOWTOAST("ENTRY REMOVED");
-    };
-
-    function ESCAPEHTML(string) {
-      return String(string).replace(/[&<>"']/g, function (s) {
-        return {
-          '&': '&amp;',
-          '<': '&lt;',
-          '>': '&gt;',
-          '"': '&quot;',
-          "'": '&#39;'
-        }[s];
-      }).toUpperCase();
-    }
-
-    window.PROMPTADMINMODE = function() {
-      if (document.body.classList.contains('admin-mode')) {
-        document.body.classList.remove('admin-mode');
-        SHOWTOAST("EXITED ADMIN MODE");
-        return;
-      }
-
-      const INPUT = prompt("ENTER ADMIN PASSWORD:");
-      if (INPUT === ADMIN_PASSWORD) {
-        document.body.classList.add('admin-mode');
-        SHOWTOAST("ADMIN MODE ENABLED");
-      } else if (INPUT !== null) {
-        SHOWTOAST("INCORRECT PASSWORD");
-      }
     };
 
     function SWITCHACTIVEMODEL(imageSrc, tagText, btnElement) {
@@ -2464,12 +2434,6 @@
         btnElement.classList.add('active');
       }
     }
-
-    document.addEventListener('keydown', (e) => {
-      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
-        window.PROMPTADMINMODE();
-      }
-    });
 
     RENDERPOSTS();
   </script>
