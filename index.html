@@ -1300,8 +1300,9 @@
     @media (max-width: 400px) {
       .specs-grid { grid-template-columns: 1fr; }
     }
-        /* ===== VOD CALENDAR ===== */
-    .vcal { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--SPACE-8); margin: var(--SPACE-6) 0 var(--SPACE-12); align-items: start; }
+   /* ===== VOD CALENDAR ===== */
+    @keyframes vcalFade { from { opacity: 0; } to { opacity: 1; } }
+    .vcal { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--SPACE-8); margin: var(--SPACE-6) 0 var(--SPACE-12); align-items: stretch; }
     .vcal > * { min-width: 0; }
     .vcal-main { padding: var(--SPACE-6); border: 1px solid var(--BORDER-SUBTLE); border-radius: 6px; background: rgba(10, 9, 13, 0.55); }
 
@@ -1317,7 +1318,7 @@
 
     .vcal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: var(--SPACE-2); touch-action: pan-y; }
     .vcal-dow { font-family: var(--FONT-EDITORIAL); font-style: italic; font-size: var(--TEXT-SM); color: rgba(183, 185, 199, 0.7); text-align: center; padding-bottom: var(--SPACE-3); text-transform: none; }
-    .vcal-cell { display: flex; justify-content: center; }
+    .vcal-cell { display: flex; justify-content: center; min-height: 42px; }
     .vcal-day { width: 42px; height: 42px; border-radius: 50%; border: 1px solid transparent; background: transparent; padding: 0; font-family: var(--FONT-SANS); font-size: var(--TEXT-SM); color: rgba(183, 185, 199, 0.35); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; position: relative; }
     .vcal-day.future { color: rgba(183, 185, 199, 0.15); }
     .vcal-day.today { border-color: rgba(226, 228, 246, 0.25); color: var(--ACCENT-SILVER); }
@@ -1335,10 +1336,14 @@
     .vcal-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 
     .vcal-detail { padding: var(--SPACE-6); border: 1px solid var(--BORDER-SUBTLE); border-radius: 6px; background: rgba(10, 9, 13, 0.55); display: flex; flex-direction: column; gap: var(--SPACE-6); }
+    .vcal-detail { contain: size; overflow: hidden; }
+    .vcal-entries { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: var(--SPACE-6); padding-right: var(--SPACE-2); scrollbar-width: thin; scrollbar-color: rgba(226, 228, 246, 0.2) transparent; }
+    .vcal-entries::-webkit-scrollbar { width: 4px; }
+    .vcal-entries::-webkit-scrollbar-thumb { background: rgba(226, 228, 246, 0.2); border-radius: 2px; }
     .vcal-d-head { display: flex; align-items: baseline; gap: var(--SPACE-3); }
     .vcal-d-day { font-family: var(--FONT-HEADING); font-size: 2.5rem; font-weight: 600; line-height: 1; color: var(--ACCENT-ROSE); }
     .vcal-d-sub { font-family: var(--FONT-EDITORIAL); font-style: italic; font-size: var(--TEXT-BASE); color: var(--ACCENT-SILVER); text-transform: none; }
-    .vcal-entry { display: flex; flex-direction: column; gap: var(--SPACE-2); animation: fadeIn .3s ease forwards; }
+    .vcal-entry { display: flex; flex-direction: column; gap: var(--SPACE-2); animation: vcalFade .25s ease forwards; }
     .vcal-entry + .vcal-entry { padding-top: var(--SPACE-6); border-top: 1px solid var(--BORDER-SUBTLE); }
     .vcal-game { display: flex; align-items: center; gap: var(--SPACE-2); font-family: var(--FONT-SANS); font-size: var(--TEXT-XS); letter-spacing: 1.5px; color: var(--ACCENT-SILVER); }
     .vcal-game i { width: 6px; height: 6px; border-radius: 50%; background: var(--c); flex: 0 0 auto; }
@@ -1352,7 +1357,7 @@
     .vcal-watch { align-self: flex-start; display: inline-flex; align-items: center; gap: var(--SPACE-2); margin-top: var(--SPACE-2); padding: var(--SPACE-2) var(--SPACE-4); border: 1px solid var(--ACCENT-SILVER); border-radius: 999px; color: var(--ACCENT-LAVENDER); text-decoration: none; font-family: var(--FONT-HEADING); font-size: var(--TEXT-XS); letter-spacing: 2px; transition: background .2s, color .2s; }
     .vcal-watch:hover { background: var(--ACCENT-LAVENDER); color: var(--BG-DARK); }
     .vcal-watch svg { width: 10px; height: 10px; fill: currentColor; }
-    .vcal-step { display: flex; justify-content: space-between; padding-top: var(--SPACE-4); border-top: 1px solid var(--BORDER-SUBTLE); }
+    .vcal-step { display: flex; justify-content: space-between; margin-top: auto; padding-top: var(--SPACE-4); border-top: 1px solid var(--BORDER-SUBTLE); }
     .vcal-step button { background: none; border: none; padding: 0; cursor: pointer; font-family: var(--FONT-EDITORIAL); font-style: italic; font-size: var(--TEXT-SM); color: var(--ACCENT-VIOLET); text-transform: none; }
     .vcal-step button:hover:not(:disabled) { text-decoration: underline; text-underline-offset: 3px; }
     .vcal-step button:disabled { opacity: .25; cursor: default; }
@@ -1360,10 +1365,13 @@
 
     @media (max-width: 900px) {
       .vcal { grid-template-columns: 1fr; gap: var(--SPACE-4); }
+      .vcal-detail { contain: none; overflow: visible; }
+      .vcal-entries { overflow: visible; }
     }
     @media (max-width: 576px) {
       .vcal-main, .vcal-detail { padding: var(--SPACE-4); }
       .vcal-day { width: 36px; height: 36px; font-size: var(--TEXT-XS); }
+      .vcal-cell { min-height: 36px; }
       .vcal-dow { font-size: var(--TEXT-XS); }
     }
   </style>
@@ -2000,7 +2008,6 @@
             <aside class="vcal-detail" aria-live="polite"></aside>
           </div>
         </div>
-      </div>
 
       <div id="tab-board" class="tab-content">
         <div class="section-header">
@@ -2514,7 +2521,7 @@
       });
       fit();
     })();
-        /* ===== VOD CALENDAR =====
+    /* ===== VOD CALENDAR =====
        One line per stream.
          date  'YYYY-MM-DD'   (required)
          game  what was streamed — sets the dot colour (required)
@@ -2547,14 +2554,14 @@
       { date: '2026-07-15', game: 'JUST CHATTING', title: 'CHATTING + TIER LIST', desc: 'Chatting and making a tier list.' },
       { date: '2026-07-19', game: 'SKY: CHILDREN OF THE LIGHT', desc: 'Sky: Children of the Light stream.' },
       { date: '2026-07-20', game: 'ZENLESS ZONE ZERO',          desc: 'Zenless Zone Zero stream.' },
-      { date: '2026-08-10', game: 'SILVER PALACE',              desc: 'Silver Palace stream.' },
+      { date: '2026-08-10', game: 'SILVER PALACE',              desc: 'Silver Palace, parts 1–3.' },
       { date: '2026-08-11', game: 'SILVER PALACE',              desc: 'Silver Palace stream.' },
       { date: '2026-08-15', game: 'PEAK',                       desc: 'PEAK stream.' },
       { date: '2026-08-30', game: 'PEAK',                       desc: 'PEAK stream.' },
       { date: '2026-08-30', game: 'R.E.P.O.',                   desc: 'R.E.P.O. stream.' },
       { date: '2026-09-03', game: 'ZENLESS ZONE ZERO', desc: 'Zenless Zone Zero stream.' },
-      { date: '2026-09-03', game: 'KILLER BEAN', title: 'KILLER BEAN FT CRUMB', desc: 'Killer Bean ft. Crumb.' },
-      { date: '2026-11-25', game: 'ARKNIGHTS: ENDFIELD', title: 'YAPPING THEN CATCHING UP WITH MAIN STORY BCS I AM SO BEHIND', desc: 'Yapping, then catching up on the Arknights: Endfield main story.' }
+      { date: '2026-09-03', game: 'KILLER BEAN', title: 'KILLER BEAN FT CRUMB', desc: 'Killer Bean with Crumb.' },
+      { date: '2026-11-25', game: 'ARKNIGHTS: ENDFIELD', title: 'YAPPING THEN CATCHING UP WITH MAIN STORY BCS I AM SO BEHIND', desc: '' }
     ];
 
     (function VODCALENDAR() {
@@ -2629,6 +2636,7 @@
           cell.appendChild(day);
           GRID.appendChild(cell);
         }
+        for (let i = offset + days; i < 42; i++) GRID.appendChild(EL('div', 'vcal-cell'));
         $('[data-count]').textContent = count ? `${count} stream${count === 1 ? '' : 's'} in ${CAP(MONTHS[m])}` : `No streams in ${CAP(MONTHS[m])}`;
         $('[data-prev]').disabled = viewI <= MINI;
         $('[data-next]').disabled = viewI >= MAXI;
@@ -2642,6 +2650,8 @@
         head.appendChild(EL('div', 'vcal-d-day', date.getDate()));
         head.appendChild(EL('div', 'vcal-d-sub', date.toLocaleDateString('en-GB', { weekday: 'long' }) + ', ' + date.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })));
         DETAIL.appendChild(head);
+        const LIST = EL('div', 'vcal-entries');
+        DETAIL.appendChild(LIST);
 
         BYDATE[selected].forEach(s => {
           const e = EL('div', 'vcal-entry');
@@ -2672,7 +2682,7 @@
             a.innerHTML = '<svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>WATCH';
             e.appendChild(a);
           }
-          DETAIL.appendChild(e);
+          LIST.appendChild(e);
         });
 
         const idx = DATES.indexOf(selected);
