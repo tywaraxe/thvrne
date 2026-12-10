@@ -1300,80 +1300,129 @@
     @media (max-width: 400px) {
       .specs-grid { grid-template-columns: 1fr; }
     }
-   /* ===== VOD CALENDAR ===== */
+    /* ===== VOD CALENDAR — almanac page ===== */
     @keyframes vcalFade { from { opacity: 0; } to { opacity: 1; } }
-    .vcal { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--SPACE-8); margin: var(--SPACE-6) 0 var(--SPACE-12); align-items: stretch; }
+    .vcal { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 0; align-items: stretch; margin: var(--SPACE-6) 0 0; border: 1px solid rgba(226, 228, 246, 0.14); border-radius: 2px; background: rgba(11, 10, 15, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 0 0 4px rgba(11, 10, 15, 0.6), 0 0 0 5px rgba(226, 228, 246, 0.06), 0 24px 60px rgba(0, 0, 0, 0.4); }
     .vcal > * { min-width: 0; }
-    .vcal-note { margin: 0 0 var(--SPACE-12); font-family: var(--FONT-EDITORIAL); font-style: italic; font-size: var(--TEXT-SM); color: rgba(183, 185, 199, 0.6); text-transform: none; }
-    .vcal-main { padding: var(--SPACE-6); border: 1px solid var(--BORDER-SUBTLE); border-radius: 6px; background: rgba(10, 9, 13, 0.55); }
+    .vcal-main, .vcal-detail { padding: var(--SPACE-6) var(--SPACE-8) var(--SPACE-4); display: flex; flex-direction: column; gap: 0; border: none; border-radius: 0; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; position: static; }
+    .vcal-detail { border-left: 1px solid rgba(226, 228, 246, 0.1); contain: size; overflow: hidden; }
+    .vcal-note { margin: var(--SPACE-4) 0 var(--SPACE-12); font-family: var(--FONT-EDITORIAL); font-style: italic; font-size: var(--TEXT-SM); color: rgba(183, 185, 199, 0.7); text-transform: none; }
 
-    .vcal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--SPACE-6); }
-    .vcal-title { display: flex; align-items: baseline; gap: var(--SPACE-3); }
-    .vcal-month { font-family: var(--FONT-HEADING); font-size: var(--TEXT-LG); font-weight: 600; letter-spacing: 5px; color: var(--ACCENT-ROSE); }
-    .vcal-year { font-family: var(--FONT-EDITORIAL); font-style: italic; font-size: var(--TEXT-BASE); color: var(--ACCENT-SILVER); text-transform: none; }
-    .vcal-arrows { display: flex; gap: var(--SPACE-1); }
-    .vcal-arrow { width: 32px; height: 32px; border-radius: 50%; border: none; background: transparent; color: var(--ACCENT-SILVER); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .2s, color .2s; }
-    .vcal-arrow:hover:not(:disabled) { background: rgba(226, 228, 246, 0.08); color: var(--ACCENT-ROSE); }
-    .vcal-arrow:disabled { opacity: .2; cursor: default; }
-    .vcal-arrow svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.75; }
+    /* folio header — same height both sides */
+    .vcal-head, .vcal-d-head { height: 72px; flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: var(--SPACE-4); border-bottom: 1px solid rgba(226, 228, 246, 0.14); margin: 0; }
+    .vcal-folio { display: flex; align-items: center; gap: var(--SPACE-4); min-width: 0; }
+    .vcal-roman { font-family: var(--FONT-HEADING); font-size: 2.6rem; font-weight: 400; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(226, 228, 246, 0.55); letter-spacing: 2px; min-width: 2.2ch; }
+    .vcal-folio-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .vcal-month { font-family: var(--FONT-HEADING); font-size: var(--TEXT-LG); font-weight: 600; letter-spacing: 6px; color: var(--ACCENT-ROSE); line-height: 1; }
+    .vcal-meta { font-family: var(--FONT-EDITORIAL); font-style: italic; font-size: var(--TEXT-SM); color: var(--ACCENT-SILVER); text-transform: none; white-space: nowrap; }
+    .vcal-yearbox { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+    .vcal-year { font-family: var(--FONT-EDITORIAL); font-style: italic; font-size: 1.5rem; line-height: 1; color: var(--ACCENT-ROSE); }
+    .vcal-link { background: none; border: none; padding: 0; cursor: pointer; font-family: var(--FONT-EDITORIAL); font-style: italic; font-size: var(--TEXT-SM); color: var(--ACCENT-VIOLET); text-transform: none; text-decoration: underline; text-decoration-color: rgba(223, 234, 254, 0.3); text-underline-offset: 3px; }
+    .vcal-link:hover { text-decoration-color: currentColor; }
+    .vcal-jumps { font-family: var(--FONT-EDITORIAL); font-style: italic; font-size: var(--TEXT-SM); color: rgba(183, 185, 199, 0.5); white-space: nowrap; }
 
-    .vcal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: var(--SPACE-2); touch-action: pan-y; }
-    .vcal-dow { font-family: var(--FONT-EDITORIAL); font-style: italic; font-size: var(--TEXT-SM); color: rgba(183, 185, 199, 0.7); text-align: center; padding-bottom: var(--SPACE-3); text-transform: none; }
-    .vcal-cell { display: flex; justify-content: center; min-height: 42px; }
-    .vcal-day { width: 42px; height: 42px; border-radius: 50%; border: 1px solid transparent; background: transparent; padding: 0; font-family: var(--FONT-SANS); font-size: var(--TEXT-SM); color: rgba(183, 185, 199, 0.35); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; position: relative; }
-    .vcal-day.future { color: rgba(183, 185, 199, 0.15); }
-    .vcal-day.today { border-color: rgba(226, 228, 246, 0.25); color: var(--ACCENT-SILVER); }
-    .vcal-day.has { cursor: pointer; color: var(--ACCENT-ROSE); font-weight: 600; background: rgba(226, 228, 246, 0.08); transition: background .2s, color .2s, transform .2s; }
-    .vcal-day.has:hover { background: rgba(226, 228, 246, 0.16); transform: scale(1.06); }
-    .vcal-day.has.selected { background: var(--ACCENT-LAVENDER); color: var(--BG-DARK); box-shadow: 0 0 20px rgba(226, 228, 246, 0.25); }
-    .vcal-day:focus-visible { outline: 1px solid var(--ACCENT-VIOLET); outline-offset: 2px; }
-    .vcal-num { line-height: 1; }
-    .vcal-dots { display: flex; gap: 3px; height: 4px; }
-    .vcal-dots i { width: 4px; height: 4px; border-radius: 50%; background: var(--c); }
-    .vcal-day.selected .vcal-dots i { background: var(--BG-DARK); }
+    /* ruled grid, like a printed page */
+    .vcal-dows { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); padding: var(--SPACE-3) 0 var(--SPACE-2); }
+    .vcal-dow { font-family: var(--FONT-HEADING); font-size: 0.62rem; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(183, 185, 199, 0.6); padding-left: 8px; }
+    .vcal-dow.wknd { color: rgba(223, 234, 254, 0.8); }
+    .vcal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-auto-rows: 56px; border-top: 1px solid rgba(226, 228, 246, 0.1); border-left: 1px solid rgba(226, 228, 246, 0.1); touch-action: pan-y; }
+    .vcal-cell { border-right: 1px solid rgba(226, 228, 246, 0.1); border-bottom: 1px solid rgba(226, 228, 246, 0.1); position: relative; min-width: 0; }
+    .vcal-cell.out { background: repeating-linear-gradient(135deg, transparent 0 6px, rgba(226, 228, 246, 0.025) 6px 7px); }
+    .vcal-day { all: unset; box-sizing: border-box; position: absolute; inset: 0; padding: 6px 8px; display: flex; flex-direction: column; justify-content: space-between; color: rgba(226, 228, 246, 0.45); font-family: var(--FONT-EDITORIAL); }
+    .vcal-num { font-size: 1.05rem; line-height: 1; font-variant-numeric: lining-nums; }
+    .vcal-day.wknd { color: rgba(223, 234, 254, 0.55); }
+    .vcal-day.future { color: rgba(226, 228, 246, 0.15); }
+    .vcal-day.today .vcal-num { color: var(--ACCENT-ROSE); }
+    .vcal-day.today::after { content: "today"; position: absolute; top: 7px; right: 8px; font-style: italic; font-size: 0.68rem; color: var(--ACCENT-VIOLET); }
+    .vcal-day.has { cursor: pointer; color: var(--ACCENT-ROSE); background: rgba(226, 228, 246, 0.045); transition: background .2s, color .2s; }
+    .vcal-day.has .vcal-num { font-weight: 600; }
+    .vcal-day.has:hover { background: rgba(226, 228, 246, 0.1); }
+    .vcal-day.has.selected { background: var(--ACCENT-LAVENDER); color: var(--BG-DARK); }
+    .vcal-day:focus-visible { outline: 1px solid var(--ACCENT-VIOLET); outline-offset: -3px; }
+    .vcal-tags { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+    .vcal-tag { display: flex; align-items: center; gap: 4px; font-style: italic; font-size: 0.72rem; line-height: 1.2; color: inherit; opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .vcal-tag i, .vcal-dia { width: 5px; height: 5px; flex: 0 0 auto; background: var(--c); transform: rotate(45deg); display: inline-block; }
+    .vcal-day.selected .vcal-tag i { background: var(--BG-DARK); }
 
-    .vcal-foot { display: flex; justify-content: space-between; align-items: center; margin-top: var(--SPACE-6); padding-top: var(--SPACE-4); border-top: 1px solid var(--BORDER-SUBTLE); font-family: var(--FONT-EDITORIAL); font-style: italic; font-size: var(--TEXT-SM); color: var(--ACCENT-SILVER); text-transform: none; }
-    .vcal-link { background: none; border: none; color: var(--ACCENT-VIOLET); font: inherit; cursor: pointer; padding: 0; }
-    .vcal-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+    /* page footer */
+    .vcal-foot, .vcal-step { margin-top: auto; height: 44px; flex: 0 0 auto; display: flex; justify-content: space-between; align-items: flex-end; border-top: none; font-family: var(--FONT-EDITORIAL); font-style: italic; font-size: var(--TEXT-SM); color: var(--ACCENT-SILVER); text-transform: none; }
+    .vcal-foot button, .vcal-step button { background: none; border: none; padding: 0; cursor: pointer; font: inherit; color: var(--ACCENT-VIOLET); }
+    .vcal-foot button:hover:not(:disabled), .vcal-step button:hover:not(:disabled) { color: var(--ACCENT-ROSE); }
+    .vcal-foot button:disabled, .vcal-step button:disabled { opacity: .25; cursor: default; }
+    .vcal-count { color: rgba(183, 185, 199, 0.75); }
 
-    .vcal-detail { padding: var(--SPACE-6); border: 1px solid var(--BORDER-SUBTLE); border-radius: 6px; background: rgba(10, 9, 13, 0.55); display: flex; flex-direction: column; gap: var(--SPACE-6); }
-    .vcal-detail { contain: size; overflow: hidden; }
-    .vcal-entries { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: var(--SPACE-6); padding-right: var(--SPACE-2); scrollbar-width: thin; scrollbar-color: rgba(226, 228, 246, 0.2) transparent; }
+    /* journal entry */
+    .vcal-d-head { justify-content: flex-start; align-items: center; }
+    .vcal-d-day { font-family: var(--FONT-HEADING); font-size: 2.6rem; font-weight: 400; line-height: 1; color: var(--ACCENT-ROSE); min-width: 1.6ch; }
+    .vcal-d-sub { display: flex; flex-direction: column; gap: 3px; }
+    .vcal-d-weekday { font-family: var(--FONT-HEADING); font-size: var(--TEXT-SM); font-weight: 600; letter-spacing: 4px; color: var(--ACCENT-ROSE); text-transform: uppercase; line-height: 1; }
+    .vcal-d-month { font-family: var(--FONT-EDITORIAL); font-style: italic; font-size: var(--TEXT-SM); color: var(--ACCENT-SILVER); text-transform: none; }
+    .vcal-d-no { margin-left: auto; align-self: flex-start; padding-top: 14px; font-family: var(--FONT-EDITORIAL); font-style: italic; font-size: var(--TEXT-SM); color: rgba(183, 185, 199, 0.7); text-transform: none; }
+
+    .vcal-entries { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: var(--SPACE-6); padding: var(--SPACE-6) var(--SPACE-2) var(--SPACE-4) 0; scrollbar-width: thin; scrollbar-color: rgba(226, 228, 246, 0.2) transparent; }
     .vcal-entries::-webkit-scrollbar { width: 4px; }
     .vcal-entries::-webkit-scrollbar-thumb { background: rgba(226, 228, 246, 0.2); border-radius: 2px; }
-    .vcal-d-head { display: flex; align-items: baseline; gap: var(--SPACE-3); }
-    .vcal-d-day { font-family: var(--FONT-HEADING); font-size: 2.5rem; font-weight: 600; line-height: 1; color: var(--ACCENT-ROSE); }
-    .vcal-d-sub { font-family: var(--FONT-EDITORIAL); font-style: italic; font-size: var(--TEXT-BASE); color: var(--ACCENT-SILVER); text-transform: none; }
     .vcal-entry { display: flex; flex-direction: column; gap: var(--SPACE-2); animation: vcalFade .25s ease forwards; }
-    .vcal-entry + .vcal-entry { padding-top: var(--SPACE-6); border-top: 1px solid var(--BORDER-SUBTLE); }
-    .vcal-game { display: flex; align-items: center; gap: var(--SPACE-2); font-family: var(--FONT-SANS); font-size: var(--TEXT-XS); letter-spacing: 1.5px; color: var(--ACCENT-SILVER); }
-    .vcal-game i { width: 6px; height: 6px; border-radius: 50%; background: var(--c); flex: 0 0 auto; }
-    .vcal-game span { text-transform: none; font-family: var(--FONT-EDITORIAL); font-style: italic; font-size: var(--TEXT-SM); letter-spacing: 0; }
-    .vcal-entry h3 { font-family: var(--FONT-HEADING); font-size: var(--TEXT-BASE); font-weight: 600; letter-spacing: 1.5px; line-height: 1.45; color: var(--ACCENT-ROSE); margin: 0; }
-    .vcal-entry h3.vcal-game-title { display: flex; align-items: center; gap: var(--SPACE-3); }
-    .vcal-game-title i { width: 7px; height: 7px; border-radius: 50%; background: var(--c); flex: 0 0 auto; }
-    .vcal-entry p { font-family: var(--FONT-SANS); font-size: var(--TEXT-SM); line-height: 1.65; color: var(--ACCENT-SILVER); text-transform: none; margin: 0; }
-    .vcal-thumb { width: 100%; aspect-ratio: 16 / 9; border-radius: 4px; overflow: hidden; background: var(--ACCENT-OBSIDIAN); margin-bottom: var(--SPACE-2); }
+    .vcal-entry + .vcal-entry { padding-top: var(--SPACE-6); border-top: 1px dashed rgba(226, 228, 246, 0.12); }
+    .vcal-game { display: flex; align-items: center; gap: var(--SPACE-2); font-family: var(--FONT-HEADING); font-size: 0.65rem; letter-spacing: 2.5px; color: var(--ACCENT-SILVER); }
+    .vcal-entry h3 { font-family: var(--FONT-HEADING); font-size: 1.05rem; font-weight: 600; letter-spacing: 1.5px; line-height: 1.4; color: var(--ACCENT-ROSE); margin: 0; }
+    .vcal-entry p { font-family: var(--FONT-EDITORIAL); font-style: italic; font-size: 1.05rem; line-height: 1.55; color: var(--ACCENT-SILVER); text-transform: none; margin: 0; }
+    .vcal-vine.section-header { margin: var(--SPACE-1) 0 0; padding: 0; }
+    .vcal-vine.section-header::after { width: min(100%, 220px); height: 16px; margin-top: 0; opacity: .8; }
+    .vcal-thumb { width: 100%; aspect-ratio: 16 / 9; border-radius: 2px; overflow: hidden; background: var(--ACCENT-OBSIDIAN); }
     .vcal-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .vcal-watch { align-self: flex-start; display: inline-flex; align-items: center; gap: var(--SPACE-2); margin-top: var(--SPACE-2); padding: var(--SPACE-2) var(--SPACE-4); border: 1px solid var(--ACCENT-SILVER); border-radius: 999px; color: var(--ACCENT-LAVENDER); text-decoration: none; font-family: var(--FONT-HEADING); font-size: var(--TEXT-XS); letter-spacing: 2px; transition: background .2s, color .2s; }
+    .vcal-watch { align-self: flex-start; display: inline-flex; align-items: center; gap: var(--SPACE-2); margin-top: var(--SPACE-2); padding: var(--SPACE-2) var(--SPACE-4); border: 1px solid var(--ACCENT-SILVER); color: var(--ACCENT-LAVENDER); text-decoration: none; font-family: var(--FONT-HEADING); font-size: var(--TEXT-XS); letter-spacing: 2px; transition: background .2s, color .2s; }
     .vcal-watch:hover { background: var(--ACCENT-LAVENDER); color: var(--BG-DARK); }
     .vcal-watch svg { width: 10px; height: 10px; fill: currentColor; }
-    .vcal-step { display: flex; justify-content: space-between; margin-top: auto; padding-top: var(--SPACE-4); border-top: 1px solid var(--BORDER-SUBTLE); }
-    .vcal-step button { background: none; border: none; padding: 0; cursor: pointer; font-family: var(--FONT-EDITORIAL); font-style: italic; font-size: var(--TEXT-SM); color: var(--ACCENT-VIOLET); text-transform: none; }
-    .vcal-step button:hover:not(:disabled) { text-decoration: underline; text-underline-offset: 3px; }
-    .vcal-step button:disabled { opacity: .25; cursor: default; }
-    .vcal-empty { text-align: center; font-family: var(--FONT-EDITORIAL); font-style: italic; color: var(--ACCENT-SILVER); text-transform: none; padding: var(--SPACE-8) 0; }
+
+    /* "also this month" — table-of-contents leaders */
+    .vcal-mlist { flex: 0 0 auto; padding: var(--SPACE-3) 0 var(--SPACE-2); border-top: 1px solid rgba(226, 228, 246, 0.1); }
+    .vcal-mlist-title { font-family: var(--FONT-HEADING); font-size: 0.62rem; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(183, 185, 199, 0.6); margin-bottom: var(--SPACE-2); }
+    .vcal-ml { display: flex; align-items: baseline; gap: var(--SPACE-2); width: 100%; background: none; border: none; padding: 2px 0; cursor: pointer; text-align: left; color: var(--ACCENT-SILVER); font-family: var(--FONT-EDITORIAL); font-size: 0.95rem; transition: color .15s; }
+    .vcal-ml .vcal-dia { align-self: center; }
+    .vcal-ml span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+    .vcal-ml .lead { flex: 1 1 auto; min-width: 12px; border-bottom: 1px dotted rgba(226, 228, 246, 0.25); transform: translateY(-4px); }
+    .vcal-ml b { font-weight: 400; font-style: italic; color: var(--ACCENT-ROSE); }
+    .vcal-ml:hover { color: var(--ACCENT-ROSE); }
+    .vcal-ml.current { color: var(--ACCENT-ROSE); }
+    .vcal-ml.current span::after { content: " ·"; color: var(--ACCENT-VIOLET); }
 
     @media (max-width: 900px) {
-      .vcal { grid-template-columns: 1fr; gap: var(--SPACE-4); }
-      .vcal-detail { contain: none; overflow: visible; }
+      .vcal { grid-template-columns: 1fr; }
+      .vcal-detail { border-left: none; border-top: 1px solid rgba(226, 228, 246, 0.1); contain: none; }
       .vcal-entries { overflow: visible; }
+      .vcal-step { margin-top: var(--SPACE-2); }
     }
     @media (max-width: 576px) {
       .vcal-main, .vcal-detail { padding: var(--SPACE-4); }
-      .vcal-day { width: 36px; height: 36px; font-size: var(--TEXT-XS); }
-      .vcal-cell { min-height: 36px; }
-      .vcal-dow { font-size: var(--TEXT-XS); }
+      .vcal-roman { font-size: 2rem; }
+      .vcal-meta { display: none; }
+      .vcal-grid { grid-auto-rows: 46px; }
+      .vcal-day { padding: 4px 5px; }
+      .vcal-num { font-size: 0.9rem; }
+      .vcal-tag { font-size: 0; gap: 0; }
+      .vcal-tags { flex-direction: row; gap: 3px; }
+      .vcal-dow { padding-left: 5px; letter-spacing: 1px; }
+      .vcal-day.today::after { content: "•"; font-style: normal; }
+    }
+
+    /* roses */
+    .vcal { position: relative; --vcal-rose: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22 fill=%22none%22 stroke=%22%23B7B9C7%22 stroke-width=%221%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E %3Cpath d=%22M33 48c-6.5-1-11.5 2.6-13 8.6 6.4.6 11.6-2.8 13-8.6z%22 fill=%22%2314121A%22/%3E %3Cpath d=%22M33 48c5.8-3.4 12-2.4 15.6 2.2-5.6 2.8-11.6 2-15.6-2.2z%22 fill=%22%2314121A%22/%3E %3Cpath d=%22M33 48l-7.8 6M33 48l9.4 1.4%22 stroke-width=%22.6%22 opacity=%22.7%22/%3E %3Cpath d=%22M37.4 14.0 Q50.5 16.1 47.0 28.8 Q49.0 41.9 35.8 42.5 Q24.0 48.5 19.4 36.1 Q10.0 26.8 20.4 18.5 Q26.4 6.7 37.4 14.0Z%22 fill=%22%2314121A%22/%3E %3Cpath d=%22M40.3 22.4 Q47.0 28.4 39.9 34.1 Q36.2 42.4 28.6 37.4 Q19.6 36.5 22.0 27.7 Q20.1 18.8 29.2 18.4 Q37.0 13.9 40.3 22.4Z%22 fill=%22%2314121A%22/%3E %3Cpath d=%22M37.3 29.6 Q36.2 36.0 30.4 33.3 Q24.0 32.2 26.7 26.4 Q27.8 20.0 33.6 22.7 Q40.0 23.8 37.3 29.6Z%22 fill=%22%2314121A%22/%3E %3Cpath d=%22M32.3 28.5 L32.3 28.6 L32.2 28.7 L32.1 28.8 L32.0 28.8 L31.9 28.9 L31.8 28.9 L31.6 28.9 L31.5 28.9 L31.3 28.9 L31.1 28.8 L31.0 28.7 L30.8 28.6 L30.7 28.5 L30.6 28.3 L30.5 28.1 L30.5 27.9 L30.4 27.7 L30.5 27.4 L30.5 27.2 L30.6 27.0 L30.7 26.7 L30.8 26.5 L31.0 26.3 L31.2 26.2 L31.5 26.0 L31.8 25.9 L32.1 25.8 L32.4 25.8 L32.7 25.8 L33.0 25.9 L33.3 26.0 L33.6 26.1 L33.9 26.3 L34.2 26.6 L34.4 26.9 L34.6 27.2 L34.7 27.6 L34.8 27.9 L34.8 28.3 L34.8 28.7 L34.8 29.1 L34.6 29.5 L34.4 29.9 L34.2 30.3 L33.9 30.6 L33.5 30.9 L33.1 31.1 L32.7 31.3 L32.2 31.4 L31.8 31.5 L31.3 31.5 L30.8 31.4 L30.3 31.3 L29.8 31.0 L29.4 30.8 L29.0 30.4 L28.6 30.0 L28.3 29.5 L28.1 29.0%22 stroke-width=%22.9%22/%3E %3C/svg%3E"); }
+    .vcal::before, .vcal::after { content: ""; position: absolute; pointer-events: none; z-index: 2; background: var(--vcal-rose) center / contain no-repeat; }
+    .vcal::before { width: 58px; height: 58px; top: -26px; left: -24px; transform: rotate(-24deg); }
+    .vcal::after { width: 76px; height: 76px; right: -28px; bottom: -32px; transform: rotate(18deg); }
+    .vcal-cell.rose { background: var(--vcal-rose) center / 40px no-repeat, repeating-linear-gradient(135deg, transparent 0 6px, rgba(226, 228, 246, 0.025) 6px 7px); }
+    .vcal-cell.rose::after { content: ""; position: absolute; inset: 0; background: rgba(11, 10, 15, 0.45); }
+    .vcal-day.today { cursor: pointer; }
+    .vcal-day.today.selected:not(.has) { background: rgba(226, 228, 246, 0.12); box-shadow: inset 0 0 0 1px var(--ACCENT-LAVENDER); }
+    .vcal-quiet { display: flex; flex-direction: column; align-items: flex-start; gap: var(--SPACE-3); padding-top: var(--SPACE-2); }
+    .vcal-quiet-rose { width: 44px; height: 44px; background: var(--vcal-rose) center / contain no-repeat; opacity: .7; }
+    .vcal-quiet p { font-family: var(--FONT-EDITORIAL); font-style: italic; font-size: 1.05rem; line-height: 1.55; color: var(--ACCENT-SILVER); text-transform: none; margin: 0; }
+    .vcal-quiet button { background: none; border: none; padding: 0; cursor: pointer; font-family: var(--FONT-EDITORIAL); font-style: italic; font-size: 1.05rem; color: var(--ACCENT-VIOLET); text-decoration: underline; text-decoration-color: rgba(223, 234, 254, 0.3); text-underline-offset: 3px; text-align: left; }
+    @media (max-width: 576px) {
+      .vcal::before { width: 34px; height: 34px; top: -14px; left: -10px; }
+      .vcal::after { width: 42px; height: 42px; right: -10px; bottom: -18px; }
+      .vcal-cell.rose { background-size: 26px, auto; }
     }
   </style>
 
@@ -1988,29 +2037,34 @@
 
         <div id="vods-pane" class="gallery-view-pane">
           <div class="section-header">
-            <h2 class="section-title">EXPLORE BROADCASTS</h2>
-            <div class="section-subtitle">Archives &amp; stream highlights</div>
+            <h2 class="section-title">STREAM ALMANAC</h2>
+            <div class="section-subtitle">every stream, pressed like roses between the pages</div>
           </div>
           <div id="VCAL" class="vcal">
             <div class="vcal-main">
               <div class="vcal-head">
-                <div class="vcal-title" aria-live="polite"><span class="vcal-month"></span><span class="vcal-year"></span></div>
-                <div class="vcal-arrows">
-                  <button type="button" class="vcal-arrow" data-prev aria-label="Previous month"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
-                  <button type="button" class="vcal-arrow" data-next aria-label="Next month"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+                <div class="vcal-folio">
+                  <span class="vcal-roman" aria-hidden="true"></span>
+                  <div class="vcal-folio-text" aria-live="polite"><span class="vcal-month"></span><span class="vcal-meta"></span></div>
+                </div>
+                <div class="vcal-yearbox">
+                  <span class="vcal-year"></span>
+                  <span class="vcal-jumps"><button type="button" class="vcal-link" data-today>today</button> · <button type="button" class="vcal-link" data-latest>latest stream</button></span>
                 </div>
               </div>
+              <div class="vcal-dows"></div>
               <div class="vcal-grid"></div>
               <div class="vcal-foot">
-                <span data-count></span>
-                <button type="button" class="vcal-link" data-latest>Latest stream</button>
+                <button type="button" data-prev></button>
+                <span class="vcal-count" data-count></span>
+                <button type="button" data-next></button>
               </div>
             </div>
             <aside class="vcal-detail" aria-live="polite"></aside>
           </div>
-         <p class="vcal-note">Stream records may not be fully accurate. All data collected by Akane.</p>
+          <p class="vcal-note">Stream records may not be fully accurate. All data collected by Akane.</p>
         </div>
-        </div>
+      </div>
 
       <div id="tab-board" class="tab-content">
         <div class="section-header">
@@ -2562,7 +2616,7 @@
       { date: '2026-08-15', game: 'PEAK',                       desc: 'PEAK stream.' },
       { date: '2026-08-30', game: 'PEAK',                       desc: 'PEAK stream.' },
       { date: '2026-08-30', game: 'R.E.P.O.',                   desc: 'R.E.P.O. stream.' },
-      { date: '2026-09-03', game: 'ZENLESS ZONE ZERO', desc: 'Zenless Zone Zero stream.' },
+      { date: '2026-09-03', game: 'ZENLESS ZONE ZERO',          desc: 'Zenless Zone Zero stream.' },
       { date: '2026-09-03', game: 'KILLER BEAN', title: 'KILLER BEAN FT CRUMB', desc: 'Killer Bean with Crumb.' },
       { date: '2026-11-25', game: 'ARKNIGHTS: ENDFIELD', title: 'YAPPING THEN CATCHING UP WITH MAIN STORY BCS I AM SO BEHIND', desc: '' }
     ];
@@ -2571,26 +2625,32 @@
       const ROOT = document.getElementById('VCAL');
       if (!ROOT) return;
 
-      const MONTHS = ['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
+      const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+      const ROMAN = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
+      const ORD = ['first','second','third','fourth','fifth','sixth','seventh','eighth','ninth','tenth','eleventh','twelfth'];
       const DOW = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+      const SHORT = { 'SKY: CHILDREN OF THE LIGHT': 'Sky', 'ZENLESS ZONE ZERO': 'ZZZ', 'GENSHIN IMPACT': 'Genshin', 'JUST CHATTING': 'Chatting', 'ARKNIGHTS: ENDFIELD': 'Endfield', 'SILVER PALACE': 'Silver Palace', 'KILLER BEAN': 'Killer Bean', 'R.E.P.O.': 'R.E.P.O.', 'PEAK': 'PEAK', 'QUIZ': 'Quiz' };
       const PAD = n => String(n).padStart(2, '0');
       const KEY = (y, m, d) => `${y}-${PAD(m + 1)}-${PAD(d)}`;
       const PARSE = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
       const COLOUR = g => VOD_GAME_COLOURS[g] || '#E2E4F6';
+      const NICE = g => SHORT[g] || g.charAt(0) + g.slice(1).toLowerCase();
       const MI = d => d.getFullYear() * 12 + d.getMonth();
-      const CAP = w => w.charAt(0) + w.slice(1).toLowerCase();
+      const NTH = n => n + ((n % 100 >= 11 && n % 100 <= 13) ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th'));
 
       const ALL = VOD_STREAMS.slice().sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')));
       const BYDATE = {};
       ALL.forEach(s => { (BYDATE[s.date] = BYDATE[s.date] || []).push(s); });
       const DATES = Object.keys(BYDATE).sort();
-      const TODAY = new Date(); TODAY.setHours(0, 0, 0, 0);
-      const TODAYKEY = KEY(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate());
+      // "today" is always worked out in UK time, whatever the visitor's clock says
+      const UKPARTS = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date()).map(p => [p.type, p.value]));
+      const TODAYKEY = `${UKPARTS.year}-${UKPARTS.month}-${UKPARTS.day}`;
+      const TODAY = PARSE(TODAYKEY);
 
       const MINI = DATES.length ? MI(PARSE(DATES[0])) : MI(TODAY);
       const MAXI = Math.max(MI(TODAY), DATES.length ? MI(PARSE(DATES[DATES.length - 1])) : 0);
-      let selected = DATES[DATES.length - 1] || null;
-      let viewI = selected ? MI(PARSE(selected)) : MAXI;
+      let selected = TODAYKEY;
+      let viewI = MI(TODAY);
 
       const $ = s => ROOT.querySelector(s);
       const GRID = $('.vcal-grid'), DETAIL = $('.vcal-detail');
@@ -2601,25 +2661,34 @@
         if (text != null) e.textContent = text;
         return e;
       }
+      function DIA(game) { const i = EL('i', 'vcal-dia'); i.style.setProperty('--c', COLOUR(game)); return i; }
       function GO(i) { viewI = Math.max(MINI, Math.min(MAXI, i)); RENDERGRID(); }
       function SELECT(k) { selected = k; viewI = MI(PARSE(k)); RENDERGRID(); RENDERDETAIL(); }
+      const BEFORE = k => DATES.filter(d => d < k).pop();
+      const AFTER = k => DATES.find(d => d > k);
+
+      const DOWS = $('.vcal-dows');
+      DOW.forEach((d, i) => DOWS.appendChild(EL('div', 'vcal-dow' + (i > 4 ? ' wknd' : ''), d)));
 
       function RENDERGRID() {
         const y = Math.floor(viewI / 12), m = viewI % 12;
-        $('.vcal-month').textContent = MONTHS[m];
-        $('.vcal-year').textContent = y;
-        GRID.replaceChildren();
-        DOW.forEach(d => GRID.appendChild(EL('div', 'vcal-dow', d)));
-        const offset = (new Date(y, m, 1).getDay() + 6) % 7;
         const days = new Date(y, m + 1, 0).getDate();
-        for (let i = 0; i < offset; i++) GRID.appendChild(EL('div', 'vcal-cell'));
+        const offset = (new Date(y, m, 1).getDay() + 6) % 7;
+        $('.vcal-roman').textContent = ROMAN[m];
+        $('.vcal-month').textContent = MONTHS[m].toUpperCase();
+        $('.vcal-year').textContent = y;
 
+        GRID.replaceChildren();
+        for (let i = 0; i < offset; i++) GRID.appendChild(EL('div', 'vcal-cell out'));
         let count = 0;
         for (let d = 1; d <= days; d++) {
           const k = KEY(y, m, d);
           const list = BYDATE[k];
+          const col = (offset + d - 1) % 7;
           const cell = EL('div', 'vcal-cell');
-          const day = EL(list ? 'button' : 'div', 'vcal-day');
+          const isToday = k === TODAYKEY;
+          const day = EL(list || isToday ? 'button' : 'div', 'vcal-day');
+          if (col > 4) day.classList.add('wknd');
           if (k === TODAYKEY) day.classList.add('today');
           if (k > TODAYKEY) day.classList.add('future');
           day.appendChild(EL('span', 'vcal-num', d));
@@ -2630,33 +2699,71 @@
             if (k === selected) { day.classList.add('selected'); day.setAttribute('aria-current', 'date'); }
             const names = list.map(s => s.title || s.game).join(' / ');
             day.title = names;
-            day.setAttribute('aria-label', `${d} ${CAP(MONTHS[m])}: ${names}`);
-            const dots = EL('span', 'vcal-dots');
-            list.forEach(s => { const i = EL('i'); i.style.setProperty('--c', COLOUR(s.game)); dots.appendChild(i); });
-            day.appendChild(dots);
+            day.setAttribute('aria-label', `${NTH(d)} ${MONTHS[m]}: ${names}`);
+            const tags = EL('span', 'vcal-tags');
+            list.forEach(s => {
+              const t = EL('span', 'vcal-tag');
+              const i = EL('i'); i.style.setProperty('--c', COLOUR(s.game));
+              t.append(i, document.createTextNode(NICE(s.game)));
+              tags.appendChild(t);
+            });
+            day.appendChild(tags);
+            day.addEventListener('click', () => SELECT(k));
+          } else if (isToday) {
+            day.type = 'button';
+            if (k === selected) day.classList.add('selected');
+            day.setAttribute('aria-label', `Today, ${NTH(d)} ${MONTHS[m]}: no broadcast`);
             day.addEventListener('click', () => SELECT(k));
           }
           cell.appendChild(day);
           GRID.appendChild(cell);
         }
-        for (let i = offset + days; i < 42; i++) GRID.appendChild(EL('div', 'vcal-cell'));
-        $('[data-count]').textContent = count ? `${count} stream${count === 1 ? '' : 's'} in ${CAP(MONTHS[m])}` : `No streams in ${CAP(MONTHS[m])}`;
-        $('[data-prev]').disabled = viewI <= MINI;
-        $('[data-next]').disabled = viewI >= MAXI;
+        for (let i = offset + days; i < 42; i++) GRID.appendChild(EL('div', 'vcal-cell out'));
+        // one pressed rose per page: in the last empty box, or the first one if the month fills the end
+        const blanks = GRID.querySelectorAll('.vcal-cell.out');
+        if (blanks.length) blanks[offset + days < 42 ? blanks.length - 1 : 0].classList.add('rose');
+
+        $('.vcal-meta').textContent = `the ${ORD[m]} month · ${days} days`;
+        $('[data-count]').textContent = count ? `${count} broadcast${count === 1 ? '' : 's'}` : 'no broadcasts';
+        const P = $('[data-prev]'), N = $('[data-next]');
+        P.textContent = '‹ ' + MONTHS[(m + 11) % 12];
+        N.textContent = MONTHS[(m + 1) % 12] + ' ›';
+        P.disabled = viewI <= MINI;
+        N.disabled = viewI >= MAXI;
       }
 
       function RENDERDETAIL() {
         DETAIL.replaceChildren();
-        if (!selected) { DETAIL.appendChild(EL('div', 'vcal-empty', 'Pick a highlighted date to see that stream.')); return; }
+        if (!selected) { DETAIL.appendChild(EL('div', 'vcal-empty', 'Pick a marked day to read its entry.')); return; }
         const date = PARSE(selected);
+        const list = BYDATE[selected] || [];
+        const idx = DATES.indexOf(selected);
+        const prevKey = BEFORE(selected), nextKey = AFTER(selected);
+
         const head = EL('div', 'vcal-d-head');
         head.appendChild(EL('div', 'vcal-d-day', date.getDate()));
-        head.appendChild(EL('div', 'vcal-d-sub', date.toLocaleDateString('en-GB', { weekday: 'long' }) + ', ' + date.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })));
+        const sub = EL('div', 'vcal-d-sub');
+        sub.appendChild(EL('span', 'vcal-d-weekday', date.toLocaleDateString('en-GB', { weekday: 'long' })));
+        sub.appendChild(EL('span', 'vcal-d-month', `the ${NTH(date.getDate())} of ${MONTHS[date.getMonth()]}, ${date.getFullYear()}`));
+        head.appendChild(sub);
+        head.appendChild(EL('span', 'vcal-d-no', idx >= 0 ? `no. ${idx + 1}` : (selected === TODAYKEY ? 'today' : '')));
         DETAIL.appendChild(head);
+
         const LIST = EL('div', 'vcal-entries');
         DETAIL.appendChild(LIST);
-
-        BYDATE[selected].forEach(s => {
+        if (!list.length) {
+          const q = EL('div', 'vcal-quiet');
+          q.appendChild(EL('div', 'vcal-quiet-rose'));
+          q.appendChild(EL('p', null, selected === TODAYKEY ? 'No stream recorded today, yet.' : 'No stream recorded on this day.'));
+          if (prevKey) {
+            const b = EL('button', null, `The last one was ${BYDATE[prevKey].map(s => NICE(s.game)).join(' & ')}, on the ${NTH(PARSE(prevKey).getDate())} of ${MONTHS[PARSE(prevKey).getMonth()]}.`);
+            b.type = 'button';
+            b.addEventListener('click', () => SELECT(prevKey));
+            q.appendChild(b);
+          }
+          LIST.appendChild(q);
+        }
+        list.forEach(s => {
           const e = EL('div', 'vcal-entry');
           if (s.thumb) {
             const t = EL('div', 'vcal-thumb'), img = EL('img');
@@ -2664,20 +2771,11 @@
             img.onerror = () => { if (typeof HANDLEIMAGEERROR === 'function') HANDLEIMAGEERROR(img, s.title || s.game); };
             t.appendChild(img); e.appendChild(t);
           }
-          if (s.title || s.time) {
-            const g = EL('div', 'vcal-game');
-            const dot = EL('i'); dot.style.setProperty('--c', COLOUR(s.game));
-            g.appendChild(dot);
-            if (s.title) g.appendChild(document.createTextNode(s.game));
-            if (s.time) g.appendChild(EL('span', null, (s.title ? '· ' : '') + s.time));
-            e.appendChild(g);
-            e.appendChild(EL('h3', null, s.title || s.game));
-          } else {
-            const h = EL('h3', 'vcal-game-title');
-            const dot = EL('i'); dot.style.setProperty('--c', COLOUR(s.game));
-            h.append(dot, document.createTextNode(s.game));
-            e.appendChild(h);
-          }
+          const g = EL('div', 'vcal-game');
+          g.append(DIA(s.game), document.createTextNode(s.game + (s.time ? ' · ' + s.time : '')));
+          e.appendChild(g);
+          e.appendChild(EL('h3', null, s.title || NICE(s.game)));
+          e.appendChild(EL('div', 'section-header vcal-vine'));
           if (s.desc) e.appendChild(EL('p', null, s.desc));
           if (s.url) {
             const a = EL('a', 'vcal-watch');
@@ -2688,13 +2786,26 @@
           LIST.appendChild(e);
         });
 
-        const idx = DATES.indexOf(selected);
+        const inMonth = ALL.filter(s => s.date.startsWith(selected.slice(0, 7)));
+        if (inMonth.some(s => s.date !== selected)) {
+          const ml = EL('div', 'vcal-mlist');
+          ml.appendChild(EL('div', 'vcal-mlist-title', 'Also in ' + MONTHS[date.getMonth()]));
+          inMonth.forEach(s => {
+            const b = EL('button', 'vcal-ml' + (s.date === selected ? ' current' : ''));
+            b.type = 'button';
+            b.append(DIA(s.game), EL('span', null, NICE(s.game)), EL('i', 'lead'), EL('b', null, NTH(PARSE(s.date).getDate())));
+            b.addEventListener('click', () => SELECT(s.date));
+            ml.appendChild(b);
+          });
+          DETAIL.appendChild(ml);
+        }
+
         const step = EL('div', 'vcal-step');
-        const prev = EL('button', null, '‹ Previous stream'), next = EL('button', null, 'Next stream ›');
+        const prev = EL('button', null, '‹ previous entry'), next = EL('button', null, 'next entry ›');
         prev.type = next.type = 'button';
-        prev.disabled = idx <= 0; next.disabled = idx >= DATES.length - 1;
-        prev.addEventListener('click', () => SELECT(DATES[idx - 1]));
-        next.addEventListener('click', () => SELECT(DATES[idx + 1]));
+        prev.disabled = !prevKey; next.disabled = !nextKey;
+        prev.addEventListener('click', () => SELECT(prevKey));
+        next.addEventListener('click', () => SELECT(nextKey));
         step.append(prev, next);
         DETAIL.appendChild(step);
       }
@@ -2702,11 +2813,12 @@
       $('[data-prev]').addEventListener('click', () => GO(viewI - 1));
       $('[data-next]').addEventListener('click', () => GO(viewI + 1));
       $('[data-latest]').addEventListener('click', () => { if (DATES.length) SELECT(DATES[DATES.length - 1]); });
+      $('[data-today]').addEventListener('click', () => SELECT(TODAYKEY));
 
       ROOT.addEventListener('keydown', e => {
         if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-        const j = DATES.indexOf(selected) + (e.key === 'ArrowLeft' ? -1 : 1);
-        if (DATES[j]) { e.preventDefault(); SELECT(DATES[j]); const s = GRID.querySelector('.selected'); if (s) s.focus(); }
+        const k = e.key === 'ArrowLeft' ? BEFORE(selected) : AFTER(selected);
+        if (k) { e.preventDefault(); SELECT(k); const s = GRID.querySelector('.selected'); if (s) s.focus(); }
       });
 
       let touchX = null;
