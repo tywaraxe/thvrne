@@ -1304,6 +1304,7 @@
     @keyframes vcalFade { from { opacity: 0; } to { opacity: 1; } }
     .vcal { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--SPACE-8); margin: var(--SPACE-6) 0 var(--SPACE-12); align-items: stretch; }
     .vcal > * { min-width: 0; }
+    .vcal-note { margin: 0 0 var(--SPACE-12); font-family: var(--FONT-EDITORIAL); font-style: italic; font-size: var(--TEXT-SM); color: rgba(183, 185, 199, 0.6); text-transform: none; }
     .vcal-main { padding: var(--SPACE-6); border: 1px solid var(--BORDER-SUBTLE); border-radius: 6px; background: rgba(10, 9, 13, 0.55); }
 
     .vcal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--SPACE-6); }
@@ -2007,6 +2008,8 @@
             </div>
             <aside class="vcal-detail" aria-live="polite"></aside>
           </div>
+         <p class="vcal-note">Stream records may not be fully accurate. All data collected by Akane.</p>
+        </div>
         </div>
 
       <div id="tab-board" class="tab-content">
