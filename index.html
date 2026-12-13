@@ -1314,6 +1314,57 @@
       .hero-stage .hero-img, .hero-stage .hero-arch { -webkit-mask-image: linear-gradient(to bottom, #000 76%, transparent 100%); mask-image: linear-gradient(to bottom, #000 76%, transparent 100%); mask-clip: no-clip; }
     }
 
+    /* ===== MINECRAFT SKIN VIEWER ===== */
+    .mc-layout { display: grid; grid-template-columns: minmax(0, 1fr) 16rem; gap: 0; margin: var(--SPACE-6) 0 var(--SPACE-12); border: 1px solid rgba(226, 228, 246, 0.14); background: rgba(11, 10, 15, 0.9); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 0 0 4px rgba(11, 10, 15, 0.6), 0 0 0 5px rgba(226, 228, 246, 0.06), 0 24px 60px rgba(0, 0, 0, 0.4); }
+    .mc-stage { position: relative; height: 34rem; min-width: 0; background: radial-gradient(ellipse at 50% 58%, rgba(226, 228, 246, 0.09), transparent 62%); cursor: grab; touch-action: none; }
+    .mc-stage:active { cursor: grabbing; }
+    .mc-stage::after { content: ""; position: absolute; left: 50%; bottom: 3.2rem; width: 11rem; height: 1.4rem; transform: translateX(-50%); background: radial-gradient(ellipse, rgba(0, 0, 0, 0.55), transparent 70%); pointer-events: none; }
+    #MCCANVAS { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 1; }
+    .mc-status { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: var(--SPACE-6); font-family: var(--FONT-EDITORIAL); font-style: italic; font-size: 1.05rem; color: var(--ACCENT-SILVER); text-transform: none; pointer-events: none; z-index: 2; }
+    .mc-status[hidden] { display: none; }
+    .mc-hint { position: absolute; left: 0; right: 0; bottom: var(--SPACE-4); text-align: center; font-family: var(--FONT-EDITORIAL); font-style: italic; font-size: var(--TEXT-SM); color: rgba(183, 185, 199, 0.6); text-transform: none; pointer-events: none; z-index: 2; }
+    .mc-panel { border-left: 1px solid rgba(226, 228, 246, 0.1); padding: var(--SPACE-6); display: flex; flex-direction: column; gap: var(--SPACE-3); }
+    .mc-group-title { font-family: var(--FONT-HEADING); font-size: 0.62rem; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(183, 185, 199, 0.6); padding-bottom: var(--SPACE-2); border-bottom: 1px solid rgba(226, 228, 246, 0.1); }
+    .mc-group-title:not(:first-child) { margin-top: var(--SPACE-4); }
+    .mc-poses { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .mc-pose, .mc-toggle { background: transparent; border: 1px solid rgba(226, 228, 246, 0.12); color: var(--ACCENT-SILVER); font-family: var(--FONT-EDITORIAL); font-style: italic; font-size: 1rem; text-transform: none; padding: 6px 10px; cursor: pointer; text-align: left; transition: background .2s, color .2s, border-color .2s; }
+    .mc-pose:hover, .mc-toggle:hover { border-color: rgba(226, 228, 246, 0.35); color: var(--ACCENT-ROSE); }
+    .mc-pose.active { background: var(--ACCENT-LAVENDER); border-color: var(--ACCENT-LAVENDER); color: var(--BG-DARK); }
+    .mc-toggles { display: flex; flex-direction: column; gap: 6px; }
+    .mc-toggle { display: flex; justify-content: space-between; align-items: center; }
+    .mc-toggle::after { content: "off"; font-size: var(--TEXT-SM); color: rgba(183, 185, 199, 0.5); }
+    .mc-toggle[aria-pressed="true"] { color: var(--ACCENT-ROSE); border-color: rgba(226, 228, 246, 0.3); }
+    .mc-toggle[aria-pressed="true"]::after { content: "on"; color: var(--ACCENT-VIOLET); }
+    .mc-actions { margin-top: auto; display: flex; justify-content: space-between; gap: var(--SPACE-3); padding-top: var(--SPACE-4); }
+    .mc-link { background: none; border: none; padding: 0; cursor: pointer; font-family: var(--FONT-EDITORIAL); font-style: italic; font-size: var(--TEXT-SM); color: var(--ACCENT-VIOLET); text-transform: none; text-decoration: underline; text-decoration-color: rgba(223, 234, 254, 0.3); text-underline-offset: 3px; }
+    .mc-link:hover { color: var(--ACCENT-ROSE); }
+    @media (max-width: 900px) {
+      .mc-layout { grid-template-columns: 1fr; }
+      .mc-stage { height: 26rem; }
+      .mc-panel { border-left: none; border-top: 1px solid rgba(226, 228, 246, 0.1); }
+      .mc-poses { grid-template-columns: repeat(4, 1fr); }
+    }
+    @media (max-width: 576px) {
+      .mc-poses { grid-template-columns: 1fr 1fr; }
+    }
+    /* ===== BOARD: uploads + approval queue ===== */
+    .upload-row { display: flex; flex-direction: column; gap: var(--SPACE-2); }
+    .upload-btn { display: block; text-align: center; width: 100%; }
+    .upload-preview { display: flex; flex-direction: column; gap: var(--SPACE-2); }
+    .upload-preview[hidden] { display: none; }
+    .upload-preview img { width: 100%; max-height: 220px; object-fit: contain; background: #000; border: 1px solid var(--BORDER-SUBTLE); }
+    .board-note { font-family: var(--FONT-EDITORIAL); font-style: italic; font-size: var(--TEXT-SM); color: var(--ACCENT-SILVER); text-transform: none; margin: 0; text-align: center; }
+    .board-admin { margin: 0 0 var(--SPACE-12); padding-top: var(--SPACE-8); border-top: 1px solid rgba(226, 228, 246, 0.14); }
+    .board-admin[hidden], #ADMINQUEUE[hidden], .admin-login[hidden] { display: none; }
+    .admin-login { display: flex; gap: var(--SPACE-2); max-width: 40rem; margin-top: var(--SPACE-4); }
+    .admin-bar { display: flex; justify-content: space-between; align-items: center; gap: var(--SPACE-3); margin: var(--SPACE-4) 0; flex-wrap: wrap; }
+    .admin-who { font-family: var(--FONT-EDITORIAL); font-style: italic; color: var(--ACCENT-SILVER); text-transform: none; }
+    .admin-heading { font-family: var(--FONT-HEADING); font-size: 0.75rem; letter-spacing: 2.5px; color: var(--ACCENT-SILVER); margin: var(--SPACE-6) 0 var(--SPACE-3); text-transform: uppercase; }
+    .admin-actions { display: flex; gap: var(--SPACE-2); margin-top: var(--SPACE-2); }
+    .admin-actions .btn { flex: 1; }
+    .admin-empty { font-family: var(--FONT-EDITORIAL); font-style: italic; color: var(--ACCENT-SILVER); text-transform: none; grid-column: 1 / -1; }
+    @media (max-width: 576px) { .admin-login { flex-direction: column; } }
+
     /* ===== VOD CALENDAR — almanac page ===== */
     @keyframes vcalFade { from { opacity: 0; } to { opacity: 1; } }
     .vcal { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 0; align-items: stretch; margin: var(--SPACE-6) 0 0; border: 1px solid rgba(226, 228, 246, 0.14); border-radius: 2px; background: rgba(11, 10, 15, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 0 0 4px rgba(11, 10, 15, 0.6), 0 0 0 5px rgba(226, 228, 246, 0.06), 0 24px 60px rgba(0, 0, 0, 0.4); }
@@ -1719,6 +1770,7 @@
         <nav class="gallery-sub-nav">
           <button class="gallery-sub-btn active" onclick="SWITCHMODELPANE('showcase-pane', this)">MODEL SHOWCASE</button>
           <button class="gallery-sub-btn" onclick="SWITCHMODELPANE('refsheet-pane', this)">REFERENCE SHEET</button>
+          <button class="gallery-sub-btn" onclick="SWITCHMODELPANE('minecraft-pane', this)">MINECRAFT SKIN</button>
         </nav>
 
         <div id="showcase-pane" class="model-view-pane active">
@@ -1765,6 +1817,42 @@
             <div class="art-info">
               <div class="art-artist">TRINITTOLLUENE</div>
             </div>
+          </div>
+        </div>
+
+        <div id="minecraft-pane" class="model-view-pane">
+          <div class="section-header">
+            <h2 class="section-title">MINECRAFT SKIN</h2>
+            <div class="section-subtitle">a doll, rebuilt one block at a time</div>
+          </div>
+          <div class="mc-layout">
+            <div class="mc-stage" id="MCSTAGE">
+              <canvas id="MCCANVAS" aria-label="3D Minecraft skin of THVRNE. Drag to rotate, scroll to zoom."></canvas>
+              <div class="mc-status" id="MCSTATUS">summoning the skin…</div>
+              <div class="mc-hint">drag to turn · scroll to zoom</div>
+            </div>
+            <aside class="mc-panel">
+              <div class="mc-group-title">Pose</div>
+              <div class="mc-poses">
+                <button type="button" class="mc-pose active" data-pose="idle">Idle</button>
+                <button type="button" class="mc-pose" data-pose="walk">Walk</button>
+                <button type="button" class="mc-pose" data-pose="run">Run</button>
+                <button type="button" class="mc-pose" data-pose="wave">Wave</button>
+                <button type="button" class="mc-pose" data-pose="crouch">Crouch</button>
+                <button type="button" class="mc-pose" data-pose="fly">Fly</button>
+                <button type="button" class="mc-pose" data-pose="swim">Swim</button>
+                <button type="button" class="mc-pose" data-pose="hit">Hit</button>
+              </div>
+              <div class="mc-group-title">View</div>
+              <div class="mc-toggles">
+                <button type="button" class="mc-toggle" data-mc="spin" aria-pressed="true">Spin</button>
+                <button type="button" class="mc-toggle" data-mc="layer" aria-pressed="true">Outer layer</button>
+                <button type="button" class="mc-toggle" data-mc="pause" aria-pressed="false">Freeze pose</button>
+              </div>
+              <div class="mc-actions">
+                <button type="button" class="mc-link" data-mc="reset">reset view</button>
+              </div>
+            </aside>
           </div>
         </div>
       </div>
@@ -2105,13 +2193,44 @@
             <div class="tool-row">
               <button class="btn" onclick="CLEARCANVAS()" style="width:100%;">CLEAR CANVAS</button>
             </div>
+            <div class="upload-row">
+              <label class="btn upload-btn" for="POSTFILE" id="UPLOADLABEL">UPLOAD A PICTURE / MEME</label>
+              <input type="file" id="POSTFILE" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+              <div class="upload-preview" id="UPLOADPREVIEW" hidden>
+                <img id="UPLOADIMG" alt="Picture you are about to post">
+                <button type="button" class="btn" id="UPLOADCLEAR">REMOVE PICTURE</button>
+              </div>
+            </div>
             <input type="text" id="POSTAUTHOR" class="input-field" maxlength="40" placeholder="YOUR NAME / HANDLE (OPTIONAL)">
             <textarea id="POSTTEXT" class="input-field" maxlength="500" placeholder="WRITE A NOTE..."></textarea>
             <button class="btn btn-primary" onclick="SUBMITPOST()">POST ENTRY</button>
+            <p class="board-note">Posts appear once Thorne approves them.</p>
           </div>
 
           <div class="message-feed" id="MESSAGEFEED"></div>
         </div>
+
+        <section id="BOARDADMIN" class="board-admin" hidden>
+          <div class="section-header">
+            <h2 class="section-title">APPROVAL QUEUE</h2>
+            <div class="section-subtitle">only you can see this · posts wait here until you approve them</div>
+          </div>
+          <form id="ADMINLOGIN" class="admin-login">
+            <input type="email" id="ADMINEMAIL" class="input-field" placeholder="EMAIL" autocomplete="username" required>
+            <input type="password" id="ADMINPASS" class="input-field" placeholder="PASSWORD" autocomplete="current-password" required>
+            <button type="submit" class="btn btn-primary">SIGN IN</button>
+          </form>
+          <div id="ADMINQUEUE" hidden>
+            <div class="admin-bar">
+              <span id="ADMINWHO" class="admin-who"></span>
+              <span><button type="button" id="ADMINREFRESH" class="btn">REFRESH</button> <button type="button" id="ADMINOUT" class="btn">SIGN OUT</button></span>
+            </div>
+            <h3 class="admin-heading">Waiting for approval</h3>
+            <div id="ADMINPENDING" class="message-feed"></div>
+            <h3 class="admin-heading">Live on the board</h3>
+            <div id="ADMINLIVE" class="message-feed"></div>
+          </div>
+        </section>
       </div>
       <footer class="site-footer">
         <div class="header-copy">&copy; 2026 THVRNE. ALL RIGHTS RESERVED.</div>
@@ -2470,11 +2589,16 @@
       const FEED = document.getElementById('MESSAGEFEED');
       if (!FEED) return;
 
-      const { data: posts, error } = await DB
+      let { data: posts, error } = await DB
         .from('board_posts')
         .select('author, text, image, timestamp')
+        .eq('approved', true)
         .order('id', { ascending: false })
         .limit(100);
+      if (error && error.code === '42703') {
+        // the "approved" column hasn't been added in Supabase yet: show the board as before
+        ({ data: posts, error } = await DB.from('board_posts').select('author, text, image, timestamp').order('id', { ascending: false }).limit(100));
+      }
 
       if (error) {
         console.error("ERROR FETCHING POSTS:", error);
@@ -2500,7 +2624,9 @@
       const TEXT = document.getElementById('POSTTEXT').value.trim().slice(0, LIMITS.TEXT);
       let imageData = null;
 
-      if (hasDrawn) {
+      if (uploadedImage && ISSAFEIMAGE(uploadedImage)) {
+        imageData = uploadedImage;
+      } else if (hasDrawn) {
         imageData = CANVAS.toDataURL('image/png');
         if (imageData.length > LIMITS.IMAGE) {
           imageData = CANVAS.toDataURL('image/jpeg', 0.7);
@@ -2512,7 +2638,7 @@
       }
 
       if (!TEXT && !imageData) {
-        SHOWTOAST("PLEASE WRITE A MESSAGE OR DRAW SOMETHING!");
+        SHOWTOAST("PLEASE WRITE A MESSAGE, DRAW SOMETHING OR ADD A PICTURE!");
         return;
       }
 
@@ -2539,7 +2665,9 @@
       document.getElementById('POSTTEXT').value = '';
       document.getElementById('POSTAUTHOR').value = '';
       CLEARCANVAS();
-      SHOWTOAST("POST ADDED!");
+      uploadedImage = null;
+      SHOWUPLOAD();
+      SHOWTOAST("SENT! IT WILL APPEAR ONCE THORNE APPROVES IT.");
       RENDERPOSTS();
     };
 
@@ -2570,6 +2698,260 @@
     }
 
     RENDERPOSTS();
+
+    /* ===== BOARD: picture uploads + approval queue =====
+       Every new post is saved as "waiting". It only shows on the board after Thorne approves it.
+       Thorne's private queue: open the site with #admin on the end of the address (e.g. thvrne.com/#admin). */
+    let uploadedImage = null;
+
+    async function PREPAREUPLOAD(file) {
+      if (!file) return null;
+      if (!/^image\/(png|jpeg|webp|gif)$/.test(file.type)) { SHOWTOAST('PLEASE PICK A PNG, JPG, WEBP OR GIF.'); return null; }
+      if (file.size > 15 * 1024 * 1024) { SHOWTOAST('THAT PICTURE IS TOO BIG (MAX 15 MB).'); return null; }
+      try {
+        // read as a data: link (the site's security policy blocks blob: links)
+        const url = await new Promise((ok, fail) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = fail; r.readAsDataURL(file); });
+        const img = await new Promise((ok, fail) => { const i = new Image(); i.onload = () => ok(i); i.onerror = fail; i.src = url; });
+        let max = 1000, quality = 0.86, out = null;
+        for (let tries = 0; tries < 10; tries++) {
+          const scale = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+          const c = document.createElement('canvas');
+          c.width = Math.max(1, Math.round(img.naturalWidth * scale));
+          c.height = Math.max(1, Math.round(img.naturalHeight * scale));
+          const x = c.getContext('2d');
+          x.fillStyle = '#0A090D';
+          x.fillRect(0, 0, c.width, c.height);
+          x.drawImage(img, 0, 0, c.width, c.height);
+          out = c.toDataURL('image/jpeg', quality);
+          if (out.length <= LIMITS.IMAGE) return out;
+          if (quality > 0.6) quality -= 0.1; else max = Math.round(max * 0.8);
+        }
+        SHOWTOAST('COULD NOT SHRINK THAT PICTURE ENOUGH. TRY A SMALLER ONE.');
+        return null;
+      } catch (e) {
+        SHOWTOAST('COULD NOT READ THAT PICTURE.');
+        return null;
+      }
+    }
+
+    function SHOWUPLOAD() {
+      const box = document.getElementById('UPLOADPREVIEW');
+      if (!box) return;
+      box.hidden = !uploadedImage;
+      if (uploadedImage) document.getElementById('UPLOADIMG').src = uploadedImage;
+      const label = document.getElementById('UPLOADLABEL');
+      if (label) label.textContent = uploadedImage ? 'CHANGE PICTURE' : 'UPLOAD A PICTURE / MEME';
+    }
+
+    (function BOARDUPLOAD() {
+      const input = document.getElementById('POSTFILE');
+      if (!input) return;
+      input.addEventListener('change', async () => {
+        const data = await PREPAREUPLOAD(input.files[0]);
+        input.value = '';
+        if (data) { uploadedImage = data; SHOWUPLOAD(); }
+      });
+      document.getElementById('UPLOADCLEAR').addEventListener('click', () => { uploadedImage = null; SHOWUPLOAD(); });
+    })();
+
+    (function BOARDADMIN() {
+      const PANEL = document.getElementById('BOARDADMIN');
+      if (!PANEL) return;
+      const LOGIN = document.getElementById('ADMINLOGIN');
+      const QUEUE = document.getElementById('ADMINQUEUE');
+      const PENDING = document.getElementById('ADMINPENDING');
+      const LIVE = document.getElementById('ADMINLIVE');
+      const WHO = document.getElementById('ADMINWHO');
+
+      function open() {
+        const want = location.hash === '#admin';
+        PANEL.hidden = !want;
+        if (!want) return;
+        const btn = [...document.querySelectorAll('.main-nav-strip .pill-btn')].find(b => b.textContent.trim() === 'BOARD');
+        SWITCHMAINTAB('board', btn);
+        refresh();
+      }
+
+      async function refresh() {
+        const { data } = await DB.auth.getSession();
+        const session = data && data.session;
+        LOGIN.hidden = !!session;
+        QUEUE.hidden = !session;
+        if (!session) return;
+        WHO.textContent = 'signed in as ' + session.user.email;
+        loadList(PENDING, false);
+        loadList(LIVE, true);
+      }
+
+      async function loadList(box, approved) {
+        box.replaceChildren();
+        const { data: posts, error } = await DB.from('board_posts')
+          .select('id, author, text, image, timestamp')
+          .eq('approved', approved)
+          .order('id', { ascending: !approved })
+          .limit(approved ? 30 : 100);
+        if (error) { box.appendChild(Object.assign(document.createElement('p'), { className: 'admin-empty', textContent: 'Could not load posts: ' + error.message })); return; }
+        if (!posts.length) { box.appendChild(Object.assign(document.createElement('p'), { className: 'admin-empty', textContent: approved ? 'No posts on the board yet.' : 'Nothing waiting. All caught up.' })); return; }
+        posts.forEach(post => {
+          const card = BUILDPOSTCARD(post);
+          const row = document.createElement('div');
+          row.className = 'admin-actions';
+          if (!approved) {
+            const yes = Object.assign(document.createElement('button'), { className: 'btn btn-primary', textContent: 'APPROVE' });
+            yes.onclick = async () => {
+              yes.disabled = true;
+              const { error } = await DB.from('board_posts').update({ approved: true }).eq('id', post.id);
+              if (error) { SHOWTOAST('COULD NOT APPROVE: ' + error.message); yes.disabled = false; return; }
+              SHOWTOAST('APPROVED. IT IS NOW ON THE BOARD.');
+              refresh(); RENDERPOSTS();
+            };
+            row.appendChild(yes);
+          }
+          const no = Object.assign(document.createElement('button'), { className: 'btn', textContent: approved ? 'TAKE DOWN' : 'DELETE' });
+          no.onclick = async () => {
+            if (!confirm(approved ? 'Take this post off the board and delete it?' : 'Delete this post?')) return;
+            const { error } = await DB.from('board_posts').delete().eq('id', post.id);
+            if (error) { SHOWTOAST('COULD NOT DELETE: ' + error.message); return; }
+            SHOWTOAST('DELETED.');
+            refresh(); RENDERPOSTS();
+          };
+          row.appendChild(no);
+          card.appendChild(row);
+          box.appendChild(card);
+        });
+      }
+
+      document.getElementById('ADMINLOGIN').addEventListener('submit', async e => {
+        e.preventDefault();
+        const email = document.getElementById('ADMINEMAIL').value.trim();
+        const password = document.getElementById('ADMINPASS').value;
+        const { error } = await DB.auth.signInWithPassword({ email, password });
+        document.getElementById('ADMINPASS').value = '';
+        if (error) { SHOWTOAST('SIGN IN FAILED: ' + error.message.toUpperCase()); return; }
+        refresh();
+      });
+      document.getElementById('ADMINOUT').addEventListener('click', async () => { await DB.auth.signOut(); refresh(); });
+      document.getElementById('ADMINREFRESH').addEventListener('click', refresh);
+
+      window.addEventListener('hashchange', open);
+      open();
+    })();
+
+    /* ===== MINECRAFT SKIN VIEWER =====
+       Put the skin file next to index.html and name it minecraft-skin.png (a normal 64×64 Minecraft skin).
+       Or fill in MC_USERNAME to pull the skin from a Minecraft account instead.
+       Until either exists, the default Steve skin is shown. */
+    const MC_SKIN = 'minecraft-skin.png';
+    const MC_USERNAME = '';
+    const MC_SLIM = false; // true if the skin uses the thin "Alex" arms
+
+    (function MINECRAFTVIEWER() {
+      const STAGE = document.getElementById('MCSTAGE');
+      const CANVAS = document.getElementById('MCCANVAS');
+      const STATUS = document.getElementById('MCSTATUS');
+      if (!STAGE || !CANVAS) return;
+      const PANE = document.getElementById('minecraft-pane');
+      let viewer = null, loading = false, visible = false;
+
+      function say(text) { STATUS.textContent = text; STATUS.hidden = !text; }
+
+      function loadLibrary() {
+        return new Promise((resolve, reject) => {
+          if (window.skinview3d) return resolve();
+          const s = document.createElement('script');
+          s.src = 'https://cdn.jsdelivr.net/npm/skinview3d@3.4.2/bundles/skinview3d.bundle.js';
+          s.onload = resolve;
+          s.onerror = reject;
+          document.head.appendChild(s);
+        });
+      }
+
+      const POSES = {
+        idle:   () => new skinview3d.IdleAnimation(),
+        walk:   () => new skinview3d.WalkingAnimation(),
+        run:    () => new skinview3d.RunningAnimation(),
+        wave:   () => new skinview3d.WaveAnimation(),
+        crouch: () => new skinview3d.CrouchAnimation(),
+        fly:    () => new skinview3d.FlyingAnimation(),
+        swim:   () => new skinview3d.SwimAnimation(),
+        hit:    () => new skinview3d.HitAnimation()
+      };
+
+      async function start() {
+        if (viewer || loading) return;
+        loading = true;
+        try {
+          await loadLibrary();
+        } catch (e) {
+          say('The 3D viewer could not load. Check your connection and refresh.');
+          loading = false;
+          return;
+        }
+        const box = STAGE.getBoundingClientRect();
+        viewer = new skinview3d.SkinViewer({ canvas: CANVAS, width: Math.max(1, box.width), height: Math.max(1, box.height), zoom: 0.82, fov: 40 });
+        viewer.background = null;
+        viewer.autoRotate = true;
+        viewer.autoRotateSpeed = 0.6;
+        viewer.controls.enablePan = false;
+        viewer.globalLight.intensity = 3;
+        viewer.cameraLight.intensity = 0.6;
+        viewer.animation = POSES.idle();
+
+        const sources = [];
+        if (MC_SKIN) sources.push(MC_SKIN);
+        if (MC_USERNAME) sources.push('https://mc-heads.net/skin/' + encodeURIComponent(MC_USERNAME));
+        // default skin (Steve), from two skin services in case one is down
+        const DEFAULTS = ['https://mc-heads.net/skin/MHF_Steve', 'https://minotar.net/skin/MHF_Steve'];
+        sources.push(...DEFAULTS);
+        let loaded = false;
+        for (const src of sources) {
+          try {
+            await viewer.loadSkin(src, { model: DEFAULTS.includes(src) ? 'default' : (MC_SLIM ? 'slim' : 'default') });
+            loaded = true;
+            break;
+          } catch (e) { /* try the next source */ }
+        }
+        if (loaded) say('');
+        else say('The skin could not load right now. Try refreshing.');
+        viewer.renderPaused = !visible;
+        loading = false;
+      }
+
+      // only draw while the pane is on screen (saves battery), and start loading the first time it appears
+      new IntersectionObserver(entries => {
+        visible = entries[0].isIntersecting;
+        if (visible) start();
+        if (viewer) viewer.renderPaused = !visible;
+      }).observe(STAGE);
+
+      new ResizeObserver(() => {
+        if (!viewer) return;
+        const b = STAGE.getBoundingClientRect();
+        if (b.width && b.height) viewer.setSize(b.width, b.height);
+      }).observe(STAGE);
+
+      PANE.querySelectorAll('.mc-pose').forEach(btn => btn.addEventListener('click', () => {
+        if (!viewer) return;
+        PANE.querySelectorAll('.mc-pose').forEach(b => b.classList.toggle('active', b === btn));
+        viewer.animation = POSES[btn.dataset.pose]();
+        const freeze = PANE.querySelector('[data-mc="pause"]');
+        freeze.setAttribute('aria-pressed', 'false');
+      }));
+
+      PANE.querySelectorAll('[data-mc]').forEach(btn => btn.addEventListener('click', () => {
+        if (!viewer) return;
+        const what = btn.dataset.mc;
+        if (what === 'reset') { viewer.resetCameraPose(); return; }
+        const on = btn.getAttribute('aria-pressed') !== 'true';
+        btn.setAttribute('aria-pressed', String(on));
+        if (what === 'spin') viewer.autoRotate = on;
+        if (what === 'pause' && viewer.animation) viewer.animation.paused = on;
+        if (what === 'layer') {
+          const skin = viewer.playerObject.skin;
+          [skin.head, skin.body, skin.rightArm, skin.leftArm, skin.rightLeg, skin.leftLeg].forEach(p => p.setOuterLayerVisible(on));
+        }
+      }));
+    })();
     /* Desktop: stretch the overview so the model's legs sit on the bottom edge of the screen */
     (function () {
       function fit() {
