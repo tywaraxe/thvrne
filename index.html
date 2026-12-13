@@ -2648,10 +2648,14 @@
       'ZENLESS ZONE ZERO': '#F2B9CA',
       'SILVER PALACE': '#D3D7E6',
       'KILLER BEAN': '#EAAAA2',
-      'ARKNIGHTS: ENDFIELD': '#9FD6E6'
+      'ARKNIGHTS: ENDFIELD': '#9FD6E6',
+      'HONKAI: STAR RAIL': '#A9C4E8',
+      'KARAOKE': '#E7B8F0',
+      'ANIIMO': '#B8E6B0'
     };
 
     const VOD_STREAMS = [
+      { date: '2026-01-14', game: 'JUST CHATTING', title: 'THORNE SPEAKS FRENCH', desc: 'Thorne speaks French.' },
       { date: '2026-04-28', game: 'PEAK',                       desc: 'PEAK stream.' },
       { date: '2026-05-15', game: 'R.E.P.O.',                   desc: 'R.E.P.O. stream.' },
       { date: '2026-06-10', game: 'SKY: CHILDREN OF THE LIGHT', desc: 'Sky: Children of the Light stream.' },
@@ -2668,6 +2672,15 @@
       { date: '2026-08-30', game: 'R.E.P.O.',                   desc: 'R.E.P.O. stream.' },
       { date: '2026-09-03', game: 'ZENLESS ZONE ZERO',          desc: 'Zenless Zone Zero stream.' },
       { date: '2026-09-03', game: 'KILLER BEAN', title: 'KILLER BEAN FT CRUMB', desc: 'Killer Bean with Crumb.' },
+      { date: '2026-09-12', game: 'PEAK',                       desc: 'PEAK stream.' },
+      { date: '2026-09-29', game: 'ARKNIGHTS: ENDFIELD',        desc: 'Arknights: Endfield, parts 1–2.' },
+      { date: '2026-10-03', game: 'R.E.P.O.',                   desc: 'R.E.P.O. stream.' },
+      { date: '2026-10-03', game: 'ANIIMO',                     desc: 'Aniimo stream.' },
+      { date: '2026-10-05', game: 'PEAK',                       desc: 'PEAK stream.' },
+      { date: '2026-10-11', game: 'GENSHIN IMPACT',             desc: 'Genshin Impact, parts 1–3.' },
+      { date: '2026-10-14', game: 'HONKAI: STAR RAIL',          desc: 'Honkai: Star Rail stream.' },
+      { date: '2026-10-20', game: 'KARAOKE',                    desc: 'Karaoke stream.' },
+      { date: '2026-10-21', game: 'PEAK',                       desc: 'PEAK, parts 1–2.' },
       { date: '2026-11-25', game: 'ARKNIGHTS: ENDFIELD', title: 'YAPPING THEN CATCHING UP WITH MAIN STORY BCS I AM SO BEHIND', desc: '' }
     ];
 
@@ -2679,7 +2692,7 @@
       const ROMAN = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
       const ORD = ['first','second','third','fourth','fifth','sixth','seventh','eighth','ninth','tenth','eleventh','twelfth'];
       const DOW = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
-      const SHORT = { 'SKY: CHILDREN OF THE LIGHT': 'Sky', 'ZENLESS ZONE ZERO': 'ZZZ', 'GENSHIN IMPACT': 'Genshin', 'JUST CHATTING': 'Chatting', 'ARKNIGHTS: ENDFIELD': 'Endfield', 'SILVER PALACE': 'Silver Palace', 'KILLER BEAN': 'Killer Bean', 'R.E.P.O.': 'R.E.P.O.', 'PEAK': 'PEAK', 'QUIZ': 'Quiz' };
+      const SHORT = { 'SKY: CHILDREN OF THE LIGHT': 'Sky', 'ZENLESS ZONE ZERO': 'ZZZ', 'GENSHIN IMPACT': 'Genshin', 'JUST CHATTING': 'Chatting', 'ARKNIGHTS: ENDFIELD': 'Endfield', 'SILVER PALACE': 'Silver Palace', 'KILLER BEAN': 'Killer Bean', 'R.E.P.O.': 'R.E.P.O.', 'PEAK': 'PEAK', 'QUIZ': 'Quiz', 'HONKAI: STAR RAIL': 'HSR', 'KARAOKE': 'Karaoke', 'ANIIMO': 'Aniimo' };
       const PAD = n => String(n).padStart(2, '0');
       const KEY = (y, m, d) => `${y}-${PAD(m + 1)}-${PAD(d)}`;
       const PARSE = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
