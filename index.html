@@ -2707,7 +2707,9 @@
       }
 
       const NOW = Date.now();
-      if (NOW - lastPostTime < LIMITS.COOLDOWN_MS) {
+      const { data: SESSION } = await DB.auth.getSession();
+      const ISADMIN = !!(SESSION && SESSION.session);
+      if (!ISADMIN && NOW - lastPostTime < LIMITS.COOLDOWN_MS) {  // admins never wait
         SHOWTOAST("PLEASE WAIT A MOMENT BEFORE POSTING AGAIN.");
         return;
       }
@@ -2717,7 +2719,7 @@
 
       const { error } = await DB
         .from('board_posts')
-        .insert([{ author: AUTHOR, text: TEXT, image: imageData, timestamp: TIMESTAMP }]);
+        .insert([{ author: AUTHOR, text: TEXT, image: imageData, timestamp: TIMESTAMP, approved: ISADMIN }]);  // admins' posts go live straight away
 
       if (error) {
         console.error("ERROR INSERTING POST:", error);
@@ -2731,7 +2733,7 @@
       CLEARCANVAS();
       uploadedImage = null;
       SHOWUPLOAD();
-      SHOWTOAST("SENT! IT WILL APPEAR ONCE THORNE APPROVES IT.");
+      SHOWTOAST(ISADMIN ? "POSTED TO THE BOARD." : "SENT! IT WILL APPEAR ONCE THORNE APPROVES IT.");
       RENDERPOSTS();
     };
 
@@ -3028,14 +3030,14 @@
 
       document.getElementById('GALLERYSEND').addEventListener('click', async () => {
         if (!galleryImage) { SHOWTOAST('PLEASE ADD A PICTURE FIRST.'); return; }
+        const { data: s } = await DB.auth.getSession();
+        const isAdmin = !!(s && s.session);
         const now = Date.now();
-        if (now - lastGalleryTime < 30000) { SHOWTOAST('PLEASE WAIT A MOMENT BEFORE SENDING ANOTHER.'); return; }
+        if (!isAdmin && now - lastGalleryTime < 30000) { SHOWTOAST('PLEASE WAIT A MOMENT BEFORE SENDING ANOTHER.'); return; }  // admins never wait
         lastGalleryTime = now;
         const title = textEl.value.trim().slice(0, 60);
         let credit = handleEl.value.trim().slice(0, 40);
         if (credit && !credit.startsWith('@')) credit = '@' + credit;
-        const { data: s } = await DB.auth.getSession();
-        const isAdmin = !!(s && s.session);
         const { error } = await DB.from('gallery_memes').insert([{ kind: galleryKind, title, credit, image: galleryImage, approved: isAdmin }]);
         if (error) { lastGalleryTime = 0; SHOWTOAST('COULD NOT SEND IT. PLEASE TRY AGAIN.'); console.error('GALLERY INSERT', error); return; }
         galleryImage = null; showPicture();
