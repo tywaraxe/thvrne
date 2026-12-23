@@ -1395,6 +1395,17 @@
     .gallery-drop.has-image { min-height: 0; border-style: solid; background: #000; }
     .gallery-drop.has-image .gallery-drop-text { display: none; }
     body.gallery-modal-open { overflow: hidden; }
+    #GALLERYLINK[hidden] { display: none; }
+
+    /* art that links to its post on X */
+    .art-xlink { position: relative; display: block; width: 100%; height: 100%; cursor: pointer; }
+    .art-xlink img { transition: transform .4s ease, filter .3s ease; }
+    .art-xlink:hover img { transform: scale(1.03); filter: brightness(.8); }
+    .art-xbadge { position: absolute; right: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; background: rgba(11, 10, 15, 0.85); border: 1px solid rgba(226, 228, 246, 0.25); color: var(--ACCENT-ROSE); font-family: var(--FONT-EDITORIAL); font-style: italic; font-size: var(--TEXT-SM); text-transform: none; opacity: .85; transition: opacity .2s, background .2s; pointer-events: none; }
+    .art-xbadge svg { width: 12px; height: 12px; fill: currentColor; }
+    .art-xlink:hover .art-xbadge, .art-xlink:focus-visible .art-xbadge { opacity: 1; background: var(--ACCENT-LAVENDER); color: var(--BG-DARK); }
+    .art-xlink:focus-visible { outline: 1px solid var(--ACCENT-VIOLET); outline-offset: 2px; }
+    .admin-xlink { display: block; margin-top: 4px; font-size: 0.7rem; color: var(--ACCENT-VIOLET); word-break: break-all; text-transform: none; }
 
     .admin-memes .meme-card { position: relative; }
     .admin-kind { position: absolute; top: 8px; left: 8px; z-index: 2; padding: 2px 8px; font-family: var(--FONT-HEADING); font-size: 0.6rem; letter-spacing: 2px; background: var(--ACCENT-LAVENDER); color: var(--BG-DARK); }
@@ -1695,6 +1706,7 @@
             <input type="file" id="GALLERYFILE" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
             <input type="text" class="input-field" id="GALLERYHANDLE" maxlength="40" placeholder="YOUR @HANDLE" autocomplete="off">
             <input type="text" class="input-field" id="GALLERYTEXT" maxlength="60" placeholder="ARTIST NAME" autocomplete="off">
+            <input type="url" class="input-field" id="GALLERYLINK" maxlength="200" placeholder="LINK TO THE POST ON X / TWITTER (OPTIONAL)" autocomplete="off" inputmode="url">
             <p class="gallery-modal-note" id="GALLERYNOTE"></p>
             <button type="button" class="btn btn-primary" id="GALLERYSEND">SEND</button>
           </div>
@@ -2944,9 +2956,27 @@
       box.className = 'art-img-box';
       const who = String(m.title || m.credit || 'anonymous').slice(0, 60);
       const img = GALLERYIMG(m.image, 'Artwork by ' + who);
+      const link = m.link ? CLEANXLINK(m.link) : '';
       if (img) {
-        box.appendChild(img);
         img.addEventListener('load', () => { if (img.naturalWidth > img.naturalHeight * 1.2) card.classList.add('landscape'); });
+        if (link) {
+          // art with an X link: clicking it opens the post on X in a new tab
+          img.classList.remove('zoomable');
+          const a = document.createElement('a');
+          a.className = 'art-xlink';
+          a.href = link;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.setAttribute('aria-label', 'Artwork by ' + who + ' (opens the post on X)');
+          const badge = document.createElement('span');
+          badge.className = 'art-xbadge';
+          badge.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.5 22H3.4l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2Zm-1.1 18.2h1.7L6.3 3.7H4.5l13.3 16.5Z"/></svg>view on X';
+          a.append(img, badge);
+          box.appendChild(a);
+          card.classList.add('has-xlink');
+        } else {
+          box.appendChild(img);
+        }
       }
       const info = document.createElement('div');
       info.className = 'art-info';
@@ -2959,9 +2989,26 @@
 
     const BUILDGALLERYCARD = m => (m.kind === 'art' ? BUILDARTCARD(m) : BUILDMEMECARD(m));
 
+    // Accepts x.com / twitter.com links (post or profile) and returns a clean https://x.com/... link, or null.
+    function CLEANXLINK(value) {
+      let v = String(value || '').trim();
+      if (!v) return '';
+      if (!/^https?:\/\//i.test(v)) v = 'https://' + v;
+      let u;
+      try { u = new URL(v); } catch (e) { return null; }
+      const host = u.hostname.toLowerCase().replace(/^(www\.|mobile\.)/, '');
+      if (host !== 'x.com' && host !== 'twitter.com') return null;
+      const m = u.pathname.match(/^\/([A-Za-z0-9_]{1,15})(\/status\/(\d{1,25}))?\/?/);
+      if (!m || ['home', 'search', 'explore', 'i', 'intent', 'share', 'settings'].includes(m[1].toLowerCase())) return null;
+      return 'https://x.com/' + m[1] + (m[3] ? '/status/' + m[3] : '');
+    }
+
     async function RENDERGALLERY() {
-      let { data, error } = await DB.from('gallery_memes').select('id, title, credit, image, kind').eq('approved', true).order('id', { ascending: false }).limit(300);
-      if (error && error.code === '42703') ({ data, error } = await DB.from('gallery_memes').select('id, title, credit, image').eq('approved', true).order('id', { ascending: false }).limit(300));
+      let data = null, error = null;
+      for (const cols of ['id, title, credit, image, kind, link', 'id, title, credit, image, kind', 'id, title, credit, image']) {
+        ({ data, error } = await DB.from('gallery_memes').select(cols).eq('approved', true).order('id', { ascending: false }).limit(300));
+        if (!error || error.code !== '42703') break; // 42703 = column not added in Supabase yet: try without it
+      }
       if (error) return; // not set up yet: just show the built-in gallery
       for (const [gridId, kind] of [['FANARTGRID', 'art'], ['MEMEGRID', 'meme']]) {
         const GRID = document.getElementById(gridId);
@@ -2981,6 +3028,7 @@
       const drop = document.getElementById('GALLERYDROP');
       const textEl = document.getElementById('GALLERYTEXT');
       const handleEl = document.getElementById('GALLERYHANDLE');
+      const linkEl = document.getElementById('GALLERYLINK');
       const note = document.getElementById('GALLERYNOTE');
       const LABELS = {
         art:  { text: 'ARTIST NAME', hint: 'Tag it #GardenofThorne on X too!' },
@@ -2991,6 +3039,7 @@
         galleryKind = kind;
         MODAL.querySelectorAll('[data-kind]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.kind === kind)));
         textEl.placeholder = LABELS[kind].text;
+        linkEl.hidden = kind !== 'art';
         note.textContent = LABELS[kind].hint;
       }
       function showPicture() {
@@ -3038,10 +3087,16 @@
         const title = textEl.value.trim().slice(0, 60);
         let credit = handleEl.value.trim().slice(0, 40);
         if (credit && !credit.startsWith('@')) credit = '@' + credit;
-        const { error } = await DB.from('gallery_memes').insert([{ kind: galleryKind, title, credit, image: galleryImage, approved: isAdmin }]);
+        const row = { kind: galleryKind, title, credit, image: galleryImage, approved: isAdmin };
+        if (galleryKind === 'art' && linkEl.value.trim()) {
+          const link = CLEANXLINK(linkEl.value);
+          if (!link) { lastGalleryTime = 0; SHOWTOAST('THAT LINK DOES NOT LOOK LIKE AN X / TWITTER LINK.'); linkEl.focus(); return; }
+          row.link = link;
+        }
+        const { error } = await DB.from('gallery_memes').insert([row]);
         if (error) { lastGalleryTime = 0; SHOWTOAST('COULD NOT SEND IT. PLEASE TRY AGAIN.'); console.error('GALLERY INSERT', error); return; }
         galleryImage = null; showPicture();
-        textEl.value = ''; handleEl.value = '';
+        textEl.value = ''; handleEl.value = ''; linkEl.value = '';
         close();
         const what = galleryKind === 'art' ? 'ART GALLERY' : 'MEME GALLERY';
         if (isAdmin) { SHOWTOAST('ADDED TO THE ' + what + '.'); RENDERGALLERY(); }
@@ -3065,7 +3120,8 @@
         const box = document.getElementById(id);
         if (!box) continue;
         box.replaceChildren();
-        const { data, error } = await DB.from('gallery_memes').select('id, title, credit, image, kind').eq('approved', approved).order('id', { ascending: !approved }).limit(approved ? 40 : 100);
+        let { data, error } = await DB.from('gallery_memes').select('id, title, credit, image, kind, link').eq('approved', approved).order('id', { ascending: !approved }).limit(approved ? 40 : 100);
+        if (error && error.code === '42703') ({ data, error } = await DB.from('gallery_memes').select('id, title, credit, image, kind').eq('approved', approved).order('id', { ascending: !approved }).limit(approved ? 40 : 100));
         const say = text => box.appendChild(Object.assign(document.createElement('p'), { className: 'admin-empty', textContent: text }));
         if (error) { say('Could not load submissions: ' + error.message); continue; }
         if (!data.length) { say(approved ? 'Nothing sent through the site is in the galleries yet.' : 'No art or memes waiting. All caught up.'); continue; }
@@ -3075,6 +3131,11 @@
           tag.className = 'admin-kind ' + (m.kind || 'meme');
           tag.textContent = (m.kind === 'art' ? 'ART' : 'MEME');
           card.prepend(tag);
+          const xl = m.link ? CLEANXLINK(m.link) : '';
+          if (xl) {
+            const a = Object.assign(document.createElement('a'), { className: 'admin-xlink', href: xl, target: '_blank', rel: 'noopener noreferrer', textContent: xl.replace('https://', '') });
+            card.querySelector('.meme-info').appendChild(a);
+          }
           const row = document.createElement('div');
           row.className = 'admin-actions';
           if (!approved) {
