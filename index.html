@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self' https://yxzvruzxeynfgpctfrue.supabase.co https://api.twitch.tv; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self' https://yxzvruzxeynfgpctfrue.supabase.co https://api.twitch.tv; frame-src https://clips.twitch.tv https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1382,7 +1382,7 @@
     .gallery-modal-title { font-family: var(--FONT-HEADING); font-size: var(--TEXT-LG); letter-spacing: 4px; color: var(--ACCENT-ROSE); margin: 0; }
     .gallery-modal-sub, .gallery-modal-note { font-family: var(--FONT-EDITORIAL); font-style: italic; font-size: var(--TEXT-SM); color: var(--ACCENT-SILVER); text-transform: none; margin: 0; }
     .gallery-modal-sub { margin-top: -4px; }
-    .gallery-kind { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid rgba(226, 228, 246, 0.18); margin-top: var(--SPACE-2); }
+    .gallery-kind { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid rgba(226, 228, 246, 0.18); margin-top: var(--SPACE-2); }
     .gallery-kind button { background: transparent; border: none; padding: var(--SPACE-2) 0; font-family: var(--FONT-HEADING); font-size: var(--TEXT-SM); letter-spacing: 3px; text-transform: uppercase; color: var(--ACCENT-SILVER); cursor: pointer; transition: background .2s, color .2s; }
     .gallery-kind button + button { border-left: 1px solid rgba(226, 228, 246, 0.18); }
     .gallery-kind button[aria-pressed="true"] { background: var(--ACCENT-LAVENDER); color: var(--BG-DARK); }
@@ -1392,6 +1392,7 @@
     .gallery-drop-text b { color: var(--ACCENT-ROSE); font-weight: 600; }
     .gallery-drop-text small { font-size: var(--TEXT-SM); opacity: .7; }
     .gallery-drop img { max-width: 100%; max-height: 18rem; display: block; }
+    .gallery-drop[hidden], #GALLERYCLIP[hidden] { display: none; }
     .gallery-drop.has-image { min-height: 0; border-style: solid; background: #000; }
     .gallery-drop.has-image .gallery-drop-text { display: none; }
     body.gallery-modal-open { overflow: hidden; }
@@ -1411,6 +1412,111 @@
     .admin-kind { position: absolute; top: 8px; left: 8px; z-index: 2; padding: 2px 8px; font-family: var(--FONT-HEADING); font-size: 0.6rem; letter-spacing: 2px; background: var(--ACCENT-LAVENDER); color: var(--BG-DARK); }
     .admin-kind.meme { background: #F2B9CA; }
     .admin-memes .meme-info .admin-actions { margin-top: var(--SPACE-2); }
+
+    /* ===================== SITE FEATURES ===================== */
+    .garden-view-pane { display: none; animation: 0.3s ease 0s 1 normal forwards running fadeIn; }
+    .garden-view-pane.active { display: block; }
+    .feature-card, .nextup, .rose-card, .celebrate-card, .clip-card, .wish-form, .wish-card, .lore-chapter { border: 1px solid rgba(226, 228, 246, 0.14); background: rgba(11, 10, 15, 0.9); }
+
+    /* next stream */
+    .nextup { position: relative; margin: var(--SPACE-6) 0 var(--SPACE-2); padding: var(--SPACE-6) var(--SPACE-8) var(--SPACE-6); box-shadow: 0 0 0 4px rgba(11, 10, 15, 0.6), 0 0 0 5px rgba(226, 228, 246, 0.06); }
+    .nextup-label { position: absolute; top: -0.65rem; left: var(--SPACE-6); padding: 0 var(--SPACE-2); background: var(--BG-DARK); font-family: var(--FONT-HEADING); font-size: 0.65rem; letter-spacing: 3px; text-transform: uppercase; color: var(--ACCENT-VIOLET); }
+    .nextup-body { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--SPACE-3) var(--SPACE-8); }
+    .nextup-title { font-family: var(--FONT-HEADING); font-size: var(--TEXT-LG); font-weight: 600; letter-spacing: 3px; color: var(--ACCENT-ROSE); text-transform: uppercase; }
+    .nextup-game { font-family: var(--FONT-HEADING); font-size: 0.68rem; letter-spacing: 2.5px; color: var(--ACCENT-SILVER); text-transform: uppercase; margin-top: 4px; }
+    .nextup-when, .nextup-quiet { font-family: var(--FONT-EDITORIAL); font-style: italic; font-size: 1.05rem; color: var(--ACCENT-SILVER); text-transform: none; margin: 4px 0 0; }
+    .nextup-count { text-align: right; }
+    .nextup-count small { display: block; font-family: var(--FONT-EDITORIAL); font-style: italic; color: var(--ACCENT-SILVER); text-transform: none; }
+    .nextup-count b { font-family: var(--FONT-HEADING); font-size: var(--TEXT-LG); font-weight: 400; color: var(--ACCENT-ROSE); letter-spacing: 1px; }
+    .nextup-live, .nextup-link { font-family: var(--FONT-EDITORIAL); font-style: italic; color: var(--ACCENT-VIOLET); text-transform: none; text-decoration: underline; text-decoration-color: rgba(223, 234, 254, 0.3); text-underline-offset: 3px; }
+    .nextup-live { font-size: var(--TEXT-LG); }
+    .nextup-more { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: var(--SPACE-2) var(--SPACE-6); padding-top: var(--SPACE-3); border-top: 1px solid rgba(226, 228, 246, 0.08); font-family: var(--FONT-EDITORIAL); font-style: italic; font-size: var(--TEXT-SM); color: var(--ACCENT-SILVER); text-transform: none; }
+
+    /* clips */
+    .clip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: var(--SPACE-6); margin: var(--SPACE-6) 0 var(--SPACE-12); }
+    .clip-empty { grid-column: 1 / -1; font-family: var(--FONT-EDITORIAL); font-style: italic; color: var(--ACCENT-SILVER); text-transform: none; }
+    .clip-empty[hidden] { display: none; }
+    .clip-card { display: flex; flex-direction: column; }
+    .clip-frame, .clip-embed { position: relative; width: 100%; aspect-ratio: 16 / 9; border: none; display: block; background: #000; }
+    .clip-frame { padding: 0; cursor: pointer; overflow: hidden; }
+    .clip-frame img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s, filter .3s; }
+    .clip-frame:hover img { transform: scale(1.03); filter: brightness(.75); }
+    .clip-frame.twitch { background: radial-gradient(ellipse at 50% 60%, rgba(145, 70, 255, 0.25), transparent 70%), #0d0b14; }
+    .clip-twitch-mark { position: absolute; left: var(--SPACE-4); top: var(--SPACE-3); font-family: var(--FONT-EDITORIAL); font-style: italic; color: var(--ACCENT-SILVER); text-transform: none; }
+    .clip-play { position: absolute; left: 50%; top: 50%; width: 3.2rem; height: 3.2rem; transform: translate(-50%, -50%); border-radius: 50%; background: rgba(11, 10, 15, 0.8); border: 1px solid rgba(226, 228, 246, 0.4); display: flex; align-items: center; justify-content: center; color: var(--ACCENT-LAVENDER); transition: background .2s, color .2s; }
+    .clip-play svg { width: 1.1rem; height: 1.1rem; fill: currentColor; margin-left: 3px; }
+    .clip-frame:hover .clip-play, .clip-frame:focus-visible .clip-play { background: var(--ACCENT-LAVENDER); color: var(--BG-DARK); }
+    .clip-info { padding: var(--SPACE-3) var(--SPACE-4) var(--SPACE-4); }
+    .clip-title { font-family: var(--FONT-HEADING); font-size: var(--TEXT-SM); letter-spacing: 1.5px; color: var(--ACCENT-ROSE); }
+    .clip-meta { display: flex; justify-content: space-between; margin-top: 4px; font-size: 0.75rem; color: var(--ACCENT-SILVER); }
+    .clip-meta a { font-family: var(--FONT-EDITORIAL); font-style: italic; color: var(--ACCENT-VIOLET); text-transform: none; }
+    .clip-card .admin-actions { padding: 0 var(--SPACE-4) var(--SPACE-4); }
+
+    /* rose garden */
+    .rose-card { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; margin: var(--SPACE-6) 0 var(--SPACE-12); box-shadow: 0 0 0 4px rgba(11, 10, 15, 0.6), 0 0 0 5px rgba(226, 228, 246, 0.06); }
+    .rose-stage { position: relative; min-height: 26rem; overflow: hidden; }
+    .rose-stage svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .rg-new { animation: rgBloom 1.2s cubic-bezier(.2, .8, .2, 1.2) both; transform-box: fill-box; transform-origin: 50% 100%; }
+    @keyframes rgBloom { from { opacity: 0; transform: scale(.2); } to { opacity: 1; transform: scale(1); } }
+    .rose-panel { border-left: 1px solid rgba(226, 228, 246, 0.1); padding: var(--SPACE-8) var(--SPACE-6); display: flex; flex-direction: column; justify-content: center; gap: var(--SPACE-3); text-align: center; }
+    .rose-total span { display: block; font-family: var(--FONT-HEADING); font-size: 3rem; line-height: 1; color: var(--ACCENT-ROSE); }
+    .rose-total small, .rose-today, .rose-note, .rose-milestone { font-family: var(--FONT-EDITORIAL); font-style: italic; color: var(--ACCENT-SILVER); text-transform: none; margin: 0; }
+    .rose-total small { font-size: 1.1rem; }
+    .rose-note { font-size: var(--TEXT-SM); }
+    .rose-milestone { font-size: var(--TEXT-SM); color: rgba(183, 185, 199, 0.7); }
+    .rose-btn[disabled] { opacity: .55; cursor: default; }
+
+    /* celebrations */
+    .celebrate-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--SPACE-6); margin: var(--SPACE-6) 0 var(--SPACE-8); }
+    .celebrate-card { padding: var(--SPACE-6) var(--SPACE-8); text-align: center; }
+    .celebrate-card.is-today { border-color: var(--ACCENT-LAVENDER); box-shadow: 0 0 0 4px rgba(11, 10, 15, 0.6), 0 0 30px rgba(226, 228, 246, 0.25); }
+    .celebrate-kind { font-family: var(--FONT-HEADING); font-size: 0.68rem; letter-spacing: 3px; text-transform: uppercase; color: var(--ACCENT-VIOLET); }
+    .celebrate-date { font-family: var(--FONT-HEADING); font-size: var(--TEXT-XL); color: var(--ACCENT-ROSE); margin: var(--SPACE-2) 0; }
+    .celebrate-count { font-family: var(--FONT-EDITORIAL); font-style: italic; font-size: 1.3rem; color: var(--ACCENT-ROSE); text-transform: none; }
+    .celebrate-sub { font-family: var(--FONT-EDITORIAL); font-style: italic; font-size: var(--TEXT-SM); color: var(--ACCENT-SILVER); text-transform: none; margin-top: 4px; }
+    .wish-wall { margin-bottom: var(--SPACE-12); }
+    .wish-heading { font-family: var(--FONT-HEADING); font-size: var(--TEXT-BASE); letter-spacing: 3px; color: var(--ACCENT-ROSE); text-transform: uppercase; margin: 0 0 var(--SPACE-3); }
+    .wish-closed, .wish-admin-note { font-family: var(--FONT-EDITORIAL); font-style: italic; color: var(--ACCENT-SILVER); text-transform: none; }
+    .wish-admin-note { color: var(--ACCENT-VIOLET); }
+    .wish-archive-title { font-family: var(--FONT-HEADING); font-size: 0.7rem; letter-spacing: 2.5px; text-transform: uppercase; color: var(--ACCENT-SILVER); margin: var(--SPACE-6) 0 var(--SPACE-3); }
+    .wish-form { display: flex; flex-direction: column; gap: var(--SPACE-2); padding: var(--SPACE-4); margin-bottom: var(--SPACE-6); max-width: 40rem; }
+    .wish-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: var(--SPACE-4); }
+    .wish-card { padding: var(--SPACE-4) var(--SPACE-6); }
+    .wish-text { font-family: var(--FONT-EDITORIAL); font-style: italic; font-size: 1.1rem; line-height: 1.5; color: var(--ACCENT-ROSE); text-transform: none; margin: 0; }
+    .wish-from { margin-top: var(--SPACE-2); font-size: 0.75rem; color: var(--ACCENT-SILVER); }
+
+    /* lore */
+    .lore { display: flex; flex-direction: column; gap: var(--SPACE-6); margin: var(--SPACE-6) 0 var(--SPACE-12); max-width: 48rem; }
+    .lore-chapter { padding: var(--SPACE-8); }
+    .lore-num { font-family: var(--FONT-HEADING); font-size: 2.4rem; color: transparent; -webkit-text-stroke: 1px rgba(226, 228, 246, 0.55); line-height: 1; }
+    .lore-title { font-family: var(--FONT-HEADING); font-size: var(--TEXT-LG); letter-spacing: 3px; color: var(--ACCENT-ROSE); margin: var(--SPACE-3) 0; }
+    .lore-text { font-family: var(--FONT-EDITORIAL); font-size: 1.15rem; line-height: 1.7; color: var(--ACCENT-SILVER); text-transform: none; margin: 0; }
+
+    /* admin additions */
+    .admin-sched { display: grid; grid-template-columns: 1.2fr 1.5fr 1fr auto; gap: var(--SPACE-2); align-items: end; margin-bottom: var(--SPACE-3); }
+    .admin-sched label { display: flex; flex-direction: column; gap: 4px; font-family: var(--FONT-EDITORIAL); font-style: italic; color: var(--ACCENT-SILVER); text-transform: none; }
+    .admin-list, .wish-list { display: flex; flex-direction: column; gap: var(--SPACE-2); }
+    .admin-row { display: flex; align-items: center; justify-content: space-between; gap: var(--SPACE-3); padding: var(--SPACE-2) var(--SPACE-3); border: 1px solid rgba(226, 228, 246, 0.1); color: var(--ACCENT-ROSE); }
+    .wish-admin-row > div { flex: 1; }
+    .wish-admin-row small { color: var(--ACCENT-VIOLET); }
+    .wish-admin-row p { margin: 4px 0 0; font-family: var(--FONT-EDITORIAL); font-style: italic; text-transform: none; }
+    .stats-chart { display: flex; align-items: flex-end; gap: 3px; height: 6rem; padding: var(--SPACE-2) 0; border-bottom: 1px solid rgba(226, 228, 246, 0.15); }
+    .stats-chart span { flex: 1; background: var(--ACCENT-LAVENDER); opacity: .75; min-height: 2px; }
+    .stats-chart span:hover { opacity: 1; }
+    .stats-caption { font-family: var(--FONT-EDITORIAL); font-style: italic; font-size: var(--TEXT-SM); color: var(--ACCENT-SILVER); text-transform: none; margin: var(--SPACE-2) 0; }
+    .stats-table { width: 100%; max-width: 40rem; border-collapse: collapse; margin-top: var(--SPACE-3); color: var(--ACCENT-ROSE); }
+    .stats-table th, .stats-table td { text-align: left; padding: 6px 10px; border-bottom: 1px solid rgba(226, 228, 246, 0.08); }
+    .stats-table th { font-family: var(--FONT-HEADING); font-size: 0.65rem; letter-spacing: 2px; color: var(--ACCENT-SILVER); }
+    .stats-table td:not(:first-child), .stats-table th:not(:first-child) { text-align: right; }
+
+    @media (max-width: 900px) {
+      .rose-card { grid-template-columns: 1fr; }
+      .rose-stage { min-height: 18rem; }
+      .rose-panel { border-left: none; border-top: 1px solid rgba(226, 228, 246, 0.1); }
+      .admin-sched { grid-template-columns: 1fr; }
+      .nextup { padding: var(--SPACE-6) var(--SPACE-4) var(--SPACE-4); }
+      .nextup-count { text-align: left; }
+    }
 
     /* ===== VOD CALENDAR — almanac page ===== */
     @keyframes vcalFade { from { opacity: 0; } to { opacity: 1; } }
@@ -1698,12 +1804,14 @@
             <div class="gallery-kind" role="group" aria-label="What are you sending?">
               <button type="button" data-kind="art" aria-pressed="true">Art</button>
               <button type="button" data-kind="meme" aria-pressed="false">Meme</button>
+              <button type="button" data-kind="clip" aria-pressed="false">Clip</button>
             </div>
             <div class="gallery-drop" id="GALLERYDROP" role="button" tabindex="0" aria-label="Choose a picture">
               <img id="GALLERYPREVIEW" alt="Picture you are about to send" hidden>
               <span class="gallery-drop-text"><b>choose a picture</b> or drop it here<br><small>PNG, JPG, WEBP or GIF</small></span>
             </div>
             <input type="file" id="GALLERYFILE" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+            <input type="url" class="input-field" id="GALLERYCLIP" maxlength="300" placeholder="TWITCH CLIP OR YOUTUBE LINK" autocomplete="off" inputmode="url" hidden>
             <input type="text" class="input-field" id="GALLERYHANDLE" maxlength="40" placeholder="YOUR @HANDLE" autocomplete="off">
             <input type="text" class="input-field" id="GALLERYTEXT" maxlength="60" placeholder="ARTIST NAME" autocomplete="off">
             <input type="url" class="input-field" id="GALLERYLINK" maxlength="200" placeholder="LINK TO THE POST ON X / TWITTER (OPTIONAL)" autocomplete="off" inputmode="url">
@@ -1725,6 +1833,8 @@
           <button class="pill-btn active" onclick="SWITCHMAINTAB('overview', this)">OVERVIEW</button>
           <button class="pill-btn" onclick="SWITCHMAINTAB('models', this)">MODELS</button>
           <button class="pill-btn" onclick="SWITCHMAINTAB('gallery', this)">MEDIA</button>
+          <button class="pill-btn" onclick="SWITCHMAINTAB('garden', this)">GARDEN</button>
+          <button class="pill-btn" id="LORENAVBTN" onclick="SWITCHMAINTAB('lore', this)" hidden>LORE</button>
           <button class="pill-btn" onclick="SWITCHMAINTAB('board', this)">BOARD</button>
         </nav>
       </div>
@@ -1933,6 +2043,7 @@
         <nav class="gallery-sub-nav">
           <button class="gallery-sub-btn active" onclick="SWITCHGALLERYPANE('fanart-pane', this)">ART GALLERY</button>
           <button class="gallery-sub-btn" onclick="SWITCHGALLERYPANE('memes-pane', this)">MEME GALLERY</button>
+          <button class="gallery-sub-btn" onclick="SWITCHGALLERYPANE('clips-pane', this)">CLIPS</button>
           <button class="gallery-sub-btn" onclick="SWITCHGALLERYPANE('vods-pane', this)">VOD</button>
         </nav>
 
@@ -2209,10 +2320,24 @@
         </div>
         </div>
 
+        <div id="clips-pane" class="gallery-view-pane">
+          <div class="section-header">
+            <h2 class="section-title">CLIPS</h2>
+            <div class="section-subtitle">the moments worth replaying · press + to send one</div>
+          </div>
+          <div class="clip-grid" id="CLIPGRID">
+            <p class="clip-empty" id="CLIPEMPTY">No clips yet. Got a favourite moment? Press the + button to send it in.</p>
+          </div>
+        </div>
+
         <div id="vods-pane" class="gallery-view-pane">
           <div class="section-header">
             <h2 class="section-title">STREAM ALMANAC</h2>
             <div class="section-subtitle">every stream, pressed like roses between the pages</div>
+          </div>
+          <div class="nextup" id="NEXTUP" aria-live="polite">
+            <div class="nextup-label">next stream</div>
+            <div class="nextup-body" id="NEXTUPBODY"><p class="nextup-quiet">checking the doll's diary…</p></div>
           </div>
           <div id="VCAL" class="vcal">
             <div class="vcal-main">
@@ -2238,6 +2363,65 @@
           </div>
           <p class="vcal-note">Stream records may not be fully accurate. All data collected by Akane.</p>
         </div>
+      </div>
+
+      <div id="tab-garden" class="tab-content">
+        <nav class="gallery-sub-nav">
+          <button class="gallery-sub-btn active" onclick="SWITCHGARDENPANE('roses-pane', this)">ROSE GARDEN</button>
+          <button class="gallery-sub-btn" onclick="SWITCHGARDENPANE('celebrate-pane', this)">CELEBRATIONS</button>
+        </nav>
+
+        <div id="roses-pane" class="garden-view-pane active">
+          <div class="section-header">
+            <h2 class="section-title">THE ROSE GARDEN</h2>
+            <div class="section-subtitle">leave one rose a day, and watch the garden grow</div>
+          </div>
+          <div class="rose-card">
+            <div class="rose-stage" id="ROSESTAGE" aria-hidden="true">
+              <svg id="ROSESVG" viewBox="0 0 1000 420" preserveAspectRatio="xMidYMax slice"></svg>
+            </div>
+            <div class="rose-panel">
+              <div class="rose-total"><span id="ROSETOTAL">–</span><small id="ROSEWORD">roses</small></div>
+              <p class="rose-today" id="ROSETODAY">&nbsp;</p>
+              <button type="button" class="btn btn-primary rose-btn" id="ROSEBTN">LEAVE A ROSE</button>
+              <p class="rose-note" id="ROSENOTE">one rose per visitor, per day (UK time)</p>
+              <p class="rose-milestone" id="ROSEMILESTONE"></p>
+            </div>
+          </div>
+        </div>
+
+        <div id="celebrate-pane" class="garden-view-pane">
+          <div class="section-header">
+            <h2 class="section-title">CELEBRATIONS</h2>
+            <div class="section-subtitle">the days the garden blooms brightest</div>
+          </div>
+          <div class="celebrate-cards" id="CELEBRATECARDS"></div>
+          <div class="wish-wall" id="WISHWALL"></div>
+        </div>
+      </div>
+
+      <div id="tab-lore" class="tab-content">
+        <div class="section-header">
+          <h2 class="section-title">THE DOLL'S STORY</h2>
+          <div class="section-subtitle">a ball-jointed doll, brought to 'life'</div>
+        </div>
+        <article class="lore">
+          <section class="lore-chapter">
+            <div class="lore-num">I</div>
+            <h3 class="lore-title">Chapter title</h3>
+            <p class="lore-text">Chapter text goes here.</p>
+          </section>
+          <section class="lore-chapter">
+            <div class="lore-num">II</div>
+            <h3 class="lore-title">Chapter title</h3>
+            <p class="lore-text">Chapter text goes here.</p>
+          </section>
+          <section class="lore-chapter">
+            <div class="lore-num">III</div>
+            <h3 class="lore-title">Chapter title</h3>
+            <p class="lore-text">Chapter text goes here.</p>
+          </section>
+        </article>
       </div>
 
       <div id="tab-board" class="tab-content">
@@ -2305,6 +2489,22 @@
             <div id="MEMEPENDING" class="meme-grid admin-memes"></div>
             <h3 class="admin-heading">Art &amp; memes in the galleries (sent through the site)</h3>
             <div id="MEMELIVE" class="meme-grid admin-memes"></div>
+            <h3 class="admin-heading">Next streams (shown on the VOD page)</h3>
+            <form id="ADMINSCHEDFORM" class="admin-sched">
+              <label>When <small>(your time)</small><input type="datetime-local" id="SCHEDWHEN" class="input-field" required></label>
+              <label>Title<input type="text" id="SCHEDTITLE" class="input-field" maxlength="80" placeholder="E.G. PEAK WITH FRIENDS"></label>
+              <label>Game<input type="text" id="SCHEDGAME" class="input-field" maxlength="40" placeholder="OPTIONAL"></label>
+              <button type="submit" class="btn btn-primary">ADD</button>
+            </form>
+            <div id="ADMINSCHED" class="admin-list"></div>
+            <h3 class="admin-heading">Clips waiting for approval</h3>
+            <div id="CLIPPENDING" class="clip-grid admin-clips"></div>
+            <h3 class="admin-heading">Clips on the site</h3>
+            <div id="CLIPLIVE" class="clip-grid admin-clips"></div>
+            <h3 class="admin-heading">Birthday &amp; anniversary wishes waiting</h3>
+            <div id="WISHPENDING" class="wish-list"></div>
+            <h3 class="admin-heading">Visitor stats</h3>
+            <div id="ADMINSTATS" class="admin-stats"></div>
           </div>
         </section>
       </div>
@@ -3032,7 +3232,8 @@
       const note = document.getElementById('GALLERYNOTE');
       const LABELS = {
         art:  { text: 'ARTIST NAME', hint: 'Tag it #GardenofThorne on X too!' },
-        meme: { text: 'MEME TITLE', hint: 'Keep it silly, keep it kind.' }
+        meme: { text: 'MEME TITLE', hint: 'Keep it silly, keep it kind.' },
+        clip: { text: 'CLIP TITLE', hint: 'Paste a Twitch clip or a YouTube / Shorts link.' }
       };
 
       function setKind(kind) {
@@ -3040,6 +3241,8 @@
         MODAL.querySelectorAll('[data-kind]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.kind === kind)));
         textEl.placeholder = LABELS[kind].text;
         linkEl.hidden = kind !== 'art';
+        drop.hidden = kind === 'clip';
+        document.getElementById('GALLERYCLIP').hidden = kind !== 'clip';
         note.textContent = LABELS[kind].hint;
       }
       function showPicture() {
@@ -3053,8 +3256,8 @@
         if (data) { galleryImage = data; showPicture(); }
       }
       function open() {
-        const memesOpen = document.getElementById('memes-pane').classList.contains('active');
-        setKind(memesOpen ? 'meme' : 'art');
+        const isOpen = id => document.getElementById(id).classList.contains('active');
+        setKind(isOpen('clips-pane') ? 'clip' : isOpen('memes-pane') ? 'meme' : 'art');
         MODAL.hidden = false;
         document.body.classList.add('gallery-modal-open');
         setTimeout(() => drop.focus(), 30);
@@ -3078,6 +3281,23 @@
       input.addEventListener('change', () => { if (input.files[0]) takeFile(input.files[0]); input.value = ''; });
 
       document.getElementById('GALLERYSEND').addEventListener('click', async () => {
+        if (galleryKind === 'clip') {
+          const clipEl = document.getElementById('GALLERYCLIP');
+          const clip = CLEANCLIP(clipEl.value);
+          if (!clip) { SHOWTOAST('PLEASE PASTE A TWITCH CLIP OR YOUTUBE LINK.'); clipEl.focus(); return; }
+          const admin = await ISADMINSESSION();
+          if (!admin && Date.now() - lastGalleryTime < 30000) { SHOWTOAST('PLEASE WAIT A MOMENT BEFORE SENDING ANOTHER.'); return; }
+          lastGalleryTime = Date.now();
+          let credit = handleEl.value.trim().slice(0, 40);
+          if (credit && !credit.startsWith('@')) credit = '@' + credit;
+          const { error } = await DB.from('clips').insert([{ url: clip.url, title: textEl.value.trim().slice(0, 80), credit, approved: admin }]);
+          if (error) { lastGalleryTime = 0; SHOWTOAST('COULD NOT SEND THE CLIP.'); console.error('CLIP INSERT', error); return; }
+          clipEl.value = ''; textEl.value = ''; handleEl.value = '';
+          close();
+          if (admin) { SHOWTOAST('ADDED TO THE CLIPS WALL.'); RENDERCLIPS(); }
+          else SHOWTOAST('SENT! IT WILL APPEAR ONCE THORNE APPROVES IT.');
+          return;
+        }
         if (!galleryImage) { SHOWTOAST('PLEASE ADD A PICTURE FIRST.'); return; }
         const { data: s } = await DB.auth.getSession();
         const isAdmin = !!(s && s.session);
@@ -3106,7 +3326,7 @@
       // the + button only shows on the Art and Meme galleries
       const sync = () => {
         const media = document.getElementById('tab-gallery').classList.contains('active');
-        const pane = ['fanart-pane', 'memes-pane'].some(id => document.getElementById(id).classList.contains('active'));
+        const pane = ['fanart-pane', 'memes-pane', 'clips-pane'].some(id => document.getElementById(id).classList.contains('active'));
         FAB.hidden = !(media && pane);
       };
       new MutationObserver(sync).observe(document.getElementById('tab-gallery'), { attributes: true, subtree: true, attributeFilter: ['class'] });
@@ -3165,6 +3385,539 @@
     });
 
     RENDERGALLERY();
+
+    /* ===================== SITE FEATURES =====================
+       Next stream card · Clips wall · Rose garden · Celebrations · Lore · Visitor stats
+       All data lives in Supabase (run site-features-setup.sql once). */
+
+    // ---------- shared helpers ----------
+    const UKDATE = (d = new Date()) => {
+      const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(d).map(x => [x.type, x.value]));
+      return { y: +p.year, m: +p.month, d: +p.day, key: `${p.year}-${p.month}-${p.day}` };
+    };
+    // the moment it becomes a given UK calendar date (handles GMT/BST)
+    function UKMIDNIGHT(y, m, d) {
+      const guess = Date.UTC(y, m - 1, d);
+      for (const off of [0, -3600000]) {
+        const t = new Date(guess + off);
+        const u = UKDATE(t);
+        if (u.y === y && u.m === m && u.d === d && UKDATE(new Date(t - 1)).key !== u.key) return t;
+      }
+      return new Date(guess);
+    }
+    const PLURAL = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+    function COUNTDOWN(ms) {
+      if (ms <= 0) return 'now';
+      const s = Math.floor(ms / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+      if (d > 0) return `${PLURAL(d, 'day')}, ${PLURAL(h, 'hour')}`;
+      if (h > 0) return `${PLURAL(h, 'hour')}, ${PLURAL(m, 'minute')}`;
+      return PLURAL(Math.max(1, m), 'minute');
+    }
+    const EL2 = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+    async function ISADMINSESSION() { const { data } = await DB.auth.getSession(); return !!(data && data.session); }
+    const NTH2 = n => n + ((n % 100 >= 11 && n % 100 <= 13) ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th'));
+
+    // ---------- garden tab panes ----------
+    function SWITCHGARDENPANE(paneId, btn) {
+      document.querySelectorAll('.garden-view-pane').forEach(p => p.classList.remove('active', 'animate-fade'));
+      const pane = document.getElementById(paneId);
+      if (pane) pane.classList.add('active', 'animate-fade');
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll('.gallery-sub-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      if (window.TRACKVIEW) TRACKVIEW();
+    }
+
+    // ---------- 1. NEXT STREAM CARD ----------
+    (function NEXTSTREAM() {
+      const BODY = document.getElementById('NEXTUPBODY');
+      if (!BODY) return;
+      let streams = [], timer = null;
+      const LIVE_WINDOW = 4 * 3600000; // treat a planned stream as "probably live" for 4 hours after it starts
+
+      function render() {
+        BODY.replaceChildren();
+        const now = Date.now();
+        const upcoming = streams.filter(s => new Date(s.starts_at).getTime() + LIVE_WINDOW > now);
+        if (!upcoming.length) {
+          BODY.appendChild(EL2('p', 'nextup-quiet', 'Nothing announced yet. Thorne streams whenever the doll wakes up.'));
+          const a = EL2('a', 'nextup-link', 'follow on Twitch to catch the next one ›');
+          a.href = 'https://www.twitch.tv/thvrne'; a.target = '_blank'; a.rel = 'noopener noreferrer';
+          BODY.appendChild(a);
+          return;
+        }
+        const s = upcoming[0];
+        const start = new Date(s.starts_at);
+        const left = start - now;
+        const main = EL2('div', 'nextup-main');
+        main.appendChild(EL2('div', 'nextup-title', s.title || 'Stream'));
+        if (s.game) main.appendChild(EL2('div', 'nextup-game', s.game));
+        main.appendChild(EL2('div', 'nextup-when', start.toLocaleString(undefined, { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) + ' · your time'));
+        const side = EL2('div', 'nextup-count');
+        if (left > 0) {
+          side.appendChild(EL2('small', null, 'starts in'));
+          side.appendChild(EL2('b', null, COUNTDOWN(left)));
+        } else {
+          side.appendChild(EL2('small', null, 'it should be'));
+          const a = EL2('a', 'nextup-live', 'on now ›');
+          a.href = 'https://www.twitch.tv/thvrne'; a.target = '_blank'; a.rel = 'noopener noreferrer';
+          side.appendChild(a);
+        }
+        BODY.append(main, side);
+        if (upcoming.length > 1) {
+          const more = EL2('div', 'nextup-more');
+          upcoming.slice(1, 4).forEach(x => more.appendChild(EL2('span', null, new Date(x.starts_at).toLocaleString(undefined, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + ' · ' + (x.title || 'Stream'))));
+          BODY.appendChild(more);
+        }
+      }
+
+      window.LOADSCHEDULE = async function () {
+        const since = new Date(Date.now() - LIVE_WINDOW).toISOString();
+        const { data, error } = await DB.from('stream_schedule').select('id, starts_at, title, game').gte('starts_at', since).order('starts_at', { ascending: true }).limit(10);
+        streams = error ? [] : data;
+        render();
+        clearInterval(timer);
+        timer = setInterval(render, 30000);
+        return streams;
+      };
+      LOADSCHEDULE();
+    })();
+
+    // ---------- 2. CLIPS WALL ----------
+    // Accepts Twitch clip links and YouTube video/Shorts links; returns { url, provider, id } or null.
+    function CLEANCLIP(value) {
+      let v = String(value || '').trim();
+      if (!v) return null;
+      if (!/^https?:\/\//i.test(v)) v = 'https://' + v;
+      let u; try { u = new URL(v); } catch (e) { return null; }
+      const host = u.hostname.toLowerCase().replace(/^(www\.|m\.)/, '');
+      let m;
+      if (host === 'clips.twitch.tv' && (m = u.pathname.match(/^\/([A-Za-z0-9_-]{3,100})\/?$/)) && m[1] !== 'embed')
+        return { provider: 'twitch', id: m[1], url: 'https://clips.twitch.tv/' + m[1] };
+      if (host === 'twitch.tv' && (m = u.pathname.match(/^\/[A-Za-z0-9_]{1,25}\/clip\/([A-Za-z0-9_-]{3,100})\/?$/)))
+        return { provider: 'twitch', id: m[1], url: 'https://clips.twitch.tv/' + m[1] };
+      if (host === 'youtu.be' && (m = u.pathname.match(/^\/([A-Za-z0-9_-]{11})/)))
+        return { provider: 'youtube', id: m[1], url: 'https://www.youtube.com/watch?v=' + m[1] };
+      if (host === 'youtube.com' || host === 'music.youtube.com') {
+        if ((m = u.pathname.match(/^\/(?:shorts|live|embed)\/([A-Za-z0-9_-]{11})/))) return { provider: 'youtube', id: m[1], url: 'https://www.youtube.com/watch?v=' + m[1] };
+        const id = u.searchParams.get('v');
+        if (u.pathname === '/watch' && id && /^[A-Za-z0-9_-]{11}$/.test(id)) return { provider: 'youtube', id, url: 'https://www.youtube.com/watch?v=' + id };
+      }
+      return null;
+    }
+
+    function BUILDCLIPCARD(c) {
+      const clip = CLEANCLIP(c.url);
+      const card = EL2('div', 'clip-card');
+      if (!clip) return card;
+      const frame = EL2('button', 'clip-frame ' + clip.provider);
+      frame.type = 'button';
+      frame.setAttribute('aria-label', 'Play clip: ' + (c.title || 'untitled'));
+      if (clip.provider === 'youtube') {
+        const img = EL2('img');
+        img.src = 'https://i.ytimg.com/vi/' + clip.id + '/hqdefault.jpg';
+        img.alt = ''; img.loading = 'lazy';
+        frame.appendChild(img);
+      } else {
+        frame.appendChild(EL2('span', 'clip-twitch-mark', 'twitch clip'));
+      }
+      const play = EL2('span', 'clip-play');
+      play.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 4 20 12 7 20 7 4"></polygon></svg>';
+      frame.appendChild(play);
+      frame.addEventListener('click', () => {
+        const iframe = document.createElement('iframe');
+        iframe.className = 'clip-embed';
+        iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        iframe.allowFullscreen = true;
+        iframe.title = c.title || 'Clip';
+        iframe.src = clip.provider === 'youtube'
+          ? 'https://www.youtube-nocookie.com/embed/' + clip.id + '?autoplay=1&rel=0'
+          : 'https://clips.twitch.tv/embed?clip=' + encodeURIComponent(clip.id) + '&parent=' + encodeURIComponent(location.hostname) + '&autoplay=true';
+        frame.replaceWith(iframe);
+      });
+      const info = EL2('div', 'clip-info');
+      info.appendChild(EL2('div', 'clip-title', String(c.title || 'untitled clip').slice(0, 80)));
+      const meta = EL2('div', 'clip-meta');
+      meta.appendChild(EL2('span', null, c.credit ? String(c.credit).slice(0, 40) : '@anonymous'));
+      const open = EL2('a', null, clip.provider === 'youtube' ? 'YouTube ›' : 'Twitch ›');
+      open.href = clip.url; open.target = '_blank'; open.rel = 'noopener noreferrer';
+      meta.appendChild(open);
+      info.appendChild(meta);
+      card.append(frame, info);
+      return card;
+    }
+
+    async function RENDERCLIPS() {
+      const GRID = document.getElementById('CLIPGRID');
+      if (!GRID) return;
+      const { data, error } = await DB.from('clips').select('id, url, title, credit').eq('approved', true).order('id', { ascending: false }).limit(120);
+      if (error) return;
+      GRID.querySelectorAll('.clip-card').forEach(e => e.remove());
+      document.getElementById('CLIPEMPTY').hidden = data.length > 0;
+      data.forEach(c => GRID.appendChild(BUILDCLIPCARD(c)));
+    }
+    RENDERCLIPS();
+
+    // ---------- 3. ROSE GARDEN ----------
+    (function ROSEGARDEN() {
+      const SVG = document.getElementById('ROSESVG');
+      if (!SVG) return;
+      const NS = 'http://www.w3.org/2000/svg';
+      const MAX_DRAWN = 600;
+      const MILESTONES = [10, 25, 50, 100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000];
+      const KEY = 'thvrne-rose-day';
+      let total = 0, drawn = 0;
+
+      // one rose shape, reused for every bloom
+      SVG.innerHTML = `<defs>
+        <radialGradient id="rgGlow" cx="50%" cy="100%" r="80%"><stop offset="0" stop-color="rgba(226,228,246,0.10)"/><stop offset="1" stop-color="rgba(226,228,246,0)"/></radialGradient>
+        <symbol id="rgRose" viewBox="0 0 64 64">
+          <path d="M33 48c-6.5-1-11.5 2.6-13 8.6 6.4.6 11.6-2.8 13-8.6z" fill="#14121A" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M33 48c5.8-3.4 12-2.4 15.6 2.2-5.6 2.8-11.6 2-15.6-2.2z" fill="#14121A" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M37.4 14 Q50.5 16.1 47 28.8 Q49 41.9 35.8 42.5 Q24 48.5 19.4 36.1 Q10 26.8 20.4 18.5 Q26.4 6.7 37.4 14Z" fill="#14121A" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M40.3 22.4 Q47 28.4 39.9 34.1 Q36.2 42.4 28.6 37.4 Q19.6 36.5 22 27.7 Q20.1 18.8 29.2 18.4 Q37 13.9 40.3 22.4Z" fill="#14121A" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M37.3 29.6 Q36.2 36 30.4 33.3 Q24 32.2 26.7 26.4 Q27.8 20 33.6 22.7 Q40 23.8 37.3 29.6Z" fill="#14121A" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M32.3 28.5 L31.3 28.9 L30.5 28.1 L30.8 26.5 L31.8 25.9 L33 25.9 L34.2 26.6 L34.8 27.9 L34.6 29.5 L33.5 30.9 L31.8 31.5 L29.8 31 L28.3 29.5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        </symbol>
+      </defs>
+      <rect x="0" y="0" width="1000" height="420" fill="url(#rgGlow)"/>
+      <path d="M0 170 Q250 150 500 162 T1000 158 L1000 420 L0 420Z" fill="rgba(226,228,246,0.025)"/>
+      <g id="rgBeds"></g>`;
+      const BEDS = SVG.querySelector('#rgBeds');
+
+      // the same seed always gives the same spot, so the garden only ever grows
+      function spot(i) {
+        let a = (i + 1) * 2654435761 >>> 0;
+        const rnd = () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+        const depth = Math.pow(rnd(), 0.7);            // 0 = back of the bed, 1 = front
+        const y = 175 + depth * 232;                    // back rows higher up, front rows near the bottom
+        const x = 20 + rnd() * 960;
+        const size = 14 + depth * 42 + rnd() * 6;
+        const tint = ['#E2E4F6', '#DFEAFE', '#F5F4FA', '#B7B9C7', '#D9C1F2'][Math.floor(rnd() * 5)];
+        return { x, y, size, tint, rot: (rnd() - 0.5) * 40, stem: 12 + depth * 30 };
+      }
+
+      function draw(count, animateLast) {
+        const want = Math.min(count, MAX_DRAWN);
+        if (want < drawn) { BEDS.replaceChildren(); drawn = 0; }
+        const add = [];
+        for (let i = drawn; i < want; i++) add.push([i, spot(i)]);
+        add.forEach(([i, p]) => {
+          const g = document.createElementNS(NS, 'g');
+          g.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);
+          g.dataset.y = p.y;
+          const stem = document.createElementNS(NS, 'path');
+          stem.setAttribute('d', `M0 0 q ${(p.rot / 10).toFixed(1)} ${(-p.stem / 2).toFixed(1)} 0 ${(-p.stem).toFixed(1)}`);
+          stem.setAttribute('stroke', 'rgba(183,185,199,0.45)'); stem.setAttribute('fill', 'none'); stem.setAttribute('stroke-width', '1.2');
+          const use = document.createElementNS(NS, 'use');
+          use.setAttribute('href', '#rgRose');
+          use.setAttribute('width', p.size.toFixed(1)); use.setAttribute('height', p.size.toFixed(1));
+          use.setAttribute('x', (-p.size / 2).toFixed(1)); use.setAttribute('y', (-p.stem - p.size * 0.6).toFixed(1));
+          use.setAttribute('transform', `rotate(${p.rot.toFixed(1)} 0 ${(-p.stem).toFixed(1)})`);
+          use.style.color = p.tint;
+          g.append(stem, use);
+          if (animateLast && i === want - 1) g.classList.add('rg-new');
+          // keep painter's order: roses at the front drawn last
+          const after = [...BEDS.children].find(c => +c.dataset.y > p.y);
+          BEDS.insertBefore(g, after || null);
+        });
+        drawn = want;
+      }
+
+      function nextUKMidnight() { const t = UKDATE(); const n = UKDATE(new Date(Date.now() + 86400000)); return UKMIDNIGHT(n.y, n.m, n.d); }
+      function leftToday() { return localStorage.getItem(KEY) === UKDATE().key; }
+
+      function paint(animate) {
+        document.getElementById('ROSETOTAL').textContent = total.toLocaleString('en-GB');
+        document.getElementById('ROSEWORD').textContent = total === 1 ? 'rose' : 'roses';
+        const next = MILESTONES.find(m => m > total);
+        document.getElementById('ROSEMILESTONE').textContent = next ? `${(next - total).toLocaleString('en-GB')} more until the garden reaches ${next.toLocaleString('en-GB')}` : 'the garden is overflowing';
+        const btn = document.getElementById('ROSEBTN');
+        const note = document.getElementById('ROSENOTE');
+        if (leftToday()) {
+          btn.disabled = true; btn.textContent = 'ROSE LEFT TODAY';
+          note.textContent = 'you can leave another in ' + COUNTDOWN(nextUKMidnight() - Date.now());
+        } else {
+          btn.disabled = false; btn.textContent = 'LEAVE A ROSE';
+          note.textContent = 'one rose per visitor, per day (UK time)';
+        }
+        draw(total, animate);
+        if (total > MAX_DRAWN) document.getElementById('ROSETODAY').textContent = `${(total - MAX_DRAWN).toLocaleString('en-GB')} more hidden among the leaves`;
+      }
+
+      async function load() {
+        const { count, error } = await DB.from('roses').select('id', { count: 'exact', head: true });
+        if (error) { document.getElementById('ROSETOTAL').textContent = '–'; return; }
+        total = count || 0;
+        const t = UKDATE();
+        const { count: today } = await DB.from('roses').select('id', { count: 'exact', head: true }).gte('created_at', UKMIDNIGHT(t.y, t.m, t.d).toISOString());
+        if (total <= MAX_DRAWN) document.getElementById('ROSETODAY').textContent = today ? `${PLURAL(today, 'rose')} left today` : 'no roses yet today — be the first';
+        paint(false);
+      }
+
+      document.getElementById('ROSEBTN').addEventListener('click', async () => {
+        if (leftToday()) return;
+        const btn = document.getElementById('ROSEBTN');
+        btn.disabled = true;
+        const { error } = await DB.from('roses').insert([{}]);
+        if (error) { btn.disabled = false; SHOWTOAST('THE GARDEN IS RESTING. TRY AGAIN SOON.'); return; }
+        localStorage.setItem(KEY, UKDATE().key);
+        total += 1;
+        paint(true);
+        SHOWTOAST('YOUR ROSE IS PLANTED. THANK YOU.');
+      });
+      setInterval(() => { if (document.getElementById('roses-pane').classList.contains('active')) paint(false); }, 60000);
+      load();
+    })();
+
+    // ---------- 4. CELEBRATIONS ----------
+    const OCCASIONS = {
+      birthday:    { name: "Thorne's birthday", short: 'Birthday', m: 3, d: 7 },
+      anniversary: { name: 'Anniversary', short: 'Anniversary', m: 1, d: 14, since: 2026 }
+    };
+    (function CELEBRATIONS() {
+      const CARDS = document.getElementById('CELEBRATECARDS');
+      const WALL = document.getElementById('WISHWALL');
+      if (!CARDS) return;
+      let lastWish = 0;
+
+      function todayOccasion() {
+        const t = UKDATE();
+        return Object.keys(OCCASIONS).find(k => OCCASIONS[k].m === t.m && OCCASIONS[k].d === t.d) || null;
+      }
+      function nextDate(o) {
+        const t = UKDATE();
+        let y = t.y;
+        if (t.m > o.m || (t.m === o.m && t.d >= o.d)) y += 1;
+        return { y, at: UKMIDNIGHT(y, o.m, o.d) };
+      }
+      function label(key, year) {
+        const o = OCCASIONS[key];
+        if (key === 'anniversary') { const n = year - o.since; return n > 0 ? `${NTH2(n)} anniversary` : 'First stream'; }
+        return o.name;
+      }
+
+      function renderCards() {
+        CARDS.replaceChildren();
+        const today = todayOccasion();
+        const t = UKDATE();
+        Object.entries(OCCASIONS).forEach(([key, o]) => {
+          const card = EL2('div', 'celebrate-card' + (today === key ? ' is-today' : ''));
+          card.appendChild(EL2('div', 'celebrate-kind', o.short));
+          card.appendChild(EL2('div', 'celebrate-date', `${o.d} ${new Date(2000, o.m - 1, 1).toLocaleString('en-GB', { month: 'long' })}`));
+          if (today === key) {
+            card.appendChild(EL2('div', 'celebrate-count', 'today!'));
+            card.appendChild(EL2('div', 'celebrate-sub', label(key, t.y) + ' · the wish wall is open'));
+          } else {
+            const n = nextDate(o);
+            card.appendChild(EL2('div', 'celebrate-count', COUNTDOWN(n.at - Date.now())));
+            card.appendChild(EL2('div', 'celebrate-sub', label(key, n.y) + ' · ' + n.y));
+          }
+          CARDS.appendChild(card);
+        });
+      }
+
+      async function loadWishes(key, year) {
+        const { data, error } = await DB.from('wishes').select('id, author, message').eq('occasion', key).eq('year', year).eq('approved', true).order('id', { ascending: true }).limit(500);
+        return error ? [] : data;
+      }
+      function wishCard(w) {
+        const c = EL2('div', 'wish-card');
+        c.appendChild(EL2('p', 'wish-text', String(w.message || '').slice(0, 300)));
+        c.appendChild(EL2('div', 'wish-from', '— ' + String(w.author || 'anonymous').slice(0, 40)));
+        return c;
+      }
+
+      async function renderWall() {
+        WALL.replaceChildren();
+        const today = todayOccasion();
+        const admin = await ISADMINSESSION();
+        const t = UKDATE();
+        let key = today, year = t.y;
+        if (!key) {
+          // closed: show when it opens next, plus the most recent wall
+          const soonest = Object.entries(OCCASIONS).map(([k, o]) => [k, nextDate(o)]).sort((a, b) => a[1].at - b[1].at)[0];
+          WALL.appendChild(EL2('h3', 'wish-heading', 'Wish wall'));
+          WALL.appendChild(EL2('p', 'wish-closed', `The wish wall opens on the day: next on ${OCCASIONS[soonest[0]].d} ${new Date(2000, OCCASIONS[soonest[0]].m - 1, 1).toLocaleString('en-GB', { month: 'long' })} for the ${label(soonest[0], soonest[1].y).toLowerCase()}.`));
+          if (!admin) {
+            // archive: most recent occasion that already happened
+            const past = Object.entries(OCCASIONS).map(([k, o]) => { const n = nextDate(o); return [k, n.y - 1]; }).sort((a, b) => (UKMIDNIGHT(b[1], OCCASIONS[b[0]].m, OCCASIONS[b[0]].d) - UKMIDNIGHT(a[1], OCCASIONS[a[0]].m, OCCASIONS[a[0]].d)));
+            for (const [k, y] of past) {
+              const wishes = await loadWishes(k, y);
+              if (wishes.length) {
+                WALL.appendChild(EL2('h4', 'wish-archive-title', `Wishes from ${k === 'birthday' ? 'the birthday' : 'the ' + label(k, y).toLowerCase()} · ${y}`));
+                const grid = EL2('div', 'wish-grid'); wishes.forEach(w => grid.appendChild(wishCard(w))); WALL.appendChild(grid);
+                break;
+              }
+            }
+            return;
+          }
+          key = soonest[0]; year = soonest[1].y; // admins can preview / write early
+          WALL.appendChild(EL2('p', 'wish-admin-note', `Admin preview: you can write early for the ${label(key, year).toLowerCase()}. Visitors can only write on the day.`));
+        } else {
+          WALL.appendChild(EL2('h3', 'wish-heading', `${label(key, year)} wish wall`));
+        }
+
+        const form = EL2('div', 'wish-form');
+        const name = EL2('input', 'input-field'); name.maxLength = 40; name.placeholder = 'YOUR NAME / @HANDLE';
+        const msg = EL2('textarea', 'input-field'); msg.maxLength = 300; msg.placeholder = 'WRITE A WISH FOR THORNE…'; msg.rows = 3;
+        const send = EL2('button', 'btn btn-primary', 'SEND WISH'); send.type = 'button';
+        send.addEventListener('click', async () => {
+          const text = msg.value.trim();
+          if (!text) { SHOWTOAST('PLEASE WRITE A WISH FIRST.'); return; }
+          if (!admin && Date.now() - lastWish < 30000) { SHOWTOAST('PLEASE WAIT A MOMENT BEFORE SENDING ANOTHER.'); return; }
+          lastWish = Date.now();
+          const { error } = await DB.from('wishes').insert([{ occasion: key, year, author: name.value.trim().slice(0, 40) || 'anonymous', message: text.slice(0, 300), approved: admin }]);
+          if (error) { lastWish = 0; SHOWTOAST('COULD NOT SEND THE WISH.'); console.error('WISH', error); return; }
+          msg.value = '';
+          SHOWTOAST(admin ? 'WISH ADDED TO THE WALL.' : 'SENT! IT WILL APPEAR ONCE THORNE APPROVES IT.');
+          if (admin) renderWall();
+        });
+        form.append(name, msg, send);
+        WALL.appendChild(form);
+        const wishes = await loadWishes(key, year);
+        const grid = EL2('div', 'wish-grid');
+        if (wishes.length) wishes.forEach(w => grid.appendChild(wishCard(w)));
+        else grid.appendChild(EL2('p', 'wish-closed', 'No wishes on the wall yet. Be the first.'));
+        WALL.appendChild(grid);
+      }
+
+      window.RENDERCELEBRATIONS = () => { renderCards(); renderWall(); };
+      RENDERCELEBRATIONS();
+      setInterval(renderCards, 60000);
+    })();
+
+    // ---------- 6. VISITOR STATS (no cookies, nothing personal stored) ----------
+    (function VISITORSTATS() {
+      const seen = new Set(JSON.parse(sessionStorage.getItem('thvrne-seen') || '[]'));
+      function currentView() {
+        const tab = document.querySelector('.tab-content.active');
+        if (!tab) return null;
+        const id = tab.id.replace('tab-', '');
+        const pane = tab.querySelector('.gallery-view-pane.active, .model-view-pane.active, .garden-view-pane.active');
+        const sub = pane ? pane.id.replace('-pane', '') : '';
+        return (id === 'gallery' ? 'media' : id) + (sub ? '-' + sub : '');
+      }
+      window.TRACKVIEW = function () {
+        setTimeout(async () => {
+          if (location.hash === '#admin') return;
+          const view = currentView();
+          if (!view || seen.has(view)) return;
+          seen.add(view);
+          sessionStorage.setItem('thvrne-seen', JSON.stringify([...seen]));
+          if (await ISADMINSESSION()) return; // don't count yourself
+          DB.from('page_views').insert([{ view }]).then(() => {});
+        }, 50);
+      };
+      document.addEventListener('click', e => { if (e.target.closest('.pill-btn, .gallery-sub-btn')) TRACKVIEW(); });
+      TRACKVIEW();
+    })();
+
+    // ---------- admin panels ----------
+    window.ADMINHOOKS = window.ADMINHOOKS || [];
+
+    // schedule
+    window.ADMINHOOKS.push(async function ADMINSCHEDULE() {
+      const box = document.getElementById('ADMINSCHED');
+      if (!box) return;
+      box.replaceChildren();
+      const list = await LOADSCHEDULE();
+      if (!list.length) { box.appendChild(EL2('p', 'admin-empty', 'Nothing planned. Visitors see "Nothing announced yet".')); return; }
+      list.forEach(s => {
+        const row = EL2('div', 'admin-row');
+        row.appendChild(EL2('span', null, new Date(s.starts_at).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + ' · ' + (s.title || 'Stream') + (s.game ? ' · ' + s.game : '')));
+        const del = EL2('button', 'btn', 'REMOVE'); del.type = 'button';
+        del.onclick = async () => { const { error } = await DB.from('stream_schedule').delete().eq('id', s.id); if (error) { SHOWTOAST('COULD NOT REMOVE: ' + error.message); return; } ADMINSCHEDULE(); };
+        row.appendChild(del);
+        box.appendChild(row);
+      });
+    });
+    (function () {
+      const form = document.getElementById('ADMINSCHEDFORM');
+      if (!form) return;
+      form.addEventListener('submit', async e => {
+        e.preventDefault();
+        const when = document.getElementById('SCHEDWHEN').value;
+        if (!when) return;
+        const { error } = await DB.from('stream_schedule').insert([{ starts_at: new Date(when).toISOString(), title: document.getElementById('SCHEDTITLE').value.trim().slice(0, 80) || null, game: document.getElementById('SCHEDGAME').value.trim().slice(0, 40) || null }]);
+        if (error) { SHOWTOAST('COULD NOT ADD: ' + error.message); return; }
+        form.reset();
+        SHOWTOAST('ADDED. IT NOW SHOWS ON THE VOD PAGE.');
+        window.ADMINHOOKS.forEach(f => f.name === 'ADMINSCHEDULE' && f());
+      });
+    })();
+
+    // clips + wishes queues
+    window.ADMINHOOKS.push(async function ADMINCLIPS() {
+      for (const [id, approved] of [['CLIPPENDING', false], ['CLIPLIVE', true]]) {
+        const box = document.getElementById(id);
+        if (!box) continue;
+        box.replaceChildren();
+        const { data, error } = await DB.from('clips').select('id, url, title, credit').eq('approved', approved).order('id', { ascending: !approved }).limit(60);
+        if (error) { box.appendChild(EL2('p', 'admin-empty', 'Could not load clips: ' + error.message)); continue; }
+        if (!data.length) { box.appendChild(EL2('p', 'admin-empty', approved ? 'No clips on the site yet.' : 'No clips waiting.')); continue; }
+        data.forEach(c => {
+          const card = BUILDCLIPCARD(c);
+          const row = EL2('div', 'admin-actions');
+          if (!approved) {
+            const yes = EL2('button', 'btn btn-primary', 'APPROVE');
+            yes.onclick = async () => { const { error } = await DB.from('clips').update({ approved: true }).eq('id', c.id); if (error) { SHOWTOAST('COULD NOT APPROVE: ' + error.message); return; } SHOWTOAST('APPROVED. IT IS NOW ON THE CLIPS WALL.'); ADMINCLIPS(); RENDERCLIPS(); };
+            row.appendChild(yes);
+          }
+          const no = EL2('button', 'btn', approved ? 'TAKE DOWN' : 'DELETE');
+          no.onclick = async () => { if (!confirm('Delete this clip?')) return; const { error } = await DB.from('clips').delete().eq('id', c.id); if (error) { SHOWTOAST('COULD NOT DELETE: ' + error.message); return; } ADMINCLIPS(); RENDERCLIPS(); };
+          row.appendChild(no);
+          card.appendChild(row);
+          box.appendChild(card);
+        });
+      }
+    });
+    window.ADMINHOOKS.push(async function ADMINWISHES() {
+      const box = document.getElementById('WISHPENDING');
+      if (!box) return;
+      box.replaceChildren();
+      const { data, error } = await DB.from('wishes').select('id, occasion, year, author, message').eq('approved', false).order('id', { ascending: true }).limit(200);
+      if (error) { box.appendChild(EL2('p', 'admin-empty', 'Could not load wishes: ' + error.message)); return; }
+      if (!data.length) { box.appendChild(EL2('p', 'admin-empty', 'No wishes waiting.')); return; }
+      data.forEach(w => {
+        const row = EL2('div', 'admin-row wish-admin-row');
+        const txt = EL2('div');
+        txt.appendChild(EL2('small', null, `${OCCASIONS[w.occasion] ? OCCASIONS[w.occasion].short : w.occasion} ${w.year} · ${w.author || 'anonymous'}`));
+        txt.appendChild(EL2('p', null, w.message));
+        const yes = EL2('button', 'btn btn-primary', 'APPROVE');
+        yes.onclick = async () => { const { error } = await DB.from('wishes').update({ approved: true }).eq('id', w.id); if (error) { SHOWTOAST('COULD NOT APPROVE: ' + error.message); return; } ADMINWISHES(); RENDERCELEBRATIONS(); };
+        const no = EL2('button', 'btn', 'DELETE');
+        no.onclick = async () => { if (!confirm('Delete this wish?')) return; const { error } = await DB.from('wishes').delete().eq('id', w.id); if (!error) ADMINWISHES(); };
+        row.append(txt, yes, no);
+        box.appendChild(row);
+      });
+    });
+
+    // stats
+    window.ADMINHOOKS.push(async function ADMINSTATS() {
+      const box = document.getElementById('ADMINSTATS');
+      if (!box) return;
+      box.replaceChildren();
+      const [sum, daily] = await Promise.all([DB.rpc('page_view_summary', { days: 30 }), DB.rpc('page_view_daily', { days: 30 })]);
+      if (sum.error) { box.appendChild(EL2('p', 'admin-empty', 'Stats not set up yet: run site-features-setup.sql in Supabase.')); return; }
+      const NAMES = { 'overview': 'Overview', 'models-showcase': 'Models · showcase', 'models-refsheet': 'Models · reference sheet', 'models-minecraft': 'Models · Minecraft skin', 'media-fanart': 'Media · art gallery', 'media-memes': 'Media · meme gallery', 'media-clips': 'Media · clips', 'media-vods': 'Media · VOD almanac', 'garden-roses': 'Garden · roses', 'garden-celebrate': 'Garden · celebrations', 'lore': 'Lore', 'board': 'Board' };
+      const days = daily.error ? [] : daily.data;
+      if (days.length) {
+        const max = Math.max(...days.map(d => +d.total), 1);
+        const chart = EL2('div', 'stats-chart');
+        days.forEach(d => { const bar = EL2('span'); bar.style.height = Math.max(2, Math.round(+d.total / max * 100)) + '%'; bar.title = `${d.day}: ${d.total} views`; chart.appendChild(bar); });
+        box.appendChild(EL2('div', 'stats-caption', 'views per day, last 30 days (UK time)'));
+        box.appendChild(chart);
+      }
+      const table = EL2('table', 'stats-table');
+      const head = EL2('tr'); ['Page', 'Today', '7 days', '30 days'].forEach(h => head.appendChild(EL2('th', null, h)));
+      table.appendChild(head);
+      (sum.data || []).forEach(r => { const tr = EL2('tr'); [NAMES[r.view] || r.view, r.today, r.last7, r.total].forEach(v => tr.appendChild(EL2('td', null, String(v)))); table.appendChild(tr); });
+      if (!(sum.data || []).length) box.appendChild(EL2('p', 'admin-empty', 'No visits counted yet.'));
+      else box.appendChild(table);
+      box.appendChild(EL2('p', 'stats-caption', 'Each visitor is counted once per page per visit. No cookies, no IP addresses, nothing personal is stored. Your own visits while signed in are not counted.'));
+    });
 
     /* ===== MINECRAFT SKIN VIEWER =====
        Put the skin file next to index.html and name it minecraft-skin.png (a normal 64×64 Minecraft skin).
