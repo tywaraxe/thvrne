@@ -3434,7 +3434,7 @@
         const now = Date.now();
         const upcoming = streams.filter(s => new Date(s.starts_at).getTime() + LIVE_WINDOW > now);
         if (!upcoming.length) {
-          BODY.appendChild(EL2('p', 'nextup-quiet', 'Nothing announced yet. Thorne streams whenever the doll wakes up.'));
+          BODY.appendChild(EL2('p', 'nextup-quiet', 'Nothing announced yet.'));
           const a = EL2('a', 'nextup-link', 'follow on Twitch to catch the next one ›');
           a.href = 'https://www.twitch.tv/thvrne'; a.target = '_blank'; a.rel = 'noopener noreferrer';
           BODY.appendChild(a);
