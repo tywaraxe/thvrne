@@ -1518,6 +1518,90 @@
       .nextup-count { text-align: left; }
     }
 
+    /* ===================== COMMUNITY TAB ===================== */
+    .community-view-pane { display: none; animation: 0.3s ease 0s 1 normal forwards running fadeIn; }
+    .community-view-pane.active { display: block; }
+    .ask-form, .qa-card, .vote-card, .song-row, .friend-card { border: 1px solid rgba(226, 228, 246, 0.14); background: rgba(11, 10, 15, 0.9); }
+    .community-quiet { font-family: var(--FONT-EDITORIAL); font-style: italic; font-size: 1.05rem; color: var(--ACCENT-SILVER); text-transform: none; }
+
+    /* ask */
+    .ask-form { display: flex; flex-direction: column; gap: var(--SPACE-3); padding: var(--SPACE-4); margin: var(--SPACE-6) 0 var(--SPACE-8); max-width: 44rem; box-shadow: 0 0 0 4px rgba(11, 10, 15, 0.6), 0 0 0 5px rgba(226, 228, 246, 0.06); }
+    .ask-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--SPACE-3); flex-wrap: wrap; }
+    .ask-note { font-family: var(--FONT-EDITORIAL); font-style: italic; font-size: var(--TEXT-SM); color: var(--ACCENT-SILVER); text-transform: none; }
+    .qa-wall { columns: 2 22rem; column-gap: var(--SPACE-6); margin-bottom: var(--SPACE-12); }
+    .qa-card { break-inside: avoid; margin: 0 0 var(--SPACE-6); padding: var(--SPACE-6); }
+    .qa-q, .qa-a { display: grid; grid-template-columns: 1.6rem 1fr; gap: var(--SPACE-2); align-items: baseline; }
+    .qa-a { margin-top: var(--SPACE-3); padding-top: var(--SPACE-3); border-top: 1px solid rgba(226, 228, 246, 0.08); }
+    .qa-mark { font-family: var(--FONT-HEADING); font-size: 1.2rem; color: transparent; -webkit-text-stroke: 1px rgba(226, 228, 246, 0.6); }
+    .qa-q p { margin: 0; font-family: var(--FONT-HEADING); font-size: var(--TEXT-SM); letter-spacing: 1px; line-height: 1.6; color: var(--ACCENT-ROSE); text-transform: none; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .qa-a p { margin: 0; font-family: var(--FONT-EDITORIAL); font-style: italic; font-size: 1.12rem; line-height: 1.6; color: var(--ACCENT-SILVER); text-transform: none; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .qa-date { margin-top: var(--SPACE-3); text-align: right; font-family: var(--FONT-EDITORIAL); font-style: italic; font-size: 0.8rem; color: rgba(183, 185, 199, 0.6); text-transform: none; }
+
+    /* vote */
+    .vote-card { margin: var(--SPACE-6) 0 var(--SPACE-12); padding: var(--SPACE-8); max-width: 48rem; box-shadow: 0 0 0 4px rgba(11, 10, 15, 0.6), 0 0 0 5px rgba(226, 228, 246, 0.06); }
+    .vote-question { font-family: var(--FONT-EDITORIAL); font-style: italic; font-weight: 400; font-size: 1.35rem; color: var(--ACCENT-ROSE); text-transform: none; margin: 0 0 var(--SPACE-6); }
+    .vote-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); gap: var(--SPACE-3); }
+    .vote-option { all: unset; box-sizing: border-box; cursor: pointer; padding: var(--SPACE-4); border: 1px solid rgba(226, 228, 246, 0.22); text-align: center; font-family: var(--FONT-HEADING); font-size: var(--TEXT-SM); letter-spacing: 2px; color: var(--ACCENT-ROSE); text-transform: uppercase; transition: background .2s, color .2s, border-color .2s; }
+    .vote-option:hover, .vote-option:focus-visible { background: var(--ACCENT-LAVENDER); color: var(--BG-DARK); border-color: var(--ACCENT-LAVENDER); }
+    .vote-option[disabled] { opacity: .5; cursor: default; }
+    .vote-results { display: flex; flex-direction: column; gap: var(--SPACE-2); }
+    .vote-row { position: relative; display: flex; justify-content: space-between; align-items: center; gap: var(--SPACE-3); padding: var(--SPACE-3) var(--SPACE-4); border: 1px solid rgba(226, 228, 246, 0.12); overflow: hidden; }
+    .vote-bar { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(226, 228, 246, 0.1); transition: width .6s cubic-bezier(.2, .8, .2, 1); }
+    .vote-row.lead .vote-bar { background: rgba(226, 228, 246, 0.2); }
+    .vote-row.mine { border-color: rgba(223, 234, 254, 0.5); }
+    .vote-label, .vote-num { position: relative; }
+    .vote-label { font-family: var(--FONT-HEADING); font-size: var(--TEXT-SM); letter-spacing: 2px; color: var(--ACCENT-ROSE); text-transform: uppercase; }
+    .vote-label small { font-family: var(--FONT-EDITORIAL); font-style: italic; letter-spacing: 0; color: var(--ACCENT-VIOLET); text-transform: none; }
+    .vote-num { font-family: var(--FONT-EDITORIAL); font-style: italic; color: var(--ACCENT-SILVER); text-transform: none; white-space: nowrap; }
+    .vote-foot { margin: var(--SPACE-4) 0 0; font-family: var(--FONT-EDITORIAL); font-style: italic; font-size: var(--TEXT-SM); color: var(--ACCENT-SILVER); text-transform: none; }
+
+    /* karaoke */
+    .karaoke-tools { display: flex; align-items: center; gap: var(--SPACE-4); margin: var(--SPACE-6) 0 var(--SPACE-4); max-width: 48rem; }
+    .karaoke-tools .input-field { flex: 1; }
+    .karaoke-count { font-family: var(--FONT-EDITORIAL); font-style: italic; color: var(--ACCENT-SILVER); text-transform: none; white-space: nowrap; }
+    .karaoke-list { display: flex; flex-direction: column; gap: var(--SPACE-2); max-width: 48rem; margin-bottom: var(--SPACE-12); }
+    .song-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--SPACE-2) var(--SPACE-4); padding: var(--SPACE-3) var(--SPACE-4); }
+    .song-info { min-width: 0; }
+    .song-title { font-family: var(--FONT-HEADING); font-size: var(--TEXT-SM); letter-spacing: 1.5px; color: var(--ACCENT-ROSE); }
+    .song-artist { font-family: var(--FONT-EDITORIAL); font-style: italic; color: var(--ACCENT-SILVER); text-transform: none; }
+    .song-side { display: flex; align-items: center; gap: var(--SPACE-3); }
+    .song-reqs { font-family: var(--FONT-EDITORIAL); font-style: italic; font-size: var(--TEXT-SM); color: var(--ACCENT-VIOLET); text-transform: none; }
+    .song-btn { padding: 6px 14px; font-size: 0.68rem; }
+    .song-btn[disabled] { opacity: .5; cursor: default; }
+    .song-form { flex-basis: 100%; display: grid; grid-template-columns: 1fr 2fr auto; gap: var(--SPACE-2); padding-top: var(--SPACE-3); border-top: 1px solid rgba(226, 228, 246, 0.08); }
+
+    /* friends */
+    .friend-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr)); gap: var(--SPACE-6); margin: var(--SPACE-6) 0 var(--SPACE-12); }
+    .friend-card { display: flex; flex-direction: column; align-items: center; text-align: center; padding: var(--SPACE-6) var(--SPACE-4); transition: border-color .2s; }
+    .friend-card:hover { border-color: rgba(226, 228, 246, 0.35); }
+    .friend-face { display: block; width: 6rem; height: 6rem; border-radius: 50%; overflow: hidden; border: 1px solid rgba(226, 228, 246, 0.3); box-shadow: 0 0 0 4px rgba(11, 10, 15, 0.9), 0 0 0 5px rgba(226, 228, 246, 0.1); }
+    .friend-face img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s; }
+    .friend-face:hover img { transform: scale(1.06); }
+    .friend-name { margin-top: var(--SPACE-4); font-family: var(--FONT-HEADING); font-size: var(--TEXT-BASE); letter-spacing: 2.5px; color: var(--ACCENT-ROSE); text-transform: uppercase; }
+    .friend-handle { font-family: var(--FONT-EDITORIAL); font-style: italic; font-size: var(--TEXT-SM); color: var(--ACCENT-SILVER); text-transform: none; }
+    .friend-links { display: flex; gap: var(--SPACE-4); margin-top: var(--SPACE-3); }
+    .friend-links a { font-family: var(--FONT-EDITORIAL); font-style: italic; color: var(--ACCENT-VIOLET); text-transform: none; text-decoration: underline; text-decoration-color: rgba(223, 234, 254, 0.3); text-underline-offset: 3px; }
+    .friend-links a:hover { color: var(--ACCENT-ROSE); }
+
+    /* admin */
+    .admin-vote { display: grid; grid-template-columns: 1fr; gap: var(--SPACE-2); max-width: 40rem; margin-bottom: var(--SPACE-3); }
+    .admin-vote label { display: flex; flex-direction: column; gap: 4px; font-family: var(--FONT-EDITORIAL); font-style: italic; color: var(--ACCENT-SILVER); text-transform: none; }
+    .admin-vote .btn { justify-self: start; }
+    .admin-row > div:first-child { flex: 1; min-width: 0; }
+    .admin-row small { color: var(--ACCENT-VIOLET); }
+    .admin-row p { margin: 4px 0; font-family: var(--FONT-EDITORIAL); font-style: italic; text-transform: none; overflow-wrap: anywhere; }
+    .ask-admin-row { align-items: flex-start; }
+    .ask-admin-row textarea { width: 100%; margin-top: var(--SPACE-2); }
+    .ask-admin-row .qa-card { margin: 0; flex: 1; }
+    .admin-songs { max-height: 24rem; overflow-y: auto; }
+
+    @media (max-width: 700px) {
+      .song-form { grid-template-columns: 1fr; }
+      .vote-card { padding: var(--SPACE-4); }
+      .qa-wall { columns: 1; }
+      .ask-admin-row { flex-direction: column; align-items: stretch; }
+    }
+
     /* ===== VOD CALENDAR — almanac page ===== */
     @keyframes vcalFade { from { opacity: 0; } to { opacity: 1; } }
     .vcal { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 0; align-items: stretch; margin: var(--SPACE-6) 0 0; border: 1px solid rgba(226, 228, 246, 0.14); border-radius: 2px; background: rgba(11, 10, 15, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 0 0 4px rgba(11, 10, 15, 0.6), 0 0 0 5px rgba(226, 228, 246, 0.06), 0 24px 60px rgba(0, 0, 0, 0.4); }
@@ -1836,6 +1920,7 @@
           <button class="pill-btn" onclick="SWITCHMAINTAB('models', this)">MODELS</button>
           <button class="pill-btn" onclick="SWITCHMAINTAB('gallery', this)">MEDIA</button>
           <button class="pill-btn" onclick="SWITCHMAINTAB('garden', this)">GARDEN</button>
+          <button class="pill-btn" onclick="SWITCHMAINTAB('community', this)">COMMUNITY</button>
           <button class="pill-btn" id="LORENAVBTN" onclick="SWITCHMAINTAB('lore', this)" hidden>LORE</button>
           <button class="pill-btn" onclick="SWITCHMAINTAB('board', this)">BOARD</button>
         </nav>
@@ -1965,19 +2050,19 @@
           <div class="model-interactive-layout">
             <div class="model-thumbnails-col">
               <button class="model-thumb-btn active" onclick="SWITCHACTIVEMODEL('main1.png', 'Default // Outfit', this)">
-                <img src="main1.png" alt="DEFAULT MODEL" onerror="HANDLEIMAGEERROR(this, 'DEFAULT')">
+                <img loading="lazy" decoding="async" src="main1.png" alt="DEFAULT MODEL" onerror="HANDLEIMAGEERROR(this, 'DEFAULT')">
               </button>
               <button class="model-thumb-btn" onclick="SWITCHACTIVEMODEL('main2.png', 'Alt Outfit // Variation', this)">
-                <img src="main2.png" alt="ALT OUTFIT" onerror="HANDLEIMAGEERROR(this, 'ALT')">
+                <img loading="lazy" decoding="async" src="main2.png" alt="ALT OUTFIT" onerror="HANDLEIMAGEERROR(this, 'ALT')">
               </button>
               <button class="model-thumb-btn" onclick="SWITCHACTIVEMODEL('chibi.png', 'Chibi // Style', this)">
-                <img src="chibi.png" alt="CHIBI MODEL" onerror="HANDLEIMAGEERROR(this, 'CHIBI')">
+                <img loading="lazy" decoding="async" src="chibi.png" alt="CHIBI MODEL" onerror="HANDLEIMAGEERROR(this, 'CHIBI')">
               </button>
               <button class="model-thumb-btn" onclick="SWITCHACTIVEMODEL('chibinoglasses.png', 'Chibi w/o Glasses // Style', this)">
-                <img src="chibinoglasses.png" alt="CHIBI W/O GLASSES" onerror="HANDLEIMAGEERROR(this, 'NO GLASSES')">
+                <img loading="lazy" decoding="async" src="chibinoglasses.png" alt="CHIBI W/O GLASSES" onerror="HANDLEIMAGEERROR(this, 'NO GLASSES')">
               </button>
               <button class="model-thumb-btn" onclick="SWITCHACTIVEMODEL('catthorne1.png', 'Cat Chibi // Style', this)">
-                <img src="catthorne1.png" alt="CAT CHIBI MODEL" onerror="HANDLEIMAGEERROR(this, 'CAT CHIBI')">
+                <img loading="lazy" decoding="async" src="catthorne1.png" alt="CAT CHIBI MODEL" onerror="HANDLEIMAGEERROR(this, 'CAT CHIBI')">
               </button>
             </div>
 
@@ -1994,7 +2079,7 @@
           </div>
           <div class="refsheet-card">
             <div class="refsheet-img-wrapper">
-              <img src="fullref.png" alt="THVRNE FULL REFERENCE SHEET" class="refsheet-img zoomable" onerror="HANDLEIMAGEERROR(this, 'REFERENCE SHEET')">
+              <img loading="lazy" decoding="async" src="fullref.png" alt="THVRNE FULL REFERENCE SHEET" class="refsheet-img zoomable" onerror="HANDLEIMAGEERROR(this, 'REFERENCE SHEET')">
             </div>
             <div class="art-info">
               <div class="art-artist">TRINITTOLLUENE</div>
@@ -2043,7 +2128,7 @@
           <button class="gallery-sub-btn active" onclick="SWITCHGALLERYPANE('fanart-pane', this)">ART GALLERY</button>
           <button class="gallery-sub-btn" onclick="SWITCHGALLERYPANE('memes-pane', this)">MEME GALLERY</button>
           <button class="gallery-sub-btn" onclick="SWITCHGALLERYPANE('clips-pane', this)">CLIPS</button>
-          <button class="gallery-sub-btn" onclick="SWITCHGALLERYPANE('vods-pane', this)">STREAMS</button>
+          <button class="gallery-sub-btn" onclick="SWITCHGALLERYPANE('vods-pane', this)">VOD</button>
         </nav>
 
         <div id="fanart-pane" class="gallery-view-pane active">
@@ -2057,7 +2142,7 @@
           <div class="fanart-grid" id="FANARTGRID">
             <div class="art-card">
               <div class="art-img-box">
-                <img src="satera723.png" alt="ARTWORK BY SATERA723" class="zoomable" onerror="HANDLEIMAGEERROR(this, 'ARTWORK BY SATERA723')">
+                <img loading="lazy" decoding="async" src="satera723.png" alt="ARTWORK BY SATERA723" class="zoomable" onerror="HANDLEIMAGEERROR(this, 'ARTWORK BY SATERA723')">
               </div>
               <div class="art-info">
                 <div class="art-artist">ラテ</div>
@@ -2066,7 +2151,7 @@
             </div>
             <div class="art-card landscape">
               <div class="art-img-box">
-                <img src="artwork1.png" alt="ARTWORK BY TSUYUCHA" class="zoomable" onerror="HANDLEIMAGEERROR(this, 'ARTWORK BY TSUYUCHA')">
+                <img loading="lazy" decoding="async" src="artwork1.png" alt="ARTWORK BY TSUYUCHA" class="zoomable" onerror="HANDLEIMAGEERROR(this, 'ARTWORK BY TSUYUCHA')">
               </div>
               <div class="art-info">
                 <div class="art-artist">露茶◆TSUYUCHA</div>
@@ -2075,7 +2160,7 @@
             </div>
             <div class="art-card landscape">
               <div class="art-img-box">
-                <img src="3900352-2.png" alt="ARTWORK BY KOUCHANTHREE" class="zoomable" onerror="HANDLEIMAGEERROR(this, 'ARTWORK BY KOUCHANTHREE')">
+                <img loading="lazy" decoding="async" src="3900352-2.png" alt="ARTWORK BY KOUCHANTHREE" class="zoomable" onerror="HANDLEIMAGEERROR(this, 'ARTWORK BY KOUCHANTHREE')">
               </div>
               <div class="art-info">
                 <div class="art-artist">こうちゃん</div>
@@ -2084,7 +2169,7 @@
             </div>
             <div class="art-card">
               <div class="art-img-box">
-                <img src="tsuyutya.png" alt="ARTWORK BY TSUYUCHA" class="zoomable" onerror="HANDLEIMAGEERROR(this, 'ARTWORK BY TSUYUCHA')">
+                <img loading="lazy" decoding="async" src="tsuyutya.png" alt="ARTWORK BY TSUYUCHA" class="zoomable" onerror="HANDLEIMAGEERROR(this, 'ARTWORK BY TSUYUCHA')">
               </div>
               <div class="art-info">
                 <div class="art-artist">露茶◆TSUYUCHA</div>
@@ -2093,7 +2178,7 @@
             </div>
             <div class="art-card">
               <div class="art-img-box">
-                <img src="CD3BD835.jpg" alt="ARTWORK BY AXIUM" class="zoomable" onerror="HANDLEIMAGEERROR(this, 'ARTWORK BY AXIUM')">
+                <img loading="lazy" decoding="async" src="CD3BD835.jpg" alt="ARTWORK BY AXIUM" class="zoomable" onerror="HANDLEIMAGEERROR(this, 'ARTWORK BY AXIUM')">
               </div>
               <div class="art-info">
                 <div class="art-artist">AXIUM</div>
@@ -2102,7 +2187,7 @@
             </div>
             <div class="art-card">
               <div class="art-img-box">
-                <img src="15coro_aaa.png" alt="ARTWORK BY NACHIKO" class="zoomable" onerror="HANDLEIMAGEERROR(this, 'ARTWORK BY NACHIKO')">
+                <img loading="lazy" decoding="async" src="15coro_aaa.png" alt="ARTWORK BY NACHIKO" class="zoomable" onerror="HANDLEIMAGEERROR(this, 'ARTWORK BY NACHIKO')">
               </div>
               <div class="art-info">
                 <div class="art-artist">なちこ</div>
@@ -2119,7 +2204,7 @@
           <div class="meme-grid" id="MEMEGRID">
           <div class="meme-card">
             <div class="meme-img-box">
-              <img src="IMG_1931.png" alt="meme" class="zoomable" onerror="HANDLEIMAGEERROR(this, 'Meme Asset')">
+              <img loading="lazy" decoding="async" src="IMG_1931.png" alt="meme" class="zoomable" onerror="HANDLEIMAGEERROR(this, 'Meme Asset')">
             </div>
             <div class="meme-info">
               <div class="meme-title">Who is she?</div>
@@ -2128,7 +2213,7 @@
           </div>
           <div class="meme-card">
             <div class="meme-img-box">
-              <img src="meme/0is-shakespeare-really-dead1.png" alt="Meme by 416akane" class="zoomable" onerror="HANDLEIMAGEERROR(this, 'Meme Asset')">
+              <img loading="lazy" decoding="async" src="meme/0is-shakespeare-really-dead1.png" alt="Meme by 416akane" class="zoomable" onerror="HANDLEIMAGEERROR(this, 'Meme Asset')">
             </div>
             <div class="meme-info">
               <div class="meme-title">Is shakespeare really dead</div>
@@ -2137,7 +2222,7 @@
           </div>
           <div class="meme-card">
             <div class="meme-img-box">
-              <img src="meme/83ef8ec3ec391d7a27db13cb3e812948.png" alt="Meme by 416akane" class="zoomable" onerror="HANDLEIMAGEERROR(this, 'Meme Asset')">
+              <img loading="lazy" decoding="async" src="meme/83ef8ec3ec391d7a27db13cb3e812948.png" alt="Meme by 416akane" class="zoomable" onerror="HANDLEIMAGEERROR(this, 'Meme Asset')">
             </div>
             <div class="meme-info">
               <div class="meme-title">Its me</div>
@@ -2146,7 +2231,7 @@
           </div>
           <div class="meme-card">
             <div class="meme-img-box">
-              <img src="meme/actuallygenius.png" alt="Meme by 416akane" class="zoomable" onerror="HANDLEIMAGEERROR(this, 'Meme Asset')">
+              <img loading="lazy" decoding="async" src="meme/actuallygenius.png" alt="Meme by 416akane" class="zoomable" onerror="HANDLEIMAGEERROR(this, 'Meme Asset')">
             </div>
             <div class="meme-info">
               <div class="meme-title">Actually Genius</div>
@@ -2155,7 +2240,7 @@
           </div>
           <div class="meme-card">
             <div class="meme-img-box">
-              <img src="meme/astreamertoocute.png" alt="Meme by 416akane" class="zoomable" onerror="HANDLEIMAGEERROR(this, 'Meme Asset')">
+              <img loading="lazy" decoding="async" src="meme/astreamertoocute.png" alt="Meme by 416akane" class="zoomable" onerror="HANDLEIMAGEERROR(this, 'Meme Asset')">
             </div>
             <div class="meme-info">
               <div class="meme-title">Streamer too cute</div>
@@ -2164,7 +2249,7 @@
           </div>
           <div class="meme-card">
             <div class="meme-img-box">
-              <img src="meme/b2g8k0.jpg" alt="Meme" class="zoomable" onerror="HANDLEIMAGEERROR(this, 'Meme Asset')">
+              <img loading="lazy" decoding="async" src="meme/b2g8k0.jpg" alt="Meme" class="zoomable" onerror="HANDLEIMAGEERROR(this, 'Meme Asset')">
             </div>
             <div class="meme-info">
               <div class="meme-title">POV ure pregnant men</div>
@@ -2173,7 +2258,7 @@
           </div>
           <div class="meme-card">
             <div class="meme-img-box">
-              <img src="meme/bombvsthorne.png" alt="Meme by 416akane" class="zoomable" onerror="HANDLEIMAGEERROR(this, 'Meme Asset')">
+              <img loading="lazy" decoding="async" src="meme/bombvsthorne.png" alt="Meme by 416akane" class="zoomable" onerror="HANDLEIMAGEERROR(this, 'Meme Asset')">
             </div>
             <div class="meme-info">
               <div class="meme-title">Bomb VS Thorne</div>
@@ -2182,7 +2267,7 @@
           </div>
           <div class="meme-card">
             <div class="meme-img-box">
-              <img src="meme/dewedeserve.png" alt="Meme by 416akane" class="zoomable" onerror="HANDLEIMAGEERROR(this, 'Meme Asset')">
+              <img loading="lazy" decoding="async" src="meme/dewedeserve.png" alt="Meme by 416akane" class="zoomable" onerror="HANDLEIMAGEERROR(this, 'Meme Asset')">
             </div>
             <div class="meme-info">
               <div class="meme-title">Do we deserve</div>
@@ -2191,7 +2276,7 @@
           </div>
           <div class="meme-card">
             <div class="meme-img-box">
-              <img src="meme/doessheknowv3.png" alt="Meme by 416akane" class="zoomable" onerror="HANDLEIMAGEERROR(this, 'Meme Asset')">
+              <img loading="lazy" decoding="async" src="meme/doessheknowv3.png" alt="Meme by 416akane" class="zoomable" onerror="HANDLEIMAGEERROR(this, 'Meme Asset')">
             </div>
             <div class="meme-info">
               <div class="meme-title">Does she know</div>
@@ -2200,7 +2285,7 @@
           </div>
           <div class="meme-card">
             <div class="meme-img-box">
-              <img src="meme/FIRE.png" alt="Meme by 416akane" class="zoomable" onerror="HANDLEIMAGEERROR(this, 'Meme Asset')">
+              <img loading="lazy" decoding="async" src="meme/FIRE.png" alt="Meme by 416akane" class="zoomable" onerror="HANDLEIMAGEERROR(this, 'Meme Asset')">
             </div>
             <div class="meme-info">
               <div class="meme-title">fire</div>
@@ -2209,7 +2294,7 @@
           </div>
           <div class="meme-card">
             <div class="meme-img-box">
-              <img src="meme/FREMINET.png" alt="Meme by 416akane" class="zoomable" onerror="HANDLEIMAGEERROR(this, 'Meme Asset')">
+              <img loading="lazy" decoding="async" src="meme/FREMINET.png" alt="Meme by 416akane" class="zoomable" onerror="HANDLEIMAGEERROR(this, 'Meme Asset')">
             </div>
             <div class="meme-info">
               <div class="meme-title">FREMINET</div>
@@ -2218,7 +2303,7 @@
           </div>
           <div class="meme-card">
             <div class="meme-img-box">
-              <img src="meme/howdidsheknow.png" alt="Meme by 416akane" class="zoomable" onerror="HANDLEIMAGEERROR(this, 'Meme Asset')">
+              <img loading="lazy" decoding="async" src="meme/howdidsheknow.png" alt="Meme by 416akane" class="zoomable" onerror="HANDLEIMAGEERROR(this, 'Meme Asset')">
             </div>
             <div class="meme-info">
               <div class="meme-title">How did she know</div>
@@ -2227,7 +2312,7 @@
           </div>
           <div class="meme-card">
             <div class="meme-img-box">
-              <img src="meme/imafffges11.png" alt="Meme by 416akane" class="zoomable" onerror="HANDLEIMAGEERROR(this, 'Meme Asset')">
+              <img loading="lazy" decoding="async" src="meme/imafffges11.png" alt="Meme by 416akane" class="zoomable" onerror="HANDLEIMAGEERROR(this, 'Meme Asset')">
             </div>
             <div class="meme-info">
               <div class="meme-title">free aura</div>
@@ -2236,7 +2321,7 @@
           </div>
           <div class="meme-card">
             <div class="meme-img-box">
-              <img src="meme/IMG_9868.png" alt="Meme by 416akane" class="zoomable" onerror="HANDLEIMAGEERROR(this, 'Meme Asset')">
+              <img loading="lazy" decoding="async" src="meme/IMG_9868.png" alt="Meme by 416akane" class="zoomable" onerror="HANDLEIMAGEERROR(this, 'Meme Asset')">
             </div>
             <div class="meme-info">
               <div class="meme-title">new meta</div>
@@ -2245,7 +2330,7 @@
           </div>
           <div class="meme-card">
             <div class="meme-img-box">
-              <img src="meme/low-cortisol-thorne.png" alt="Meme by 416akane" class="zoomable" onerror="HANDLEIMAGEERROR(this, 'Meme Asset')">
+              <img loading="lazy" decoding="async" src="meme/low-cortisol-thorne.png" alt="Meme by 416akane" class="zoomable" onerror="HANDLEIMAGEERROR(this, 'Meme Asset')">
             </div>
             <div class="meme-info">
               <div class="meme-title">low cortisol</div>
@@ -2254,7 +2339,7 @@
           </div>
           <div class="meme-card">
             <div class="meme-img-box">
-              <img src="meme/realquestion.jpg" alt="Meme by 416akane" class="zoomable" onerror="HANDLEIMAGEERROR(this, 'Meme Asset')">
+              <img loading="lazy" decoding="async" src="meme/realquestion.jpg" alt="Meme by 416akane" class="zoomable" onerror="HANDLEIMAGEERROR(this, 'Meme Asset')">
             </div>
             <div class="meme-info">
               <div class="meme-title">Real Question</div>
@@ -2263,7 +2348,7 @@
           </div>
           <div class="meme-card">
             <div class="meme-img-box">
-              <img src="meme/son.png" alt="Meme by 416akane" class="zoomable" onerror="HANDLEIMAGEERROR(this, 'Meme Asset')">
+              <img loading="lazy" decoding="async" src="meme/son.png" alt="Meme by 416akane" class="zoomable" onerror="HANDLEIMAGEERROR(this, 'Meme Asset')">
             </div>
             <div class="meme-info">
               <div class="meme-title">Son</div>
@@ -2272,7 +2357,7 @@
           </div>
           <div class="meme-card">
             <div class="meme-img-box">
-              <img src="meme/streamermentonpee.png" alt="Meme by 416akane" class="zoomable" onerror="HANDLEIMAGEERROR(this, 'Meme Asset')">
+              <img loading="lazy" decoding="async" src="meme/streamermentonpee.png" alt="Meme by 416akane" class="zoomable" onerror="HANDLEIMAGEERROR(this, 'Meme Asset')">
             </div>
             <div class="meme-info">
               <div class="meme-title">Streamer mention pee</div>
@@ -2281,7 +2366,7 @@
           </div>
           <div class="meme-card">
             <div class="meme-img-box">
-              <img src="meme/thegoat.png" alt="Meme by 416akane" class="zoomable" onerror="HANDLEIMAGEERROR(this, 'Meme Asset')">
+              <img loading="lazy" decoding="async" src="meme/thegoat.png" alt="Meme by 416akane" class="zoomable" onerror="HANDLEIMAGEERROR(this, 'Meme Asset')">
             </div>
             <div class="meme-info">
               <div class="meme-title">The Goat</div>
@@ -2290,7 +2375,7 @@
           </div>
           <div class="meme-card">
             <div class="meme-img-box">
-              <img src="meme/thornewasright.png" alt="Meme by 416akane" class="zoomable" onerror="HANDLEIMAGEERROR(this, 'Meme Asset')">
+              <img loading="lazy" decoding="async" src="meme/thornewasright.png" alt="Meme by 416akane" class="zoomable" onerror="HANDLEIMAGEERROR(this, 'Meme Asset')">
             </div>
             <div class="meme-info">
               <div class="meme-title">Thorne was right</div>
@@ -2299,7 +2384,7 @@
           </div>
           <div class="meme-card">
             <div class="meme-img-box">
-              <img src="meme/whatdidsheseev4.png" alt="Meme by 416akane" class="zoomable" onerror="HANDLEIMAGEERROR(this, 'Meme Asset')">
+              <img loading="lazy" decoding="async" src="meme/whatdidsheseev4.png" alt="Meme by 416akane" class="zoomable" onerror="HANDLEIMAGEERROR(this, 'Meme Asset')">
             </div>
             <div class="meme-info">
               <div class="meme-title">What did she see?</div>
@@ -2308,7 +2393,7 @@
               </div>
           <div class="meme-card">
             <div class="meme-img-box">
-              <img src="meme/whyshesocutechibi.png" alt="Meme by 416akane" class="zoomable" onerror="HANDLEIMAGEERROR(this, 'Meme Asset')">
+              <img loading="lazy" decoding="async" src="meme/whyshesocutechibi.png" alt="Meme by 416akane" class="zoomable" onerror="HANDLEIMAGEERROR(this, 'Meme Asset')">
             </div>
             <div class="meme-info">
               <div class="meme-title">why is she so cute</div>
@@ -2391,6 +2476,91 @@
           </div>
           <div class="celebrate-cards" id="CELEBRATECARDS"></div>
           <div class="wish-wall" id="WISHWALL"></div>
+        </div>
+      </div>
+
+      <div id="tab-community" class="tab-content">
+        <nav class="gallery-sub-nav">
+          <button class="gallery-sub-btn active" onclick="SWITCHCOMMUNITYPANE('ask-pane', this)">ASK THORNE</button>
+          <button class="gallery-sub-btn" onclick="SWITCHCOMMUNITYPANE('vote-pane', this)">NEXT GAME</button>
+          <button class="gallery-sub-btn" onclick="SWITCHCOMMUNITYPANE('karaoke-pane', this)">KARAOKE</button>
+          <button class="gallery-sub-btn" onclick="SWITCHCOMMUNITYPANE('friends-pane', this)">FRIENDS</button>
+        </nav>
+
+        <div id="ask-pane" class="community-view-pane active">
+          <div class="section-header">
+            <h2 class="section-title">ASK THORNE</h2>
+          </div>
+          <form class="ask-form" id="ASKFORM">
+            <textarea id="ASKTEXT" class="input-field" maxlength="300" rows="3" placeholder="ASK THORNE ANYTHING…" required></textarea>
+            <div class="ask-foot">
+              <span class="ask-note">anonymous · answered questions show below</span>
+              <button type="submit" class="btn btn-primary">SEND</button>
+            </div>
+          </form>
+          <div class="qa-wall" id="ASKWALL"></div>
+        </div>
+
+        <div id="vote-pane" class="community-view-pane">
+          <div class="section-header">
+            <h2 class="section-title">NEXT GAME</h2>
+          </div>
+          <div class="vote-card" id="VOTECARD"></div>
+        </div>
+
+        <div id="karaoke-pane" class="community-view-pane">
+          <div class="section-header">
+            <h2 class="section-title">KARAOKE SONGS</h2>
+          </div>
+          <div class="karaoke-tools">
+            <input type="search" id="KARAOKESEARCH" class="input-field" placeholder="SEARCH SONGS OR ARTISTS" aria-label="Search songs">
+            <span class="karaoke-count" id="KARAOKECOUNT"></span>
+          </div>
+          <div class="karaoke-list" id="KARAOKELIST"></div>
+        </div>
+
+        <div id="friends-pane" class="community-view-pane">
+          <div class="section-header">
+            <h2 class="section-title">FRIENDS OF THE GARDEN</h2>
+          </div>
+          <div class="friend-grid">
+            <div class="friend-card">
+              <a class="friend-face" href="https://www.twitch.tv/detectivecrumb" target="_blank" rel="noopener noreferrer" aria-label="Crumb on Twitch"><img src="data:image/webp;base64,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" alt="Crumb" width="128" height="128" loading="lazy" decoding="async"></a>
+              <div class="friend-name">Crumb</div>
+              <div class="friend-handle">@CrumbVT</div>
+              <div class="friend-links"><a href="https://www.twitch.tv/detectivecrumb" target="_blank" rel="noopener noreferrer">Twitch ›</a><a href="https://x.com/CrumbVT" target="_blank" rel="noopener noreferrer">X ›</a></div>
+            </div>
+            <div class="friend-card">
+              <a class="friend-face" href="https://www.youtube.com/@FliponYT" target="_blank" rel="noopener noreferrer" aria-label="Flip on YouTube"><img src="data:image/webp;base64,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" alt="Flip" width="128" height="128" loading="lazy" decoding="async"></a>
+              <div class="friend-name">Flip</div>
+              <div class="friend-handle">@FlipMeAC</div>
+              <div class="friend-links"><a href="https://www.youtube.com/@FliponYT" target="_blank" rel="noopener noreferrer">YouTube ›</a><a href="https://x.com/FlipMeAC" target="_blank" rel="noopener noreferrer">X ›</a></div>
+            </div>
+            <div class="friend-card">
+              <a class="friend-face" href="https://www.twitch.tv/iffity" target="_blank" rel="noopener noreferrer" aria-label="Iffity on Twitch"><img src="data:image/webp;base64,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" alt="Iffity" width="128" height="128" loading="lazy" decoding="async"></a>
+              <div class="friend-name">Iffity</div>
+              <div class="friend-handle">@IffityA</div>
+              <div class="friend-links"><a href="https://www.twitch.tv/iffity" target="_blank" rel="noopener noreferrer">Twitch ›</a><a href="https://x.com/IffityA" target="_blank" rel="noopener noreferrer">X ›</a></div>
+            </div>
+            <div class="friend-card">
+              <a class="friend-face" href="https://x.com/ZanoujiKun" target="_blank" rel="noopener noreferrer" aria-label="Zanouji on X"><img src="data:image/webp;base64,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" alt="Zanouji" width="128" height="128" loading="lazy" decoding="async"></a>
+              <div class="friend-name">Zanouji</div>
+              <div class="friend-handle">@ZanoujiKun</div>
+              <div class="friend-links"><a href="https://x.com/ZanoujiKun" target="_blank" rel="noopener noreferrer">X ›</a></div>
+            </div>
+            <div class="friend-card">
+              <a class="friend-face" href="https://www.twitch.tv/chinnievt" target="_blank" rel="noopener noreferrer" aria-label="Chinnie on Twitch"><img src="data:image/webp;base64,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" alt="Chinnie" width="128" height="128" loading="lazy" decoding="async"></a>
+              <div class="friend-name">Chinnie</div>
+              <div class="friend-handle">@ChinnieVT</div>
+              <div class="friend-links"><a href="https://www.twitch.tv/chinnievt" target="_blank" rel="noopener noreferrer">Twitch ›</a><a href="https://x.com/ChinnieVT" target="_blank" rel="noopener noreferrer">X ›</a></div>
+            </div>
+            <div class="friend-card">
+              <a class="friend-face" href="https://www.twitch.tv/10zen_vt" target="_blank" rel="noopener noreferrer" aria-label="10ZEN on Twitch"><img src="data:image/webp;base64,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" alt="10ZEN" width="128" height="128" loading="lazy" decoding="async"></a>
+              <div class="friend-name">10ZEN</div>
+              <div class="friend-handle">@10ZEN_VT</div>
+              <div class="friend-links"><a href="https://www.twitch.tv/10zen_vt" target="_blank" rel="noopener noreferrer">Twitch ›</a><a href="https://x.com/10ZEN_VT" target="_blank" rel="noopener noreferrer">X ›</a></div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -2496,6 +2666,25 @@
             <div id="CLIPLIVE" class="clip-grid admin-clips"></div>
             <h3 class="admin-heading">Birthday &amp; anniversary wishes waiting</h3>
             <div id="WISHPENDING" class="wish-list"></div>
+            <h3 class="admin-heading">Ask Thorne: questions waiting</h3>
+            <div id="ASKPENDING" class="admin-list"></div>
+            <h3 class="admin-heading">Ask Thorne: answered on the site</h3>
+            <div id="ASKLIVE" class="admin-list"></div>
+            <h3 class="admin-heading">Next game vote</h3>
+            <form id="ADMINVOTEFORM" class="admin-vote">
+              <label>Question<input type="text" id="VOTEQUESTION" class="input-field" maxlength="120" value="What should I play next?"></label>
+              <label>Options <small>(one per line, 2 to 8)</small><textarea id="VOTEOPTIONS" class="input-field" rows="4" placeholder="PEAK&#10;R.E.P.O.&#10;ARKNIGHTS: ENDFIELD"></textarea></label>
+              <button type="submit" class="btn btn-primary">START NEW VOTE</button>
+            </form>
+            <div id="ADMINVOTES" class="admin-list"></div>
+            <h3 class="admin-heading">Karaoke requests</h3>
+            <div id="KARAOKEREQS" class="admin-list"></div>
+            <h3 class="admin-heading">Karaoke song list</h3>
+            <form id="ADMINSONGFORM" class="admin-vote">
+              <label>Add songs <small>(one per line: Title - Artist)</small><textarea id="SONGLINES" class="input-field" rows="4" placeholder="Idol - YOASOBI&#10;Bling-Bang-Bang-Born - Creepy Nuts"></textarea></label>
+              <button type="submit" class="btn btn-primary">ADD SONGS</button>
+            </form>
+            <div id="ADMINSONGS" class="admin-list admin-songs"></div>
             <h3 class="admin-heading">Visitor stats</h3>
             <div id="ADMINSTATS" class="admin-stats"></div>
           </div>
@@ -3788,7 +3977,7 @@
         const tab = document.querySelector('.tab-content.active');
         if (!tab) return null;
         const id = tab.id.replace('tab-', '');
-        const pane = tab.querySelector('.gallery-view-pane.active, .model-view-pane.active, .garden-view-pane.active');
+        const pane = tab.querySelector('.gallery-view-pane.active, .model-view-pane.active, .garden-view-pane.active, .community-view-pane.active');
         const sub = pane ? pane.id.replace('-pane', '') : '';
         return (id === 'gallery' ? 'media' : id) + (sub ? '-' + sub : '');
       }
@@ -3894,7 +4083,7 @@
       box.replaceChildren();
       const [sum, daily] = await Promise.all([DB.rpc('page_view_summary', { days: 30 }), DB.rpc('page_view_daily', { days: 30 })]);
       if (sum.error) { box.appendChild(EL2('p', 'admin-empty', 'Stats not set up yet: run site-features-setup.sql in Supabase.')); return; }
-      const NAMES = { 'overview': 'Overview', 'models-showcase': 'Models · showcase', 'models-refsheet': 'Models · reference sheet', 'models-minecraft': 'Models · Minecraft skin', 'media-fanart': 'Media · art gallery', 'media-memes': 'Media · meme gallery', 'media-clips': 'Media · clips', 'media-vods': 'Media · VOD almanac', 'garden-roses': 'Garden · roses', 'garden-celebrate': 'Garden · celebrations', 'lore': 'Lore', 'board': 'Board' };
+      const NAMES = { 'overview': 'Overview', 'models-showcase': 'Models · showcase', 'models-refsheet': 'Models · reference sheet', 'models-minecraft': 'Models · Minecraft skin', 'media-fanart': 'Media · art gallery', 'media-memes': 'Media · meme gallery', 'media-clips': 'Media · clips', 'media-vods': 'Media · VOD almanac', 'garden-roses': 'Garden · roses', 'garden-celebrate': 'Garden · celebrations', 'community-ask': 'Community · Ask Thorne', 'community-vote': 'Community · next game vote', 'community-karaoke': 'Community · karaoke', 'community-friends': 'Community · friends', 'lore': 'Lore', 'board': 'Board' };
       const days = daily.error ? [] : daily.data;
       if (days.length) {
         const max = Math.max(...days.map(d => +d.total), 1);
@@ -3911,6 +4100,367 @@
       else box.appendChild(table);
       box.appendChild(EL2('p', 'stats-caption', 'Each visitor is counted once per page per visit. No cookies, no IP addresses, nothing personal is stored. Your own visits while signed in are not counted.'));
     });
+
+        /* ===================== COMMUNITY TAB =====================
+       Ask Thorne · Next game vote · Karaoke · Friends
+       Data lives in Supabase (run community-setup.sql once). */
+
+    function SWITCHCOMMUNITYPANE(paneId, btn) {
+      document.querySelectorAll('.community-view-pane').forEach(p => p.classList.remove('active', 'animate-fade'));
+      const pane = document.getElementById(paneId);
+      if (pane) pane.classList.add('active', 'animate-fade');
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll('.gallery-sub-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      if (paneId === 'vote-pane' && window.RENDERVOTE) RENDERVOTE();
+      if (window.TRACKVIEW) TRACKVIEW();
+    }
+    const STORE = {
+      get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+      set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+    };
+    const SHORTDATE = iso => iso ? new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+
+    // ---------- ASK THORNE ----------
+    (function ASKTHORNE() {
+      const FORM = document.getElementById('ASKFORM'), TEXT = document.getElementById('ASKTEXT'), WALL = document.getElementById('ASKWALL');
+      if (!FORM) return;
+      let last = 0;
+      FORM.addEventListener('submit', async e => {
+        e.preventDefault();
+        const q = TEXT.value.trim();
+        if (!q) { SHOWTOAST('PLEASE WRITE A QUESTION FIRST.'); return; }
+        const admin = await ISADMINSESSION();
+        if (!admin && Date.now() - last < 60000) { SHOWTOAST('PLEASE WAIT A MINUTE BEFORE ASKING AGAIN.'); return; }
+        last = Date.now();
+        const { error } = await DB.from('questions').insert([{ question: q.slice(0, 300) }]);
+        if (error) { last = 0; SHOWTOAST('COULD NOT SEND THE QUESTION.'); console.error('ASK', error); return; }
+        TEXT.value = '';
+        SHOWTOAST('SENT! IT SHOWS HERE ONCE THORNE ANSWERS.');
+        if (admin && window.ADMINASK) ADMINASK();
+      });
+      window.QACARD = function (row) {
+        const card = EL2('article', 'qa-card');
+        const q = EL2('div', 'qa-q'); q.append(EL2('span', 'qa-mark', 'Q'), EL2('p', null, String(row.question || '')));
+        const a = EL2('div', 'qa-a'); a.append(EL2('span', 'qa-mark', 'A'), EL2('p', null, String(row.answer || '')));
+        card.append(q, a);
+        if (row.answered_at) card.appendChild(EL2('div', 'qa-date', SHORTDATE(row.answered_at)));
+        return card;
+      };
+      window.RENDERASK = async function () {
+        const { data, error } = await DB.from('questions').select('id, question, answer, answered_at').eq('published', true).order('answered_at', { ascending: false }).limit(150);
+        WALL.replaceChildren();
+        if (error) { WALL.appendChild(EL2('p', 'community-quiet', 'Questions are not set up yet.')); console.error('ASK', error); return; }
+        if (!data.length) { WALL.appendChild(EL2('p', 'community-quiet', 'No answers yet.')); return; }
+        data.forEach(r => WALL.appendChild(QACARD(r)));
+      };
+      RENDERASK();
+    })();
+
+    // ---------- NEXT GAME VOTE ----------
+    (function NEXTGAMEVOTE() {
+      const CARD = document.getElementById('VOTECARD');
+      if (!CARD) return;
+      let voter = STORE.get('thvrne-voter', null);
+      if (!voter) {
+        voter = (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
+          : 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g, () => (Math.random() * 16 | 0).toString(16));
+        STORE.set('thvrne-voter', voter);
+      }
+      let busy = false;
+
+      async function load() {
+        const { data: polls, error } = await DB.from('polls').select('id, question, open').order('id', { ascending: false }).limit(1);
+        if (error) return { error };
+        if (!polls.length) return { poll: null };
+        const poll = polls[0];
+        const [opts, tally] = await Promise.all([
+          DB.from('poll_options').select('id, label, sort').eq('poll_id', poll.id).order('sort', { ascending: true }),
+          DB.rpc('poll_tally', { p: poll.id })
+        ]);
+        const counts = {};
+        (tally.data || []).forEach(t => { counts[t.option_id] = +t.votes; });
+        return { poll, options: opts.data || [], counts };
+      }
+
+      function results(poll, options, counts, mine) {
+        const total = options.reduce((s, o) => s + (counts[o.id] || 0), 0);
+        const max = Math.max(1, ...options.map(o => counts[o.id] || 0));
+        const list = EL2('div', 'vote-results');
+        options.forEach(o => {
+          const n = counts[o.id] || 0;
+          const row = EL2('div', 'vote-row' + (String(o.id) === String(mine) ? ' mine' : '') + (n === max && n > 0 ? ' lead' : ''));
+          const bar = EL2('span', 'vote-bar'); bar.style.width = (total ? Math.round(n / total * 100) : 0) + '%';
+          const label = EL2('span', 'vote-label', o.label);
+          if (String(o.id) === String(mine)) label.appendChild(EL2('small', null, ' · your vote'));
+          row.append(bar, label, EL2('span', 'vote-num', `${n} · ${total ? Math.round(n / total * 100) : 0}%`));
+          list.appendChild(row);
+        });
+        return { list, total };
+      }
+
+      window.RENDERVOTE = async function () {
+        if (busy) return;
+        busy = true;
+        try {
+          const r = await load();
+          CARD.replaceChildren();
+          if (r.error) { CARD.appendChild(EL2('p', 'community-quiet', 'Voting is not set up yet.')); console.error('VOTE', r.error); return; }
+          if (!r.poll) { CARD.appendChild(EL2('p', 'community-quiet', 'No vote running right now.')); return; }
+          const { poll, options, counts } = r;
+          const mine = STORE.get('thvrne-vote-' + poll.id, null);
+          CARD.appendChild(EL2('h3', 'vote-question', poll.question));
+          if (poll.open && mine == null) {
+            const grid = EL2('div', 'vote-options');
+            options.forEach(o => {
+              const b = EL2('button', 'vote-option', o.label); b.type = 'button';
+              b.addEventListener('click', async () => {
+                grid.querySelectorAll('button').forEach(x => x.disabled = true);
+                const { error } = await DB.from('poll_votes').insert([{ poll_id: poll.id, option_id: o.id, voter }]);
+                if (error && error.code !== '23505') { SHOWTOAST('COULD NOT SAVE YOUR VOTE.'); console.error('VOTE', error); grid.querySelectorAll('button').forEach(x => x.disabled = false); return; }
+                STORE.set('thvrne-vote-' + poll.id, error ? '?' : o.id);
+                SHOWTOAST(error ? 'YOU ALREADY VOTED ON THIS ONE.' : 'VOTE COUNTED. THANK YOU.');
+                busy = false; RENDERVOTE();
+              });
+              grid.appendChild(b);
+            });
+            CARD.appendChild(grid);
+            CARD.appendChild(EL2('p', 'vote-foot', 'one vote each · results show after you vote'));
+          } else {
+            const { list, total } = results(poll, options, counts, mine);
+            CARD.appendChild(list);
+            CARD.appendChild(EL2('p', 'vote-foot', `${PLURAL(total, 'vote')}` + (poll.open ? ' so far · updates live' : ' · voting closed')));
+          }
+        } finally { busy = false; }
+      };
+      RENDERVOTE();
+      setInterval(() => {
+        const pane = document.getElementById('vote-pane'), tab = document.getElementById('tab-community');
+        if (!document.hidden && pane && pane.classList.contains('active') && tab && tab.classList.contains('active')) RENDERVOTE();
+      }, 15000);
+    })();
+
+    // ---------- KARAOKE ----------
+    (function KARAOKE() {
+      const LIST = document.getElementById('KARAOKELIST'), SEARCH = document.getElementById('KARAOKESEARCH'), COUNT = document.getElementById('KARAOKECOUNT');
+      if (!LIST) return;
+      let songs = [], counts = {}, open = null;
+      const today = () => UKDATE().key;
+      const requested = () => STORE.get('thvrne-song-requests', {});
+
+      function row(s) {
+        const r = EL2('div', 'song-row');
+        const info = EL2('div', 'song-info');
+        info.appendChild(EL2('div', 'song-title', s.title));
+        if (s.artist) info.appendChild(EL2('div', 'song-artist', s.artist));
+        const side = EL2('div', 'song-side');
+        const n = counts[s.id] || 0;
+        if (n) side.appendChild(EL2('span', 'song-reqs', n === 1 ? 'requested once' : `requested ${n} times`));
+        const mineToday = requested()[s.id] === today();
+        const btn = EL2('button', 'btn song-btn', mineToday ? 'REQUESTED' : 'REQUEST'); btn.type = 'button';
+        btn.disabled = mineToday;
+        btn.addEventListener('click', () => { open = open === s.id ? null : s.id; render(); });
+        side.appendChild(btn);
+        r.append(info, side);
+        if (open === s.id && !mineToday) {
+          const form = EL2('form', 'song-form');
+          const name = EL2('input', 'input-field'); name.maxLength = 40; name.placeholder = 'YOUR NAME (OPTIONAL)';
+          const note = EL2('input', 'input-field'); note.maxLength = 140; note.placeholder = 'A NOTE FOR THORNE (OPTIONAL)';
+          const send = EL2('button', 'btn btn-primary', 'SEND REQUEST'); send.type = 'submit';
+          form.append(name, note, send);
+          form.addEventListener('submit', async e => {
+            e.preventDefault();
+            send.disabled = true;
+            const { error } = await DB.from('song_requests').insert([{ song_id: s.id, name: name.value.trim().slice(0, 40) || null, note: note.value.trim().slice(0, 140) || null }]);
+            if (error) { send.disabled = false; SHOWTOAST('COULD NOT SEND THE REQUEST.'); console.error('KARAOKE', error); return; }
+            const map = requested(); map[s.id] = today(); STORE.set('thvrne-song-requests', map);
+            counts[s.id] = (counts[s.id] || 0) + 1; open = null;
+            SHOWTOAST('REQUEST SENT.');
+            render();
+          });
+          r.appendChild(form);
+          setTimeout(() => name.focus(), 0);
+        }
+        return r;
+      }
+
+      function render() {
+        LIST.replaceChildren();
+        const q = (SEARCH.value || '').trim().toLowerCase();
+        const shown = songs.filter(s => !q || (s.title + ' ' + (s.artist || '')).toLowerCase().includes(q));
+        COUNT.textContent = songs.length ? (q ? `${shown.length} of ${PLURAL(songs.length, 'song')}` : PLURAL(songs.length, 'song')) : '';
+        if (!songs.length) { LIST.appendChild(EL2('p', 'community-quiet', 'The song list is empty for now.')); return; }
+        if (!shown.length) { LIST.appendChild(EL2('p', 'community-quiet', 'No songs match that search.')); return; }
+        shown.forEach(s => LIST.appendChild(row(s)));
+      }
+
+      window.RENDERKARAOKE = async function () {
+        const [a, b] = await Promise.all([
+          DB.from('songs').select('id, title, artist').order('title', { ascending: true }).limit(1000),
+          DB.rpc('song_request_counts')
+        ]);
+        if (a.error) { LIST.replaceChildren(EL2('p', 'community-quiet', 'The song list is not set up yet.')); console.error('KARAOKE', a.error); return; }
+        songs = a.data || [];
+        counts = {}; (b.data || []).forEach(c => { counts[c.song_id] = +c.requests; });
+        render();
+      };
+      SEARCH.addEventListener('input', render);
+      RENDERKARAOKE();
+    })();
+
+    // ---------- admin: Ask Thorne ----------
+    window.ADMINHOOKS = window.ADMINHOOKS || [];
+    window.ADMINHOOKS.push(async function ADMINASK() {
+      window.ADMINASK = ADMINASK;
+      const wait = document.getElementById('ASKPENDING'), live = document.getElementById('ASKLIVE');
+      if (!wait) return;
+      const { data, error } = await DB.from('questions').select('id, question, answer, published, answered_at, created_at').order('id', { ascending: true }).limit(300);
+      wait.replaceChildren(); live.replaceChildren();
+      if (error) { wait.appendChild(EL2('p', 'admin-empty', 'Not set up yet: run community-setup.sql in Supabase.')); return; }
+      const pending = data.filter(q => !q.published), shown = data.filter(q => q.published).reverse();
+      if (!pending.length) wait.appendChild(EL2('p', 'admin-empty', 'No questions waiting.'));
+      pending.forEach(q => {
+        const box = EL2('div', 'admin-row ask-admin-row');
+        const body = EL2('div');
+        body.appendChild(EL2('small', null, 'asked ' + SHORTDATE(q.created_at)));
+        body.appendChild(EL2('p', null, q.question));
+        const ans = EL2('textarea', 'input-field'); ans.rows = 2; ans.maxLength = 800; ans.placeholder = 'YOUR ANSWER'; ans.value = q.answer || '';
+        body.appendChild(ans);
+        const pub = EL2('button', 'btn btn-primary', 'PUBLISH'); pub.type = 'button';
+        pub.onclick = async () => {
+          const a = ans.value.trim();
+          if (!a) { SHOWTOAST('WRITE AN ANSWER FIRST.'); return; }
+          const { error } = await DB.from('questions').update({ answer: a.slice(0, 800), published: true, answered_at: new Date().toISOString() }).eq('id', q.id);
+          if (error) { SHOWTOAST('COULD NOT PUBLISH: ' + error.message); return; }
+          SHOWTOAST('ANSWER PUBLISHED.'); ADMINASK(); RENDERASK();
+        };
+        const del = EL2('button', 'btn', 'DELETE'); del.type = 'button';
+        del.onclick = async () => { if (!confirm('Delete this question?')) return; const { error } = await DB.from('questions').delete().eq('id', q.id); if (!error) ADMINASK(); };
+        const acts = EL2('div', 'admin-actions'); acts.append(pub, del);
+        box.append(body, acts);
+        wait.appendChild(box);
+      });
+      if (!shown.length) live.appendChild(EL2('p', 'admin-empty', 'Nothing answered yet.'));
+      shown.forEach(q => {
+        const box = EL2('div', 'admin-row ask-admin-row');
+        const card = QACARD(q);
+        const down = EL2('button', 'btn', 'TAKE DOWN'); down.type = 'button';
+        down.title = 'Hide it again and move it back to the waiting list';
+        down.onclick = async () => { const { error } = await DB.from('questions').update({ published: false }).eq('id', q.id); if (error) { SHOWTOAST('COULD NOT TAKE DOWN: ' + error.message); return; } ADMINASK(); RENDERASK(); };
+        const acts = EL2('div', 'admin-actions'); acts.append(down);
+        box.append(card, acts);
+        live.appendChild(box);
+      });
+    });
+
+    // ---------- admin: next game vote ----------
+    window.ADMINHOOKS.push(async function ADMINVOTE() {
+      window.ADMINVOTE = ADMINVOTE;
+      const box = document.getElementById('ADMINVOTES');
+      if (!box) return;
+      box.replaceChildren();
+      const { data, error } = await DB.from('polls').select('id, question, open, created_at').order('id', { ascending: false }).limit(5);
+      if (error) { box.appendChild(EL2('p', 'admin-empty', 'Not set up yet: run community-setup.sql in Supabase.')); return; }
+      if (!data.length) { box.appendChild(EL2('p', 'admin-empty', 'No votes yet. Start one above.')); return; }
+      for (const p of data) {
+        const [opts, tally] = await Promise.all([DB.from('poll_options').select('id, label, sort').eq('poll_id', p.id).order('sort', { ascending: true }), DB.rpc('poll_tally', { p: p.id })]);
+        const counts = {}; (tally.data || []).forEach(t => { counts[t.option_id] = +t.votes; });
+        const row = EL2('div', 'admin-row');
+        const body = EL2('div');
+        body.appendChild(EL2('small', null, (p.open ? 'OPEN' : 'CLOSED') + ' · started ' + SHORTDATE(p.created_at)));
+        body.appendChild(EL2('p', null, p.question + ' — ' + (opts.data || []).map(o => `${o.label} (${counts[o.id] || 0})`).join(', ')));
+        const toggle = EL2('button', 'btn', p.open ? 'CLOSE' : 'REOPEN'); toggle.type = 'button';
+        toggle.onclick = async () => {
+          if (!p.open) await DB.from('polls').update({ open: false }).eq('open', true);
+          const { error } = await DB.from('polls').update({ open: !p.open }).eq('id', p.id);
+          if (error) { SHOWTOAST('COULD NOT CHANGE IT: ' + error.message); return; }
+          ADMINVOTE(); RENDERVOTE();
+        };
+        const del = EL2('button', 'btn', 'DELETE'); del.type = 'button';
+        del.onclick = async () => { if (!confirm('Delete this vote and all its votes?')) return; const { error } = await DB.from('polls').delete().eq('id', p.id); if (!error) { ADMINVOTE(); RENDERVOTE(); } };
+        const acts = EL2('div', 'admin-actions'); acts.append(toggle, del);
+        row.append(body, acts);
+        box.appendChild(row);
+      }
+    });
+    (function () {
+      const form = document.getElementById('ADMINVOTEFORM');
+      if (!form) return;
+      form.addEventListener('submit', async e => {
+        e.preventDefault();
+        const question = document.getElementById('VOTEQUESTION').value.trim().slice(0, 120) || 'What should I play next?';
+        const labels = [...new Set(document.getElementById('VOTEOPTIONS').value.split('\n').map(s => s.trim().slice(0, 60)).filter(Boolean))];
+        if (labels.length < 2 || labels.length > 8) { SHOWTOAST('PUT 2 TO 8 OPTIONS, ONE PER LINE.'); return; }
+        await DB.from('polls').update({ open: false }).eq('open', true);
+        const { data, error } = await DB.from('polls').insert([{ question, open: true }]).select('id').single();
+        if (error || !data) { SHOWTOAST('COULD NOT START THE VOTE: ' + (error ? error.message : '')); return; }
+        const res = await DB.from('poll_options').insert(labels.map((label, i) => ({ poll_id: data.id, label, sort: i })));
+        if (res.error) { SHOWTOAST('COULD NOT ADD OPTIONS: ' + res.error.message); return; }
+        document.getElementById('VOTEOPTIONS').value = '';
+        SHOWTOAST('VOTE STARTED. IT IS NOW ON THE COMMUNITY PAGE.');
+        ADMINVOTE(); RENDERVOTE();
+      });
+    })();
+
+    // ---------- admin: karaoke ----------
+    window.ADMINHOOKS.push(async function ADMINKARAOKE() {
+      window.ADMINKARAOKE = ADMINKARAOKE;
+      const reqBox = document.getElementById('KARAOKEREQS'), songBox = document.getElementById('ADMINSONGS');
+      if (!reqBox) return;
+      const [s, r] = await Promise.all([
+        DB.from('songs').select('id, title, artist').order('title', { ascending: true }).limit(1000),
+        DB.from('song_requests').select('id, song_id, name, note, created_at').eq('done', false).order('id', { ascending: true }).limit(500)
+      ]);
+      reqBox.replaceChildren(); songBox.replaceChildren();
+      if (s.error) { reqBox.appendChild(EL2('p', 'admin-empty', 'Not set up yet: run community-setup.sql in Supabase.')); return; }
+      const byId = Object.fromEntries(s.data.map(x => [x.id, x]));
+      const groups = {};
+      (r.data || []).forEach(q => { (groups[q.song_id] = groups[q.song_id] || []).push(q); });
+      const order = Object.keys(groups).sort((a, b) => groups[b].length - groups[a].length);
+      if (!order.length) reqBox.appendChild(EL2('p', 'admin-empty', 'No requests waiting.'));
+      order.forEach(id => {
+        const song = byId[id] || { title: 'Removed song' };
+        const list = groups[id];
+        const row = EL2('div', 'admin-row');
+        const body = EL2('div');
+        body.appendChild(EL2('p', null, `${song.title}${song.artist ? ' — ' + song.artist : ''} · ${list.length === 1 ? '1 request' : list.length + ' requests'}`));
+        const notes = list.filter(q => q.name || q.note).map(q => (q.name || 'anonymous') + (q.note ? ': ' + q.note : ''));
+        if (notes.length) body.appendChild(EL2('small', null, notes.join(' · ')));
+        const done = EL2('button', 'btn btn-primary', 'SUNG IT'); done.type = 'button';
+        done.title = 'Clear these requests';
+        done.onclick = async () => { const { error } = await DB.from('song_requests').update({ done: true }).eq('song_id', +id).eq('done', false); if (error) { SHOWTOAST('COULD NOT UPDATE: ' + error.message); return; } ADMINKARAOKE(); RENDERKARAOKE(); };
+        const acts = EL2('div', 'admin-actions'); acts.append(done);
+        row.append(body, acts);
+        reqBox.appendChild(row);
+      });
+      if (!s.data.length) songBox.appendChild(EL2('p', 'admin-empty', 'No songs yet. Add some above.'));
+      s.data.forEach(song => {
+        const row = EL2('div', 'admin-row');
+        row.appendChild(EL2('span', null, song.title + (song.artist ? ' — ' + song.artist : '')));
+        const del = EL2('button', 'btn', 'REMOVE'); del.type = 'button';
+        del.onclick = async () => { if (!confirm('Remove "' + song.title + '" from the list?')) return; const { error } = await DB.from('songs').delete().eq('id', song.id); if (!error) { ADMINKARAOKE(); RENDERKARAOKE(); } };
+        row.appendChild(del);
+        songBox.appendChild(row);
+      });
+    });
+    (function () {
+      const form = document.getElementById('ADMINSONGFORM');
+      if (!form) return;
+      form.addEventListener('submit', async e => {
+        e.preventDefault();
+        const rows = document.getElementById('SONGLINES').value.split('\n').map(l => l.trim()).filter(Boolean).map(l => {
+          const i = l.lastIndexOf(' - ');
+          return i > 0 ? { title: l.slice(0, i).trim().slice(0, 100), artist: l.slice(i + 3).trim().slice(0, 80) || null } : { title: l.slice(0, 100), artist: null };
+        });
+        if (!rows.length) { SHOWTOAST('ADD AT LEAST ONE SONG.'); return; }
+        const { error } = await DB.from('songs').insert(rows);
+        if (error) { SHOWTOAST('COULD NOT ADD: ' + error.message); return; }
+        document.getElementById('SONGLINES').value = '';
+        SHOWTOAST(rows.length === 1 ? 'SONG ADDED.' : rows.length + ' SONGS ADDED.');
+        ADMINKARAOKE(); RENDERKARAOKE();
+      });
+    })();
 
     /* ===== MINECRAFT SKIN VIEWER =====
        Put the skin file next to index.html and name it minecraft-skin.png (a normal 64×64 Minecraft skin).
