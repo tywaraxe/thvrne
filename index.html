@@ -1684,6 +1684,8 @@
     }
     .section-title { letter-spacing: 3.5px; font-weight: 600; }
     .section-subtitle { color: var(--ACCENT-SILVER); font-size: 1.1rem; }
+    .section-header:not(.vcal-vine):not(:has(.section-subtitle)) { margin-bottom: calc(var(--SPACE-2) + 0.75rem); }
+    .section-header:not(.vcal-vine):not(:has(.section-subtitle))::after { margin-top: 8px; }
 
     /* hero: gothic arch with thorned vine behind the model */
     .hero-stage {
@@ -1958,7 +1960,6 @@
         <div id="showcase-pane" class="model-view-pane active">
           <div class="section-header">
             <h2 class="section-title">MODEL SHOWCASE</h2>
-            <div class="section-subtitle">Variations & outfits</div>
           </div>
 
           <div class="model-interactive-layout">
@@ -1990,7 +1991,6 @@
         <div id="refsheet-pane" class="model-view-pane">
           <div class="section-header">
             <h2 class="section-title">REFERENCE SHEET</h2>
-            <div class="section-subtitle">Character design & details</div>
           </div>
           <div class="refsheet-card">
             <div class="refsheet-img-wrapper">
@@ -2005,7 +2005,6 @@
         <div id="minecraft-pane" class="model-view-pane">
           <div class="section-header">
             <h2 class="section-title">MINECRAFT SKIN</h2>
-            <div class="section-subtitle">a doll, rebuilt one block at a time</div>
           </div>
           <div class="mc-layout">
             <div class="mc-stage" id="MCSTAGE">
@@ -2116,7 +2115,6 @@
         <div id="memes-pane" class="gallery-view-pane">
           <div class="section-header">
             <h2 class="section-title">Meme</h2>
-            <div class="section-subtitle">Chaos archives</div>
           </div>
           <div class="meme-grid" id="MEMEGRID">
           <div class="meme-card">
@@ -2323,7 +2321,6 @@
         <div id="clips-pane" class="gallery-view-pane">
           <div class="section-header">
             <h2 class="section-title">CLIPS</h2>
-            <div class="section-subtitle">the moments worth replaying · press + to send one</div>
           </div>
           <div class="clip-grid" id="CLIPGRID">
             <p class="clip-empty" id="CLIPEMPTY">No clips yet. Got a favourite moment? Press the + button to send it in.</p>
@@ -2333,7 +2330,6 @@
         <div id="vods-pane" class="gallery-view-pane">
           <div class="section-header">
             <h2 class="section-title">STREAM ALMANAC</h2>
-            <div class="section-subtitle">every stream, pressed like roses between the pages</div>
           </div>
           <div class="nextup" id="NEXTUP" aria-live="polite">
             <div class="nextup-label">next stream</div>
@@ -2374,7 +2370,6 @@
         <div id="roses-pane" class="garden-view-pane active">
           <div class="section-header">
             <h2 class="section-title">THE ROSE GARDEN</h2>
-            <div class="section-subtitle">leave one rose a day, and watch the garden grow</div>
           </div>
           <div class="rose-card">
             <div class="rose-stage" id="ROSESTAGE" aria-hidden="true">
@@ -2393,7 +2388,6 @@
         <div id="celebrate-pane" class="garden-view-pane">
           <div class="section-header">
             <h2 class="section-title">CELEBRATIONS</h2>
-            <div class="section-subtitle">the days the garden blooms brightest</div>
           </div>
           <div class="celebrate-cards" id="CELEBRATECARDS"></div>
           <div class="wish-wall" id="WISHWALL"></div>
@@ -2403,7 +2397,6 @@
       <div id="tab-lore" class="tab-content">
         <div class="section-header">
           <h2 class="section-title">THE DOLL'S STORY</h2>
-          <div class="section-subtitle">a ball-jointed doll, brought to 'life'</div>
         </div>
         <article class="lore">
           <section class="lore-chapter">
