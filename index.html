@@ -1877,6 +1877,97 @@
     @media (max-width: 736px) {
       .vine-tr, .vine-bl { width: 110px; opacity: 0.22; }
     }
+      /* ===================== UI POLISH =====================
+       Same look, finer finish: focus rings, scrollbar, selection,
+       button feedback, card hovers, phone menus. */
+    ::selection { background: rgba(226, 228, 246, 0.85); color: #0b0a0f; }
+    .scrollable-viewport { scrollbar-width: thin; scrollbar-color: rgba(226, 228, 246, 0.2) transparent; scroll-behavior: smooth; }
+    .scrollable-viewport::-webkit-scrollbar { width: 8px; }
+    .scrollable-viewport::-webkit-scrollbar-track { background: transparent; }
+    .scrollable-viewport::-webkit-scrollbar-thumb { background: rgba(226, 228, 246, 0.16); border-radius: 4px; border: 2px solid transparent; background-clip: padding-box; }
+    .scrollable-viewport::-webkit-scrollbar-thumb:hover { background-color: rgba(226, 228, 246, 0.32); }
+
+    /* keyboard users can always see where they are */
+    :where(button, a, input, textarea, select, summary, [tabindex]):focus-visible { outline: 1px solid var(--ACCENT-VIOLET); outline-offset: 3px; }
+    .input-field:focus-visible { outline: none; }
+    .input-field { transition: border-color .25s ease, box-shadow .25s ease, background-color .25s ease; }
+    .input-field:focus { border-color: rgba(226, 228, 246, 0.45); box-shadow: 0 0 0 3px rgba(226, 228, 246, 0.06); }
+    .input-field::placeholder { color: rgba(183, 185, 199, 0.55); }
+
+    /* menus: a hairline grows under the tab you point at */
+    .pill-btn, .gallery-sub-btn { position: relative; }
+    .pill-btn::before { content: ""; position: absolute; left: 0; right: 0; bottom: 3px; height: 1px; background: currentColor; opacity: .5; transform: scaleX(0); transition: transform .3s ease; }
+    .pill-btn:hover::before { transform: scaleX(1); }
+    .pill-btn.active::before { transform: scaleX(0); }
+    .gallery-sub-btn { border-bottom-color: transparent !important; }
+    .gallery-sub-btn::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--ACCENT-LAVENDER); transform: scaleX(0); transform-origin: center; transition: transform .3s ease, opacity .3s ease; opacity: 0; }
+    .gallery-sub-btn:hover::after { transform: scaleX(.6); opacity: .45; }
+    .gallery-sub-btn.active::after { transform: scaleX(1); opacity: 1; }
+    .gallery-sub-nav { padding-bottom: 4px; }
+
+    /* buttons: soft glow on hover, a small press when clicked */
+    .btn { transition: background-color .25s ease, color .25s ease, border-color .25s ease, box-shadow .25s ease, transform .12s ease; }
+    .btn:hover { box-shadow: 0 0 18px rgba(223, 234, 254, 0.16); border-color: var(--ACCENT-VIOLET); }
+    .btn:active { transform: translateY(1px); }
+    .btn[disabled], .btn[disabled]:hover { opacity: .5; cursor: default; box-shadow: none; transform: none; }
+
+    input[type=range], input[type=checkbox], input[type=radio] { accent-color: var(--ACCENT-LAVENDER); }
+    /* cards lift a little when you point at them */
+    .friend-card, .clip-card, .qa-card, .song-row, .art-card, .meme-card { transition: border-color .3s ease, transform .3s ease, box-shadow .3s ease; }
+    .friend-card:hover, .clip-card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35); }
+    .qa-card:hover, .song-row:hover { border-color: rgba(226, 228, 246, 0.26); }
+
+    /* tabs arrive with a gentle rise */
+    .tab-content.active { animation: polishRise .4s cubic-bezier(.2, .7, .2, 1) both; }
+    @keyframes polishRise { from { opacity: 0; } to { opacity: 1; } }
+
+    /* model caption sits under the model instead of off to the side */
+    .active-model-tag { position: static; margin-top: var(--SPACE-3); text-align: center; letter-spacing: .5px; }
+
+    /* board: frame the drawing area so it belongs to the page */
+    .canvas-wrapper { border-color: rgba(226, 228, 246, 0.22); box-shadow: 0 0 0 4px rgba(11, 10, 15, 0.9), 0 0 0 5px rgba(226, 228, 246, 0.08), inset 0 0 40px rgba(226, 228, 246, 0.04); }
+    .canvas-wrapper::before, .canvas-wrapper::after { content: ""; position: absolute; width: 14px; height: 14px; border: 1px solid rgba(226, 228, 246, 0.45); pointer-events: none; z-index: 1; }
+    .canvas-wrapper::before { top: 6px; left: 6px; border-right: 0; border-bottom: 0; }
+    .canvas-wrapper::after { bottom: 6px; right: 6px; border-left: 0; border-top: 0; }
+
+    /* phone and small tablet: menus fit the screen, nothing scrolls sideways */
+    @media (max-width: 736px) {
+      .top-header-row { flex-wrap: nowrap !important; min-width: 0; }
+      .main-nav-strip { flex-wrap: wrap !important; overflow: visible !important; gap: 4px 1.1rem !important; width: 100% !important; flex: 1 1 auto; padding: 0 !important; }
+      .pill-btn { white-space: nowrap; padding-top: 8px; padding-bottom: 10px; font-size: 0.78rem; }
+      .gallery-sub-nav { flex-wrap: wrap !important; overflow: visible !important; gap: 4px 1.25rem; padding-bottom: 2px; }
+      .gallery-sub-btn { padding-top: 8px; padding-bottom: 8px; }
+      .btn { min-height: 40px; }
+      .friend-card:hover, .clip-card:hover { transform: none; box-shadow: none; }
+    }
+    /* phone: main menu as a 3 x 2 grid, sub-menus in two columns */
+    @media (max-width: 560px) {
+      .main-nav-strip { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 12px !important; }
+      .main-nav-strip:has(#LORENAVBTN:not([hidden])) { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 8px !important; }
+      .main-nav-strip:has(#LORENAVBTN:not([hidden])) .pill-btn { letter-spacing: 1px; font-size: 0.7rem; }
+      .pill-btn { justify-self: start; }
+      .gallery-sub-nav { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 16px; }
+      .gallery-sub-btn { justify-self: start; text-align: left; white-space: normal; }
+      .vine-tl { top: 78px; opacity: 0.32; }
+    }
+    @media (max-width: 380px) {
+      .pill-btn { letter-spacing: 1.2px; font-size: 0.74rem; }
+      .gallery-sub-btn { letter-spacing: 1px; font-size: 0.8rem; }
+    }
+
+    /* almanac corner roses: tuck them in on tablets so the screen edge doesn't cut them off */
+    @media (min-width: 737px) and (max-width: 1440px) {
+      .vcal::before { left: -1rem; }
+      .vcal::after { right: -1rem; }
+    }
+    @media (min-width: 577px) and (max-width: 736px) {
+      .vcal::before { width: 3rem; height: 3rem; top: -1.3rem; left: -4px; }
+      .vcal::after { width: 3.75rem; height: 3.75rem; right: -4px; bottom: -1.6rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    }
   </style>
   <link rel="icon" type="image/png" href="icon.png">
 </head>
@@ -4478,6 +4569,7 @@
       });
     })();
 
+    
     /* ===== MINECRAFT SKIN VIEWER =====
        Put the skin file next to index.html and name it minecraft-skin.png (a normal 64×64 Minecraft skin).
        Or fill in MC_USERNAME to pull the skin from a Minecraft account instead.
